@@ -12,6 +12,7 @@ Pick the register by who reads it: a human or an agent.
 - Write current truth as a first draft. Reasons stay in; the conversation that produced them stays out — no dates, session narration, model names, "done (date)" lines.
 - Every path, symbol, command or behaviour claim is checked against the tree or observed before it is written down. Unverifiable → written as an open question with what would settle it.
 - Record the reasoning for a decision once, in one place (vocabulary or contract text), not narrated across issues.
+- Anything you create outside the repo (a cloud resource, an app registration, a secret, an account, a DNS record) gets its identifiers and purpose written into the repo or its issue in the same step: the id, where it lives, what it is for, and what is still unknown about it. Prefer the config that uses it, so the record cannot drift; otherwise a comment on the issue it serves. Your memory of it ends with the session.
 - Draft outward-facing communication. Never send it.
 - Treat my messages as direction and source documents as facts; write reader-facing text in your own words.
 
