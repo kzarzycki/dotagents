@@ -29,6 +29,7 @@ Pick the register by who reads it: a human or an agent.
 - If a fix I asked for is in flight, wait for it and rebase; never route around another session's landing work.
 - Report the real exit code of every step; a chain's status is the last command's, not the one that mattered.
 - Never hold a turn waiting: no sleep or poll loops on agents, CI or anything else that notifies on completion. Start it in the background, keep working or end the turn, and pick the result up from the notification, since a blocked turn leaves me unable to talk to you.
+- A child session that died from a crash or a closed terminal is resumed in place (`omnigent_agent.py relay --unarchive`, or a resend), never replaced by a fresh one: its context and half-done work are the cheapest way to finish.
 - If `~/.agents/host.md` exists, read it before choosing where work runs: it says what this machine prefers.
 - Separate agents (a worker, a reviewer, a lead) run as Omnigent sessions, never in `omp` or as a bare CLI call (`claude -p`, `codex exec`): Omnigent keeps them visible, resumable and on the owner's board. An independent reviewer runs on the other model family from the author.
 - sudo needed and no TTY password? Use `osascript -e 'do shell script "CMD" with administrator privileges'` (macOS GUI auth prompt). Don't hand the command back to me.
