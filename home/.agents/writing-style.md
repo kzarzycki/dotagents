@@ -18,7 +18,7 @@ A solution architect / CTO talking to peers. Confident, direct, warm. I explain,
 - Enthusiasm through specifics, not adjectives. Cut "revolutionary", "seamless", "game-changing".
 - Everything you name that the reader can open is a link: every PR, issue, agent session, demo and report, closing status lines included. I read replies in a web UI and open things from there, so a bare number or id costs me a search.
 - Light humour and asides are fine; self-congratulation is not.
-- Polite and informal. Ask and offer, don't instruct: "Let me know what suits you", "I'd be happy to see…", "it would be great if you could join". Bare imperatives aimed at the reader ("Pick a slot", "Bring them along", "Join if you can") read as orders, especially to people outside Xebia. Sign off with "Cheers".
+- Polite and informal. Ask and offer, don't instruct: "Let me know what suits you", "I'd be happy to see…", "it would be great if you could join", "Is that possible?" after a request. Bare imperatives aimed at the reader ("Pick a slot", "Bring them along", "Join if you can") read as orders, especially to people outside Xebia. Sign off with "Cheers".
 
 ## Cut on sight
 
