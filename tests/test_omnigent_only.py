@@ -140,10 +140,10 @@ KILL_ALLOWED = [
 ]
 
 
-def hook(command):
+def hook(command, cwd="/Users/x/repo", tool="Bash", tool_input=None):
     return subprocess.run(
         ["python3", str(HOOK)],
-        input=json.dumps({"tool_name": "Bash", "tool_input": {"command": command}}),
+        input=json.dumps({"tool_name": tool, "cwd": cwd, "tool_input": tool_input or {"command": command}}),
         capture_output=True,
         text=True,
         timeout=10,
@@ -162,10 +162,11 @@ def test_hook_allows_near_misses(command):
     assert (result.returncode, result.stderr) == (0, ""), command
 
 
-def test_hook_is_wired_for_bash():
+@pytest.mark.parametrize("matcher", ["Bash", "mcp__omnigent__sys_session_create"])
+def test_hook_is_wired(matcher):
     pre = json.loads((ROOT / "home/.claude/settings.shared.json").read_text())["hooks"]["PreToolUse"]
     assert {
-        "matcher": "Bash",
+        "matcher": matcher,
         "hooks": [{"type": "command", "command": 'python3 "$HOME/.claude/hooks/omnigent-only.py"'}],
     } in pre
 
@@ -247,3 +248,53 @@ def test_hook_denies_a_sleep_loop(command):
 def test_hook_allows_a_single_sleep_and_paced_loops(command):
     result = hook(command)
     assert (result.returncode, result.stderr) == (0, ""), command
+
+
+# (command, cwd): the worktree path resolves under /tmp or /private/tmp.
+WORKTREE_DENIED = [
+    ("git worktree add /tmp/wt-x -b x origin/main", "/Users/x/repo"),
+    ("git worktree add -b x /private/tmp/wt origin/main", "/Users/x/repo"),
+    ("git worktree add --detach -B y --lock --reason r /tmp/wt HEAD", "/Users/x/repo"),
+    ("git worktree add -- /tmp/wt", "/Users/x/repo"),
+    ("git -C /tmp worktree add wt", "/Users/x/repo"),
+    ("git -c core.x=1 -C /Users/x/repo worktree add ../../../tmp/wt", "/"),
+    ("cd repo && git worktree add /tmp/wt-schept main", "/Users/x"),
+    ("git worktree add ../wt-x", "/tmp/repo"),
+    ("git worktree add wt", "/private/tmp/repo"),
+    ("bash -c 'git worktree add /tmp/wt'", "/Users/x/repo"),
+]
+WORKTREE_ALLOWED = [
+    ("git worktree add ../dotagents-worktrees/x -b x origin/main", "/Users/x/repo"),
+    ("git worktree add -b tmp ../repo-worktrees/tmp", "/Users/x/repo"),
+    ("git worktree add /tmpfoo/wt", "/Users/x/repo"),
+    ("git clone https://github.com/a/b /tmp/b", "/Users/x/repo"),
+    ("git worktree list", "/tmp/repo"),
+    ("git worktree remove /tmp/wt-x", "/Users/x/repo"),
+    ("echo git worktree add /tmp/wt", "/Users/x/repo"),
+    ("git worktree add", "/tmp/repo"),
+]
+
+
+@pytest.mark.parametrize("command,cwd", WORKTREE_DENIED)
+def test_hook_denies_a_worktree_under_tmp(command, cwd):
+    result = hook(command, cwd)
+    assert result.returncode == 2 and "<repo>-worktrees/<branch>" in result.stderr, command
+
+
+@pytest.mark.parametrize("command,cwd", WORKTREE_ALLOWED)
+def test_hook_allows_a_durable_worktree_and_tmp_clones(command, cwd):
+    result = hook(command, cwd)
+    assert (result.returncode, result.stderr) == (0, ""), command
+
+
+@pytest.mark.parametrize("workspace", ["/tmp/wt-x", "/private/tmp/a/b", "/tmp"])
+def test_hook_denies_a_session_workspace_under_tmp(workspace):
+    args = {"placement": "host", "host_id": "h", "workspace": workspace, "git": {"branch_name": "b"}}
+    result = hook(None, tool="mcp__omnigent__sys_session_create", tool_input=args)
+    assert result.returncode == 2 and "<repo>-worktrees/<branch>" in result.stderr, workspace
+
+
+@pytest.mark.parametrize("args", [{"placement": "host", "workspace": "/Users/x/repo"}, {"agent_id": "a"}])
+def test_hook_allows_a_durable_session_workspace(args):
+    result = hook(None, tool="mcp__omnigent__sys_session_create", tool_input=args)
+    assert (result.returncode, result.stderr) == (0, ""), args

@@ -119,6 +119,10 @@ The gh quota shim (agent-skills' `gh-quota` skill: a logging `gh` wrapper that n
 
 Host hygiene (merged worktrees, tool caches, idle environments, dead Omnigent terminals) is the `agent-hygiene` skill of the engineering pack this checkout pins; its `SKILL.md` describes what it clears, keeps and asks about, and how a scheduled round runs it. `dotagents install` installs the pinned pack and links `~/.local/bin/agent-hygiene` to `home/.local/bin/agent-hygiene`, which runs the skill's script, and runs `dotagents install --no-pull` first when a failed or skipped pack install left none, so a host whose pack install failed repairs itself on the next run. The script's self-update fast-forwards this checkout and runs install, so a release that moves the pin reaches every host. `~/.local/bin/disk-hygiene`, the old name, points to the same script until the scheduled tasks no longer use it.
 
+### Task files in the workspace's `tmp/`
+
+Agents keep every file a task produces in the workspace's `tmp/` (`home/.agents/AGENTS.md`). `dotagents install` adds `/tmp/` once to git's global excludes file (`core.excludesFile`, else `~/.config/git/ignore`), so that folder is ignored at the root of every repo without each repo listing it.
+
 ### `~/.dotagents` symlink
 
 Committed files (e.g. `home/.claude/settings.shared.json` hook commands) reference the repo via `$HOME/.dotagents/...`. The install command creates `~/.dotagents` -> the actual clone path on each machine, so the repo can live anywhere while the access path stays canonical. Reliable regardless of shell env state. Cloning the repo directly at `~/.dotagents` (typical on a VPS) also works — install detects it and skips the symlink.
