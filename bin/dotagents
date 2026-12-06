@@ -1420,6 +1420,24 @@ if (( ! ONLY_MODE )) || is_selected ".local"; then
     fi
   fi
 fi
+# 4.11 Task files live in the workspace's tmp/ (home/.agents/AGENTS.md), so git's global
+# excludes file ignores a root tmp/ in every repo and no repo has to remember to. Appends the
+# line once to the file git reads: core.excludesFile, else ~/.config/git/ignore.
+if (( ! ONLY_MODE )); then
+  excludes=$(git config --global --type=path --get core.excludesFile 2>/dev/null || true)
+  excludes=${excludes:-${XDG_CONFIG_HOME:-$HOME/.config}/git/ignore}
+  if ! grep -qxF '/tmp/' "$excludes" 2>/dev/null; then
+    if (( DRY_RUN )); then
+      printf 'DRY: add /tmp/ to %s\n' "$excludes"
+    else
+      mkdir -p "$(dirname "$excludes")"
+      [ -s "$excludes" ] && [ -n "$(tail -c1 "$excludes")" ] && echo >>"$excludes"
+      printf "# dotagents: task files live in the workspace's tmp/\n/tmp/\n" >>"$excludes"
+      printf 'GIT-EXCLUDES: /tmp/ added to %s\n' "$excludes"
+    fi
+  fi
+fi
+
 if command -v jq >/dev/null 2>&1; then
   for f in "$HOME"/.claude/settings.json; do
     [ -e "$f" ] || continue

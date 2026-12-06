@@ -29,10 +29,11 @@ A wait is one command that ends on every outcome (`omnigent_agent.py wait-for
 the work sits finished unnoticed. A single `sleep`, and a `for` loop paced by one,
 pass.
 
-Work that must outlive the session never goes under /tmp or /private/tmp, since macOS clears
-them on reboot: a `git worktree add` whose path resolves there is refused, and so is an Omnigent
-`sys_session_create` whose `workspace` is there (this hook is wired for that tool too). A
-`git clone` into /tmp passes, since a throwaway read is what /tmp is for.
+A task's files live in its workspace (home/.agents/AGENTS.md), and a workspace under /tmp or
+/private/tmp is lost on reboot with everything in it: a `git worktree add` whose path resolves
+there is refused, and so is an Omnigent `sys_session_create` whose `workspace` is there (this
+hook is wired for that tool too). A `git clone` into /tmp passes, since a throwaway read is what
+/tmp is for.
 
 Cases: tests/test_omnigent_only.py.
 """
@@ -270,9 +271,10 @@ def check_segment(words):
 
 def deny_tmp(what):
     print(
-        f"Denied {what} under /tmp: macOS clears /tmp and /private/tmp on reboot, and the work in it goes too. "
-        "Put a worktree beside the main checkout, at <repo>-worktrees/<branch> or the location the project's "
-        "docs name (docs/agents/loop.md, Worktree); task scratch goes in the worktree's gitignored tmp/.",
+        f"Denied {what} under /tmp: /tmp and /private/tmp are cleared on reboot, and a task's files live in its "
+        "workspace, so they would go too. Put a worktree beside the main checkout, at <repo>-worktrees/<branch> "
+        "or the location the project's docs name (docs/agents/loop.md, Worktree); task files go in its tmp/, "
+        "which git ignores in every repo.",
         file=sys.stderr,
     )
     sys.exit(2)

@@ -22,7 +22,11 @@ def make_checkout(tmp_path):
 def run_install(repo, home, *args):
     return subprocess.run(
         ["/bin/bash", str(repo / "bin/dotagents"), "install", "--no-pull", *args],
-        env={**os.environ, "HOME": str(home)},
+        # the fake HOME's own git and XDG config, never the host's
+        env={
+            **{k: v for k, v in os.environ.items() if k not in ("XDG_CONFIG_HOME", "GIT_CONFIG_GLOBAL")},
+            "HOME": str(home),
+        },
         capture_output=True,
         text=True,
         timeout=30,
@@ -216,3 +220,35 @@ def test_gh_quota_is_not_run_by_dry_run_or_an_unrelated_subset(tmp_path):
     other = run_install(repo, home, "--only", "omp")
     assert other.returncode == 0, other.stdout + other.stderr
     assert not (home / "ran").exists()
+
+
+def test_install_ignores_the_workspace_tmp_dir_in_every_repo(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    for _ in range(2):
+        result = run_install(repo, home)
+        assert result.returncode == 0, result.stdout + result.stderr
+    assert (home / ".config/git/ignore").read_text().splitlines().count("/tmp/") == 1
+    work = tmp_path / "work"
+    subprocess.run(["git", "init", "-q", str(work)], check=True)
+    (work / "tmp").mkdir()
+    (work / "tmp/report.md").write_text("x")
+    status = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=all"],
+        cwd=work,
+        env={**os.environ, "HOME": str(home), "XDG_CONFIG_HOME": str(home / ".config")},
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert status == ""
+
+
+def test_install_appends_to_the_configured_excludes_file(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    (home / ".gitconfig").write_text("[core]\n\texcludesFile = ~/my-ignore\n")
+    (home / "my-ignore").write_text("*.swp")  # no trailing newline
+    result = run_install(repo, home)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert (home / "my-ignore").read_text().splitlines()[0] == "*.swp"
+    assert "/tmp/" in (home / "my-ignore").read_text().splitlines()
+    assert not (home / ".config/git/ignore").exists()
