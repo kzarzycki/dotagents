@@ -26,6 +26,7 @@ Pick the register by who reads it: a human or an agent.
 - Prove a limitation of an external system with a call before asking me to change anything about it; I am usually right that it worked before.
 - Landing policy belongs to the project. Follow its instructions for merge criteria and authorization.
 - Stop only processes you started: save the pid at launch and kill its process group. Never `pkill`/`killall` a name other agents share (a hook refuses it).
+- Work that must outlive the session (worktrees, reports, benchmark outputs, downloaded data, builds) never lives under `/tmp` or `/private/tmp`: macOS clears both on reboot, and the work goes with them (a hook refuses a worktree there). A worktree goes beside the main checkout, at `<repo>-worktrees/<branch>` or where the project's docs say; task scratch goes in the worktree's gitignored `tmp/`. `/tmp` is only for throwaway files you would recreate in seconds.
 - If a fix I asked for is in flight, wait for it and rebase; never route around another session's landing work.
 - Report the real exit code of every step; a chain's status is the last command's, not the one that mattered.
 - If `~/.agents/host.md` exists, read it before choosing where work runs: it says what this machine prefers.

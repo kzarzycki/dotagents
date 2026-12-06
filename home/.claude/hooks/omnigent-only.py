@@ -29,6 +29,11 @@ A wait is one command that ends on every outcome (`omnigent_agent.py wait-for
 the work sits finished unnoticed. A single `sleep`, and a `for` loop paced by one,
 pass.
 
+Work that must outlive the session never goes under /tmp or /private/tmp, since macOS clears
+them on reboot: a `git worktree add` whose path resolves there is refused, and so is an Omnigent
+`sys_session_create` whose `workspace` is there (this hook is wired for that tool too). A
+`git clone` into /tmp passes, since a throwaway read is what /tmp is for.
+
 Cases: tests/test_omnigent_only.py.
 """
 
@@ -65,6 +70,9 @@ KILL = "kill by name"
 SLEEP_LOOP = "sleep loop"
 HOST = "host rule: "
 HOST_RULES = os.path.expanduser("~/.agents/host-commands")
+TMP_WORKTREE = "worktree under /tmp"
+TMP_DIRS = ("/tmp", "/private/tmp")
+CWD = os.getcwd()  # main() sets the session's cwd from the hook input
 KEYWORDS = {"if", "then", "else", "elif", "do", "while", "until", "{", "!"}
 
 
@@ -103,6 +111,33 @@ def host_forbidden(words):
     while launcher := next((x for x in LAUNCHERS if words[: len(x)] == x), None):
         words = words[len(launcher) :]
     return next((" ".join(r) for r in host_rules() if words[: len(r)] == r), None)
+
+
+def under_tmp(path):
+    """True when a path, relative ones read from the session's cwd, lies in /tmp or /private/tmp."""
+    if not path:
+        return False
+    full = os.path.join(CWD, os.path.expanduser(path))
+    return any(
+        p == t or p.startswith(t + "/") for p in {os.path.normpath(full), os.path.realpath(full)} for t in TMP_DIRS
+    )
+
+
+def worktree_target(args):
+    """The path a `git [-C <dir>] worktree add` creates (joined to -C's dir), or None for any other git call."""
+    base, i = "", 0
+    while i < len(args) and args[i].startswith("-"):
+        if args[i] == "-C" and i + 1 < len(args):
+            base = os.path.join(base, args[i + 1])
+        i += 1 + (args[i] in ("-C", "-c"))
+    if args[i : i + 2] != ["worktree", "add"]:
+        return None
+    rest, j = args[i + 2 :], 0
+    while j < len(rest) and rest[j].startswith("-"):
+        j += 1 + (rest[j] in ("-b", "-B", "--reason"))
+        if rest[j - 1] == "--":
+            break
+    return os.path.join(base, rest[j]) if j < len(rest) else None
 
 
 def shared_kill(name, args):
@@ -221,6 +256,8 @@ def check_segment(words):
         return f"{HOST}{rule}\0{' '.join(words)}"
     if shared_kill(name, args):
         return KILL
+    if name == "git" and (target := worktree_target(args)) and under_tmp(target):
+        return TMP_WORKTREE
     if "--" in args:  # what follows is another program's argv (`claude mcp add x -- cmd -p 1`)
         args = args[: args.index("--")]
     if name in SHELLS:
@@ -231,14 +268,33 @@ def check_segment(words):
     return " ".join(words[:2]) if agent_launch(name, args) else None
 
 
+def deny_tmp(what):
+    print(
+        f"Denied {what} under /tmp: macOS clears /tmp and /private/tmp on reboot, and the work in it goes too. "
+        "Put a worktree beside the main checkout, at <repo>-worktrees/<branch> or the location the project's "
+        "docs name (docs/agents/loop.md, Worktree); task scratch goes in the worktree's gitignored tmp/.",
+        file=sys.stderr,
+    )
+    sys.exit(2)
+
+
 def main():
     if sys.argv[1:2] == ["--has-rule"]:  # env.sh asks whether this host forbids a command word
         try:  # exit 0 a rule, 1 none, 3 unreadable: a caller must not read a crash (1) as "none"
             sys.exit(0 if any(r[0] == sys.argv[2] for r in host_rules(strict=True)) else 1)
         except (OSError, ValueError):
             sys.exit(3)
-    command = json.load(sys.stdin).get("tool_input", {}).get("command", "")
-    hit = launches(command)
+    global CWD
+    payload = json.load(sys.stdin)
+    tool_input = payload.get("tool_input") or {}
+    CWD = payload.get("cwd") or CWD
+    if payload.get("tool_name", "").endswith("__sys_session_create"):
+        if under_tmp(tool_input.get("workspace") or ""):
+            deny_tmp(f"a session workspace {tool_input['workspace']}")
+        return
+    hit = launches(tool_input.get("command", ""))
+    if hit == TMP_WORKTREE:
+        deny_tmp("a git worktree")
     if hit == KILL:
         print(
             "Denied pkill/killall on a name: other agents on this machine run the same command lines, so "
