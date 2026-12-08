@@ -118,14 +118,8 @@ def policy_select() -> dict[str, Any]:
         raise SystemExit(
             "affected-tests: reading docs/agents/gatekeeper.md needs PyYAML: run it with `uv run --with PyYAML`"
         ) from None
-    policy = re.search(
-        r"^## Policy[ \t]*\n(.*?)(?=^## |\Z)", POLICY.read_text(), re.DOTALL | re.MULTILINE
-    )
-    block = (
-        re.search(r"^```yaml[ \t]*\n(.*?)^```", policy[1], re.DOTALL | re.MULTILINE)
-        if policy
-        else None
-    )
+    policy = re.search(r"^## Policy[ \t]*\n(.*?)(?=^## |\Z)", POLICY.read_text(), re.DOTALL | re.MULTILINE)
+    block = re.search(r"^```yaml[ \t]*\n(.*?)^```", policy[1], re.DOTALL | re.MULTILINE) if policy else None
     data = yaml.safe_load(block[1]) if block else None
     select = data.get("select") if isinstance(data, dict) else None
     return select if isinstance(select, dict) else {}
@@ -228,17 +222,11 @@ def rules() -> Rules:
         or ["."],
         # an empty list is the project's own rule (no build input), not an unset one
         build_inputs=list(DEFAULT_BUILD_INPUTS) if build_inputs is None else build_inputs,
-        non_product=list(
-            dict.fromkeys([*DEFAULT_NON_PRODUCT, *(strings(select, "non_product", where) or [])])
-        ),
+        non_product=list(dict.fromkeys([*DEFAULT_NON_PRODUCT, *(strings(select, "non_product", where) or [])])),
         sweeps=strings(own, "sweeps", "pyproject.toml [tool.affected_tests]") or [],
         in_queue=in_queue,
-        python_files=ini_args(config["python_files"])
-        if "python_files" in config
-        else list(PYTHON_FILES),
-        norecurse=ini_args(config["norecursedirs"])
-        if "norecursedirs" in config
-        else list(NORECURSE),
+        python_files=ini_args(config["python_files"]) if "python_files" in config else list(PYTHON_FILES),
+        norecurse=ini_args(config["norecursedirs"]) if "norecursedirs" in config else list(NORECURSE),
         # ponytail: of addopts only this flag is read; another that widens collection (`-o python_files=…`,
         # `--doctest-modules`) is not, so add it here the first time a project sets one
         in_venv="--collect-in-virtualenv" in addopts,
@@ -305,9 +293,7 @@ def sweep_files(globs: list[str]) -> list[str]:
     """The test files the sweep globs name, from the project's root; a path with no wildcard as it is."""
     out: set[str] = set()
     for pattern in globs:
-        out |= (
-            {p.as_posix() for p in Path().glob(pattern)} if glob.has_magic(pattern) else {pattern}
-        )
+        out |= {p.as_posix() for p in Path().glob(pattern)} if glob.has_magic(pattern) else {pattern}
     return sorted(out)
 
 
@@ -365,9 +351,7 @@ def lock_floor(base: str, tests: list[Path], sources: dict[Path, str]) -> set[st
         locked(git("show", f"{base}:uv.lock")),
         locked(lock.read_text() if lock.is_file() else None),
     )
-    moved = sorted(
-        name for name in before.keys() | after.keys() if before.get(name) != after.get(name)
-    )
+    moved = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
     picked: set[str] = set()
     for package in moved:
         if not (names := import_names(package)):
@@ -452,20 +436,12 @@ def targets(files: list[str], base: str, r: Rules) -> list[str]:
             say(f"{f}: a changed test, collected as {' '.join(as_tests)}")
         elif path.name == "conftest.py":  # a nested one: the root's is a build input
             here, there = path.parent.as_posix(), os.path.realpath(path.parent)
-            setup = [
-                str(t)
-                for t in tests
-                if under(t.as_posix(), here) or reals[t].startswith(there + os.sep)
-            ]
+            setup = [str(t) for t in tests if under(t.as_posix(), here) or reals[t].startswith(there + os.sep)]
             say(f"{f}: test setup: the {len(setup)} test files under {here}")
             picked.update(setup)
             product = True
         elif any(matches(f, g) for g in r.non_product):
-            named = (
-                set()
-                if path.suffix == ".md"
-                else {str(t) for t, text in sources.items() if path.name in text}
-            )
+            named = set() if path.suffix == ".md" else {str(t) for t, text in sources.items() if path.name in text}
             picked |= named
             product = product or bool(named)
             if not (named or by_path):
