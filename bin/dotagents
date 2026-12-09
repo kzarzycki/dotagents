@@ -269,10 +269,9 @@ fi
 # where each name is both the command and its mise tool. The skills a host's
 # agents load are this checkout's pinned pack (installed by `mise run setup:dev`)
 # and the global skill dirs; the pinned pack is the reference for which scripts
-# a skill has. ~/.agents/skills comes first among the global dirs, since the
-# others link into it: install fills it before it judges a link there.
+# a skill has.
 PINNED_SKILLS="$REPO_ROOT/.agents/skills"
-SKILL_DIRS=("$PINNED_SKILLS" "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.claude-knowledge/skills" "$HOME/.codex/skills")
+SKILL_DIRS=("$PINNED_SKILLS" "$HOME/.claude/skills" "$HOME/.claude-knowledge/skills" "$HOME/.agents/skills" "$HOME/.codex/skills")
 MISE_SHIMS="${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims"
 # What an agent shell resolves: env.sh puts ~/.local/bin first and mise's shims last.
 # Homebrew's bin dirs are added for a scheduler's minimal PATH, which a login
