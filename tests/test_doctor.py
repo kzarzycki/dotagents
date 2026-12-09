@@ -491,6 +491,48 @@ def test_install_puts_a_forwarders_target_beside_it_in_every_skills_dir(tmp_path
     assert doctor(repo, home, tmp_path / "bin").stdout == ""
 
 
+def snapshot(root):
+    """Every path under root with what it is: a link's target, a file's bytes."""
+    return {
+        str(p.relative_to(root)): os.readlink(p) if p.is_symlink() else p.read_bytes() if p.is_file() else "dir"
+        for p in sorted(root.rglob("*"))
+    }
+
+
+@pytest.mark.parametrize("state", ["dangling-link", "link-into-another-repo", "missing"])
+def test_install_puts_the_pack_copy_of_a_forwarders_target_over_a_link(tmp_path, state):
+    repo, home = make_checkout(tmp_path)
+    forwarder(repo / ".agents/skills")
+    skill(repo / ".agents/skills", "omnigent-agents", scripts=["omnigent_agent.py"])
+    agents, claude = home / ".agents/skills", home / ".claude/skills"
+    forwarder(agents)
+    claude.mkdir(parents=True)
+    # As the hand-made install left it: ~/.claude/skills links each skill into ~/.agents/skills.
+    for name in ("orchestrating-agents", "omnigent-agents"):
+        (claude / name).symlink_to(f"../../.agents/skills/{name}")
+    other = tmp_path / "other-repo/.agents/plugins/omnigent/skills/omnigent-agents"
+    if state == "link-into-another-repo":
+        skill(other.parent, "omnigent-agents", scripts=["omnigent_agent.py", "old_helper.py"])
+    if state != "missing":
+        (agents / "omnigent-agents").symlink_to(other)
+
+    result = run_install(repo, home, "--profile", "vps")
+    assert result.returncode == 0, result.stdout + result.stderr
+    target = agents / "omnigent-agents"
+    assert not target.is_symlink() and (target / "SKILL.md").is_file()
+    assert sorted(p.name for p in (target / "scripts").iterdir()) == ["omnigent_agent.py"]
+    assert os.readlink(claude / "omnigent-agents") == "../../.agents/skills/omnigent-agents"
+    assert (claude / "omnigent-agents/SKILL.md").is_file()
+    if state != "missing":
+        assert os.readlink(home / ".dotagents-bak/.agents_skills_omnigent-agents") == str(other)
+    assert doctor(repo, home, tmp_path / "bin").stdout == ""
+
+    before = snapshot(home)
+    again = run_install(repo, home, "--profile", "vps")
+    assert again.returncode == 0, again.stdout + again.stderr
+    assert snapshot(home) == before
+
+
 def test_install_keeps_a_copy_whose_pack_forwarder_has_no_target(tmp_path):
     repo, home = make_checkout(tmp_path)
     forwarder(repo / ".agents/skills")  # the pack lacks omnigent-agents
