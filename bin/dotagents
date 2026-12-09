@@ -1327,7 +1327,8 @@ if (( ! ONLY_MODE )) || is_selected ".agents"; then
   # The target comes from the pinned pack only: a link there that dangles, or that
   # leads outside ~/.agents/skills (into another repo's tree, whose layout can move
   # under it), is moved to ~/.dotagents-bak/ and replaced by the pack's copy. A
-  # link into ~/.agents/skills (~/.claude/skills' usual one) stays.
+  # link into ~/.agents/skills (~/.claude/skills' usual one) stays; when it names
+  # ~/.agents/skills/<target>, that common copy is the one judged and repaired.
   agents_real=$(cd "$HOME/.agents/skills" 2>/dev/null && pwd -P) || agents_real=""
   for skill_dir in "${SKILL_DIRS[@]:1}"; do
     for entry in "$skill_dir"/*/; do
@@ -1335,6 +1336,13 @@ if (( ! ONLY_MODE )) || is_selected ".agents"; then
       while IFS= read -r target; do
         [ -n "$target" ] || continue
         dest="$skill_dir/$target"
+        if [ -L "$dest" ] && [ -n "$agents_real" ]; then
+          link=$(readlink "$dest"); link=${link%/}
+          case $link in /*) ;; *) link="$skill_dir/$link" ;; esac
+          if [ "${link##*/}" = "$target" ] && [ "$(cd "${link%/*}" 2>/dev/null && pwd -P)" = "$agents_real" ]; then
+            dest="$HOME/.agents/skills/$target"
+          fi
+        fi
         if [ -L "$dest" ]; then
           dest_real=$(cd "$dest" 2>/dev/null && pwd -P) || dest_real=""
           [ -n "$dest_real" ] && [ -n "$agents_real" ] && [ "${dest_real#"$agents_real"/}" != "$dest_real" ] && continue
@@ -1351,7 +1359,7 @@ if (( ! ONLY_MODE )) || is_selected ".agents"; then
           (( DRY_RUN )) || printf 'REPLACED: the link %s, which led to %s; it is in %s\n' "$dest" "$(readlink "$bak")" "$bak"
         fi
         run cp -R "$PINNED_SKILLS/$target" "$dest"
-        (( DRY_RUN )) || printf 'INSTALLED: %s beside %s, which forwards to it\n' "$skill_dir/$target" "${entry##*/}"
+        (( DRY_RUN )) || printf 'INSTALLED: %s for %s, which forwards to it\n' "$dest" "$entry"
       done < <(forwarder_targets "$entry")
     done
   done
