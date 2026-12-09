@@ -539,6 +539,37 @@ def test_install_puts_the_pack_copy_of_a_forwarders_target_over_a_link(tmp_path,
     assert snapshot(home) == before
 
 
+@pytest.mark.parametrize("link", ["into-another-repo", "into-agents-skills-other-name"])
+def test_install_judges_a_claude_forwarders_own_target_link(tmp_path, link):
+    repo, home = make_checkout(tmp_path)
+    forwarder(repo / ".agents/skills")
+    skill(repo / ".agents/skills", "omnigent-agents", scripts=["omnigent_agent.py"])
+    agents, claude = home / ".agents/skills", home / ".claude/skills"
+    agents.mkdir(parents=True)
+    forwarder(claude)
+    if link == "into-another-repo":
+        to = tmp_path / "other-repo/.agents/plugins/omnigent/skills/omnigent-agents"
+        skill(to.parent, "omnigent-agents", scripts=["omnigent_agent.py"])
+    else:
+        skill(agents, "omnigent-agents-dev", scripts=["omnigent_agent.py"])
+        to = "../../.agents/skills/omnigent-agents-dev"
+    (claude / "omnigent-agents").symlink_to(to)
+
+    result = run_install(repo, home, "--profile", "vps")
+    assert result.returncode == 0, result.stdout + result.stderr
+    dest = claude / "omnigent-agents"
+    if link == "into-another-repo":
+        # Replaced by the pack's copy: the link names no ~/.agents/skills copy to repair.
+        assert not dest.is_symlink() and (dest / "SKILL.md").is_file()
+        assert os.readlink(home / ".dotagents-bak/.claude_skills_omnigent-agents") == str(to)
+    else:
+        # A link into ~/.agents/skills stays, under whatever name it uses there.
+        assert os.readlink(dest) == to
+        assert not (home / ".dotagents-bak").exists()
+    assert not (agents / "omnigent-agents").exists()
+    assert doctor(repo, home, tmp_path / "bin").stdout == ""
+
+
 def test_install_keeps_a_copy_whose_pack_forwarder_has_no_target(tmp_path):
     repo, home = make_checkout(tmp_path)
     forwarder(repo / ".agents/skills")  # the pack lacks omnigent-agents
