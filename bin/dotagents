@@ -1290,6 +1290,14 @@ fi
 # replaced is moved to ~/.dotagents-bak/, its path flattened so no skill path
 # matches it, replacing the previous backup of that skill. A link
 # (~/.claude/skills/<n> -> ~/.agents/skills/<n>) follows its target.
+# Move a global skill entry to ~/.dotagents-bak/ (its path flattened), replacing
+# the previous backup of that path; sets bak to where it went.
+move_to_bak() {
+  bak="$HOME/.dotagents-bak/$(printf '%s' "${1#"$HOME"/}" | tr / _)"
+  run mkdir -p "$HOME/.dotagents-bak"
+  run rm -rf "$bak"
+  run mv "$1" "$bak"
+}
 if (( ! ONLY_MODE )) || is_selected ".agents"; then
   for skill_dir in "${SKILL_DIRS[@]:1}"; do
     for global in "$skill_dir"/*/; do
@@ -1308,28 +1316,49 @@ if (( ! ONLY_MODE )) || is_selected ".agents"; then
         pack_failed=1
         continue
       fi
-      bak="$HOME/.dotagents-bak/$(printf '%s' "${global#"$HOME"/}" | tr / _)"
-      run mkdir -p "$HOME/.dotagents-bak"
-      run rm -rf "$bak"
-      run mv "$global" "$bak"
+      move_to_bak "$global"
       run cp -R "$pack_skill" "$global"
       (( DRY_RUN )) || printf 'REFRESHED: %s from the pinned pack; the old copy is in %s\n' "$global" "$bak"
     done
   done
   # Each skills dir holding a forwarder (a copy or a link) gets the skill it forwards
   # to beside it, since it finds that sibling in the dir it is reached through.
+  # The target comes from the pinned pack only: a link there that dangles, or that
+  # leads outside ~/.agents/skills (into another repo's tree, whose layout can move
+  # under it), is moved to ~/.dotagents-bak/ and replaced by the pack's copy. A
+  # link into ~/.agents/skills (~/.claude/skills' usual one) stays; when it names
+  # ~/.agents/skills/<target>, that common copy is the one judged and repaired.
+  agents_real=$(cd "$HOME/.agents/skills" 2>/dev/null && pwd -P) || agents_real=""
   for skill_dir in "${SKILL_DIRS[@]:1}"; do
     for entry in "$skill_dir"/*/; do
       entry=${entry%/}
       while IFS= read -r target; do
-        { [ -n "$target" ] && [ ! -e "$skill_dir/$target" ]; } || continue
+        [ -n "$target" ] || continue
+        dest="$skill_dir/$target"
+        if [ -L "$dest" ] && [ -n "$agents_real" ]; then
+          link=$(readlink "$dest"); link=${link%/}
+          case $link in /*) ;; *) link="$skill_dir/$link" ;; esac
+          if [ "${link##*/}" = "$target" ] && [ "$(cd "${link%/*}" 2>/dev/null && pwd -P)" = "$agents_real" ]; then
+            dest="$HOME/.agents/skills/$target"
+          fi
+        fi
+        if [ -L "$dest" ]; then
+          dest_real=$(cd "$dest" 2>/dev/null && pwd -P) || dest_real=""
+          [ -n "$dest_real" ] && [ -n "$agents_real" ] && [ "${dest_real#"$agents_real"/}" != "$dest_real" ] && continue
+        elif [ -e "$dest" ]; then
+          continue
+        fi
         if [ ! -f "$PINNED_SKILLS/$target/SKILL.md" ]; then
           printf 'WARNING: %s forwards to the skill %s, which the pinned pack lacks\n' "$entry" "$target" >&2
           pack_failed=1
           continue
         fi
-        run cp -R "$PINNED_SKILLS/$target" "$skill_dir/$target"
-        (( DRY_RUN )) || printf 'INSTALLED: %s beside %s, which forwards to it\n' "$skill_dir/$target" "${entry##*/}"
+        if [ -L "$dest" ]; then
+          move_to_bak "$dest"
+          (( DRY_RUN )) || printf 'REPLACED: the link %s, which led to %s; it is in %s\n' "$dest" "$(readlink "$bak")" "$bak"
+        fi
+        run cp -R "$PINNED_SKILLS/$target" "$dest"
+        (( DRY_RUN )) || printf 'INSTALLED: %s for %s, which forwards to it\n' "$dest" "$entry"
       done < <(forwarder_targets "$entry")
     done
   done
