@@ -499,17 +499,23 @@ def snapshot(root):
     }
 
 
+@pytest.mark.parametrize("claude_forwarder", ["linked", "own-copy"])
 @pytest.mark.parametrize("state", ["dangling-link", "link-into-another-repo", "missing"])
-def test_install_puts_the_pack_copy_of_a_forwarders_target_over_a_link(tmp_path, state):
+def test_install_puts_the_pack_copy_of_a_forwarders_target_over_a_link(tmp_path, state, claude_forwarder):
     repo, home = make_checkout(tmp_path)
     forwarder(repo / ".agents/skills")
     skill(repo / ".agents/skills", "omnigent-agents", scripts=["omnigent_agent.py"])
     agents, claude = home / ".agents/skills", home / ".claude/skills"
-    forwarder(agents)
+    agents.mkdir(parents=True)
     claude.mkdir(parents=True)
-    # As the hand-made install left it: ~/.claude/skills links each skill into ~/.agents/skills.
-    for name in ("orchestrating-agents", "omnigent-agents"):
-        (claude / name).symlink_to(f"../../.agents/skills/{name}")
+    # As the hand-made install left it: ~/.claude/skills links each skill into ~/.agents/skills,
+    # or holds its own copy of the forwarder, with no forwarder in ~/.agents/skills.
+    if claude_forwarder == "linked":
+        forwarder(agents)
+        (claude / "orchestrating-agents").symlink_to("../../.agents/skills/orchestrating-agents")
+    else:
+        forwarder(claude)
+    (claude / "omnigent-agents").symlink_to("../../.agents/skills/omnigent-agents")
     other = tmp_path / "other-repo/.agents/plugins/omnigent/skills/omnigent-agents"
     if state == "link-into-another-repo":
         skill(other.parent, "omnigent-agents", scripts=["omnigent_agent.py", "old_helper.py"])
