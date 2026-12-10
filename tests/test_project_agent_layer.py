@@ -66,7 +66,8 @@ def test_apm_manifest_selects_one_engineering_pack():
     text = (ROOT / "apm.yml").read_text()
     assert "targets:\n- claude\n- codex" in text
     assert text.count("git: kzarzycki/agent-skills/engineering") == 1
-    assert re.search(r"^\s*ref: \^\d+\.\d+\.\d+$", text, re.MULTILINE)
+    # the pack tags each pack's release (engineering-v<semver>), so the pin is that tag
+    assert re.search(r"^\s*ref: engineering-v\d+\.\d+\.\d+(-[\w.]+)?$", text, re.MULTILINE)
     assert "  mcp: []" in text
 
 
