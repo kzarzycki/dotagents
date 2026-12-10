@@ -262,4 +262,4 @@ def test_every_profile_auto_updates_the_claude_mods_marketplace(tmp_path, profil
     repo, home = make_checkout(tmp_path)
     assert run_install(repo, home, "--profile", profile).returncode == 0
     got = json.loads((home / ".claude/settings.json").read_text())
-    assert got["extraKnownMarketplaces"]["claude-mods"]["autoUpdate"] is True
+    assert {k for k, v in got["extraKnownMarketplaces"].items() if v.get("autoUpdate")} == {"claude-mods"}
