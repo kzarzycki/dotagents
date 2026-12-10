@@ -1,0 +1,29 @@
+# The repo's gatekeeping policy, pure YAML (the gatekeeper skill's policy.md has every key). The gatekeeper reads it
+# from origin/<base>, never the working tree, so a PR can't loosen the gate it is judged by. `mise run lint:loop-config`
+# validates it on commit. The loop's operational config is .agents/loop.yml, its prose .agents/loop.md.
+
+checks:
+  # the merge check `local-ci` runs: the test suite and the frozen agent configuration check
+  gate: mise run check
+  # the narrowed check, what CI runs on a PR: the tests the change touches (lib/affected_tests.py) and the frozen
+  # agent configuration check
+  affected: mise run check-fast
+
+risk:
+  # the verifier decides what is high risk; a high-risk head waits for the owner's approved:merge
+  verifier: true
+  # a change to how every later PR is judged
+  paths:
+    - .gatekeeper.yml
+    - .agents/loop.yml
+
+bot:
+  # a pack bump a cloud worker pushes to claude/ready-pack-bump-<tag>: only the pin, its lock and what the pack
+  # deploys, so a bump PR can't carry a change to the repo's own loop config past the verifier
+  pack-bump:
+    branch: claude/ready-pack-bump-
+    paths:
+      - apm.yml
+      - apm.lock.yaml
+      - ".agents/skills/**"
+      - ".claude/**"

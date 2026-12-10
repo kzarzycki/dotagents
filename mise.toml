@@ -108,6 +108,13 @@ run = "mise run agent-sync"
 description = "The test suite and the frozen agent configuration check. The loop runs it before every push and the nightly workflow runs it; CI runs `check-fast`."
 run = ["mise run test", "mise run agent-sync --frozen"]
 
+[tasks."lint:loop-config"]
+description = "Validate .gatekeeper.yml, .agents/loop.yml and the setup's home/.agents/loop.yml against the pack's schema; pre-commit runs it."
+run = [
+  'test -f .agents/skills/omnigent-agents/scripts/loop_config.py || { echo "lint:loop-config: the omnigent-agents skill is not installed; run mise run agent-sync" >&2; exit 1; }',
+  'uv run -q .agents/skills/omnigent-agents/scripts/loop_config.py check --setup home/.agents/loop.yml',
+]
+
 [tasks."loop:approvals"]
 description = "Checks the loop's proofs on GitHub: approved spec, verdict, Evidence, the CI check. merge exits 3 while it waits."
 usage = '''

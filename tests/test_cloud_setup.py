@@ -1,10 +1,9 @@
 """cloud-setup.sh installs mise and the pinned tools in a cloud session, and never fails it (#216)."""
 
-import os
 import subprocess
 from pathlib import Path
 
-SETUP = Path(__file__).resolve().parents[1] / ".claude" / "cloud-setup.sh"
+SETUP = Path(__file__).resolve().parents[1] / ".agents" / "scripts" / "cloud-setup.sh"
 STEPS = ["mise-trust", "mise-offline", "uv", "apm", "python", "gitleaks", "pre-commit", "mise-install"]
 
 

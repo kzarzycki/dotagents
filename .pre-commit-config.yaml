@@ -18,8 +18,11 @@ repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.9.10
     hooks:
+      # the hooks under .claude/hooks/ are the pack's, deployed by apm: reformatting them would drift them from the lock
       - id: ruff
+        exclude: ^\.claude/hooks/
       - id: ruff-format
+        exclude: ^\.claude/hooks/
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.10.0.1
     hooks:
@@ -33,6 +36,13 @@ repos:
         entry: sh -c 'PATH="$HOME/.local/share/mise/shims:$PATH" exec gitleaks git --staged --no-banner --redact'
         pass_filenames: false
         always_run: true
+        stages: [pre-commit]
+      - id: lint:loop-config # an unknown key or a wrong type fails here, not in a loop step that reads the file later
+        name: lint:loop-config
+        language: system
+        entry: sh -c 'PATH="$HOME/.local/share/mise/shims:$PATH" exec mise run lint:loop-config'
+        files: ^(\.gatekeeper\.yml|\.agents/loop(\.local)?\.yml|home/\.agents/loop\.yml)$
+        pass_filenames: false
         stages: [pre-commit]
       - id: gitleaks-push
         name: gitleaks (commits being pushed)
