@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from test_install_subsets import make_checkout, run_install
 
 
@@ -41,7 +43,12 @@ def test_install_keeps_host_settings_the_repo_does_not_set(tmp_path):
     own = result.stdout.split(f"UPDATED {settings}:", 1)[1].split("UPDATED ", 1)[0]  # not the Codex config's diff
     changed = [l for l in own.splitlines() if l.startswith(("+", "-")) and not l.startswith(("+++", "---"))]
     # (Sorted-key diffs also move a trailing comma, hence the comma-insensitive match.)
-    changed = [l.rstrip(",") for l in changed if l.rstrip(",") != '-    "self-compact@claude-mods": true' and l.rstrip(",") != '+    "self-compact@claude-mods": true']
+    changed = [
+        l.rstrip(",")
+        for l in changed
+        if l.rstrip(",") != '-    "self-compact@claude-mods": true'
+        and l.rstrip(",") != '+    "self-compact@claude-mods": true'
+    ]
     assert sorted(changed) == [
         '+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1"',
         '-    "CLAUDE_CODE_ENABLE_TELEMETRY": "0"',
@@ -164,7 +171,8 @@ def test_a_hosts_directory_marketplace_wins_and_work_pins_decision_model_to_clau
     assert run_install(repo, home, "--profile", "mac,work").returncode == 0
     fresh = json.loads(settings.read_text())
     assert fresh["extraKnownMarketplaces"]["claude-mods"] == {
-        "source": {"source": "github", "repo": "kzarzycki/claude-mods"}
+        "source": {"source": "github", "repo": "kzarzycki/claude-mods"},
+        "autoUpdate": True,
     }
     assert fresh["pluginConfigs"] == {"decision-model@claude-mods": {"options": {"backend": "claude"}}}
 
@@ -208,7 +216,10 @@ def test_install_drops_orca_hooks_a_host_still_carries(tmp_path):
     repo, home = make_checkout(tmp_path)
     settings = home / ".claude/settings.json"
     assert run_install(repo, home, "--profile", "vps").returncode == 0
-    orca = {"type": "command", "command": 'if [ -x "$HOME/.orca/agent-hooks/claude-hook.sh" ]; then /bin/sh "$HOME/.orca/agent-hooks/claude-hook.sh"; fi'}
+    orca = {
+        "type": "command",
+        "command": 'if [ -x "$HOME/.orca/agent-hooks/claude-hook.sh" ]; then /bin/sh "$HOME/.orca/agent-hooks/claude-hook.sh"; fi',
+    }
     host = json.loads(settings.read_text())
     for event in ("PreToolUse", "PostToolUse", "PostToolUseFailure", "PermissionRequest"):
         host["hooks"].setdefault(event, []).append({"matcher": "*", "hooks": [orca]})
@@ -243,3 +254,12 @@ def test_a_personal_install_keeps_code_mode_on_and_a_work_install_keeps_it_off(t
     switched = json.loads(settings.read_text())
     assert switched["enabledPlugins"]["code-mode@claude-mods"] is False
     assert "code-mode@claude-mods" not in switched.get("pluginConfigs", {})  # the host's saved mode goes too
+
+
+@pytest.mark.parametrize("profile", ["mac", "vps", "remote", "mac,work"])
+def test_every_profile_auto_updates_the_claude_mods_marketplace(tmp_path, profile):
+    # Claude Code refreshes a third-party marketplace only with autoUpdate, so without it a host keeps the mods it first installed.
+    repo, home = make_checkout(tmp_path)
+    assert run_install(repo, home, "--profile", profile).returncode == 0
+    got = json.loads((home / ".claude/settings.json").read_text())
+    assert {k for k, v in got["extraKnownMarketplaces"].items() if v.get("autoUpdate")} == {"claude-mods"}
