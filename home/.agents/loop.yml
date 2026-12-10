@@ -1,0 +1,30 @@
+# The setup's loop config: the lowest layer omnigent-agents' loop_config.py reads, linked to ~/.agents/loop.yml on
+# every machine by `dotagents install`. Plain YAML with no secrets and nothing about one machine, since this repo is
+# public. A machine's own values (its `host:` block, a model it can't run) go in ~/.agents/loop.local.yml, which
+# install never touches; a repo's own in <repo>/.agents/loop.yml. `loop_config.py show --role <role>` prints what wins.
+
+# agents start, and are watched, as Omnigent sessions, so they stay visible and resumable on the owner's board
+backend: omnigent
+
+agents:
+  lead:
+    harness: claude
+    model: claude-opus-5-5
+  worker:
+    harness: claude
+    model: claude-opus-5-5
+  helper:
+    harness: claude
+    model: claude-sonnet-5-5
+  verifier:
+    # the other model family from the Claude author, since it misses different things; a Claude verifier only when
+    # agy can't start, and its verdict then lands only as the repo's `verifier.same_family` allows
+    harness: agy
+    model: gemini-4-neon-medium
+    fallback:
+      - harness: claude
+        model: claude-opus-5-5
+
+cloud:
+  # workers run in a claude.ai cloud environment, so their compute leaves the owner's machines
+  worker: claude-cloud

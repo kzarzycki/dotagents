@@ -19,6 +19,7 @@ dotagents/
 └── home/               ← install payload; 1:1 mirror of ~/
     ├── .agents/
     │   ├── AGENTS.md   ← canonical user behavioral spec, including Ponytail
+    │   ├── loop.yml    ← the setup's loop config: harness and model per role (see Local overrides)
     │   └── env.sh      ← shell extensions for managed tools (PATH, tool env)
     ├── .claude/
     │   ├── CLAUDE.md            ← in-repo symlink → ../.agents/AGENTS.md
@@ -309,6 +310,17 @@ Machine-class config belongs in the committed profile overlay (`home/.claude/set
 - Antigravity's `~/.gemini/antigravity-cli/settings.json`: agy writes runtime state into it (`trustedWorkspaces`), so it is never linked. Install sets the keys of `home/.gemini/antigravity-cli/settings.shared.json` in it and keeps the rest, once agy has written the file. That sets the default model, whose name carries the effort (`Gemini 3.8 Flash (Low)`, low because agy's default effort spends its quota fast); `agy models` lists the names. Omnigent seeds each Antigravity session's private copy from this file when it creates the session, so sessions made before an install keep the old model.
 
   A repo-owned key is reset to the repo's value (a host `outputStyle` or `env` change included), and a top-level key the repo stops setting stays on hosts that have it, so set its default in the repo to change it everywhere. An unparsable `settings.json` is left unchanged with a warning. `~/.codex/config.toml` is the host's except the `[otel]` block install owns at its end.
+- `~/.agents/loop.local.yml` — this machine's layer over the setup's `~/.agents/loop.yml` (the engineering loop's config, linked from `home/.agents/loop.yml`): a model this machine can't run, and its `host:` block, which says what the machine offers to the loop when it runs without Omnigent. The pack's `loop_config.py show --role <role>` prints which file each value came from. A generic example:
+
+  ```yaml
+  host:
+    name: build-box               # in place of the hostname
+    capabilities: [os:linux]      # what this machine offers: <namespace>:<name>
+    placement: auto               # manual: only a run that names this host
+    max_load: 8                   # the 1-minute load average ceiling
+  ```
+
+  A machine that had its own real `~/.agents/loop.yml` before install linked one gets a conflict for it, and the file stays as it is: move its values into `~/.agents/loop.local.yml`, delete it, and re-run `dotagents install`.
 - Files matching `*.local.*`, `.env*` under managed dotdirs — left alone by install
 
 ### Secret scanning

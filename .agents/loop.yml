@@ -1,0 +1,8 @@
+# The loop's operational config for this repo, over the setup's ~/.agents/loop.yml (omnigent-agents' loop_config.py;
+# `loop_config.py show` prints what wins and where it came from). The gatekeeping policy is .gatekeeper.yml; a
+# checkout's own values go in the gitignored .agents/loop.local.yml.
+
+cloud:
+  # workers, gates and the lead's own runs go to a Claude cloud session, set up by .agents/scripts/cloud-setup.sh,
+  # so the tests never load the owner's machines
+  worker: claude-cloud
