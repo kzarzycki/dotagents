@@ -37,7 +37,7 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [pre-commit]
-      - id: lint-loop-config # an unknown key or a wrong type fails here, not in a loop step that reads the file later
+      - id: lint:loop-config # an unknown key or a wrong type fails here, not in a loop step that reads the file later
         name: lint:loop-config
         language: system
         entry: sh -c 'PATH="$HOME/.local/share/mise/shims:$PATH" exec mise run lint:loop-config'
