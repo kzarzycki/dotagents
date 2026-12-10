@@ -204,7 +204,7 @@ The VPS exposes that loopback API through Tailscale **Serve** (not public Funnel
 
 ### claude-mods
 
-`settings.shared.json` declares the `claude-mods` marketplace from GitHub (`kzarzycki/claude-mods`), so all eight mods are available on every machine, and enables three on a personal host:
+`settings.shared.json` declares the `claude-mods` marketplace from GitHub (`kzarzycki/claude-mods`), so all eight mods are available on every machine, and enables three on a personal host. It sets `autoUpdate: true` on that marketplace, because Claude Code refreshes a third-party marketplace only when told to, so without it a host keeps the mods it first installed; other marketplaces stay manual, since their code isn't reviewed here:
 - `code-mode` gives the model a `repl` tool (the `work` overlay turns it off).
 - `self-compact` compacts at task boundaries.
 - `decision-model` judges, for `self-compact`, whether a turn finished a task. Without it, `self-compact` nudges with each prompt above its threshold instead.

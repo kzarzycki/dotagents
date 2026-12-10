@@ -169,7 +169,8 @@
       "source": {
         "source": "github",
         "repo": "kzarzycki/claude-mods"
-      }
+      },
+      "autoUpdate": true
     }
   },
   "pluginConfigs": {
