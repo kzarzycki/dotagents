@@ -331,9 +331,9 @@ class VerdictTests(unittest.TestCase):
     def test_resolve_review_model_prefers_slow_role_then_falls_back_to_default(self):
         self.assertEqual(
             audit.resolve_review_model(
-                "modelRoles:\n  slow: openai-codex/gpt-5.6-luna:high\n  default: openai-codex/gpt-6-astra\n"
+                "modelRoles:\n  slow: openai-codex/gpt-6-luna:high\n  default: openai-codex/gpt-6-astra\n"
             ),
-            "openai-codex/gpt-5.6-luna:high",
+            "openai-codex/gpt-6-luna:high",
         )
         self.assertEqual(
             audit.resolve_review_model("modelRoles:\n  default: openai-codex/gpt-6-astra\n"), "openai-codex/gpt-6-astra"
@@ -342,7 +342,7 @@ class VerdictTests(unittest.TestCase):
         self.assertEqual(audit.pin_review_effort("openai-codex/gpt-6-luna"), "openai-codex/gpt-6-luna:low")
         self.assertEqual(audit.pin_review_effort("openai-codex/gpt-6-luna:high"), "openai-codex/gpt-6-luna:high")
         with self.assertRaises(audit.Hold):
-            audit.resolve_review_model("modelRoles:\n  task: openai-codex/gpt-5.6-luna:xhigh\n")
+            audit.resolve_review_model("modelRoles:\n  task: openai-codex/gpt-6-luna:xhigh\n")
 
 
 class DependencyGateTests(unittest.TestCase):
