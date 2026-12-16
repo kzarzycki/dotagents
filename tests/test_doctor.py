@@ -611,3 +611,58 @@ def test_install_leaves_a_lock_that_apm_rewrote_as_it_was(tmp_path, monkeypatch)
     result = run_install(repo, home, "--profile", "vps")
     assert "INSTALLED: the pinned pack" in result.stdout, result.stdout + result.stderr
     assert (repo / "apm.lock.yaml").read_bytes() == before
+
+
+def hashed_lock(root, version, rel_file, digest):
+    root.mkdir(parents=True, exist_ok=True)
+    (root / "apm.lock.yaml").write_text(
+        f"dependencies:\n- repo_url: x/pack\n  version: {version}\n  deployed_files:\n  - {rel_file}\n"
+        f"  deployed_file_hashes:\n    {rel_file}: sha256:{digest}\n"
+    )
+
+
+def consumer_with_extra_script(tmp_path, repo):
+    project = tmp_path / "home/dev/proj"
+    skill(project / ".agents/skills", "demo", scripts=["run.sh", "old_helper.sh"])
+    lock(project, "0.26.0", ".agents/skills/demo")
+    return project
+
+
+def test_doctor_refuses_to_judge_consumers_when_its_own_pack_is_stale(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["run.sh"])
+    hashed_lock(repo, "0.26.0", ".agents/skills/demo/SKILL.md", "0" * 64)
+    consumer_with_extra_script(tmp_path, repo)
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1
+    assert "own pinned pack is stale" in result.stdout
+    assert "1 changed" in result.stdout
+    assert "mise run agent-sync" in result.stdout
+    assert "stale skill copy" not in result.stdout
+
+
+def test_doctor_refuses_to_judge_consumers_when_its_own_pack_lacks_a_locked_file(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["run.sh"])
+    lock(repo, "0.26.0", ".agents/skills/demo", ".agents/skills/gone")
+    consumer_with_extra_script(tmp_path, repo)
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1
+    assert "own pinned pack is stale" in result.stdout
+    assert "1 missing" in result.stdout
+    assert ".agents/skills/gone" in result.stdout
+    assert "mise run agent-sync" in result.stdout
+    assert "stale skill copy" not in result.stdout
+
+
+def test_doctor_judges_consumers_when_its_own_pack_matches_the_lock(tmp_path):
+    import hashlib
+
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["run.sh"])
+    digest = hashlib.sha256((repo / ".agents/skills/demo/SKILL.md").read_bytes()).hexdigest()
+    hashed_lock(repo, "0.26.0", ".agents/skills/demo/SKILL.md", digest)
+    project = consumer_with_extra_script(tmp_path, repo)
+    result = doctor(repo, home, tmp_path / "bin")
+    assert "own pinned pack is stale" not in result.stdout
+    assert f"stale skill copy: {project}/.agents/skills/demo" in result.stdout
