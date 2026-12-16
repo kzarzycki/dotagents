@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2026-12-16T05:35:18.612198+00:00'
+generated_at: '2026-12-16T05:42:48.949457+00:00'
 apm_version: 0.30.0
 dependencies:
 - repo_url: kzarzycki/agent-skills
@@ -614,9 +614,6 @@ dependencies:
   - .claude/skills/gatekeeper/policy.md
   - .claude/skills/gatekeeper/queue-only-ci.yml
   - .claude/skills/gatekeeper/scripts/.gitignore
-  - .claude/skills/gatekeeper/scripts/__pycache__/_guard_common.cpython-313.pyc
-  - .claude/skills/gatekeeper/scripts/__pycache__/hold_guard.cpython-313.pyc
-  - .claude/skills/gatekeeper/scripts/__pycache__/push_merge_guard.cpython-313.pyc
   - .claude/skills/gatekeeper/scripts/_guard_common.py
   - .claude/skills/gatekeeper/scripts/_installed.py
   - .claude/skills/gatekeeper/scripts/acceptance.py
@@ -672,9 +669,6 @@ dependencies:
     .claude/skills/gatekeeper/policy.md: sha256:76bbdba1b1fdda330c798d046e94abef96f9fe0834916276161d7c2d132b309c
     .claude/skills/gatekeeper/queue-only-ci.yml: sha256:1cb7dd5809f8dadb846c437c847e8d4d2d45df81589ea8c9bec01d2e1c0b7cc7
     .claude/skills/gatekeeper/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
-    .claude/skills/gatekeeper/scripts/__pycache__/_guard_common.cpython-313.pyc: sha256:20dc728235300806c6026fb0130393863ac87b084afaefbb22711811da1f6569
-    .claude/skills/gatekeeper/scripts/__pycache__/hold_guard.cpython-313.pyc: sha256:0621fcd18a6a61a087f49f9ef08a242d5f48952e6d0633cfc6c91033193cf02b
-    .claude/skills/gatekeeper/scripts/__pycache__/push_merge_guard.cpython-313.pyc: sha256:97709039ec22a23bcfd106bfe13e4f3707705aaf9c61fe45acbc9f86738d3264
     .claude/skills/gatekeeper/scripts/_guard_common.py: sha256:b148f0a0691794ff34e4db5a1545418c28abec7744c9c7c7c2befcc7331edf2a
     .claude/skills/gatekeeper/scripts/_installed.py: sha256:94c0384f2f8aec2beece40d0c0876a44d8be7f540397cef8ac03bbb6f510903f
     .claude/skills/gatekeeper/scripts/acceptance.py: sha256:eb5696570e7c737dccb040dbbd61afa9b56f80b7b6217354eed537f127f57b0f
@@ -2093,33 +2087,6 @@ deployments:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
   content_hash: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/gatekeeper/scripts/__pycache__/_guard_common.cpython-313.pyc
-  runtime: null
-  scope: project
-  owners:
-  - kzarzycki/agent-skills/gatekeeper
-  active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:20dc728235300806c6026fb0130393863ac87b084afaefbb22711811da1f6569
-- kind: project-relative
-  target: claude
-  value: .claude/skills/gatekeeper/scripts/__pycache__/hold_guard.cpython-313.pyc
-  runtime: null
-  scope: project
-  owners:
-  - kzarzycki/agent-skills/gatekeeper
-  active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:0621fcd18a6a61a087f49f9ef08a242d5f48952e6d0633cfc6c91033193cf02b
-- kind: project-relative
-  target: claude
-  value: .claude/skills/gatekeeper/scripts/__pycache__/push_merge_guard.cpython-313.pyc
-  runtime: null
-  scope: project
-  owners:
-  - kzarzycki/agent-skills/gatekeeper
-  active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:97709039ec22a23bcfd106bfe13e4f3707705aaf9c61fe45acbc9f86738d3264
 - kind: project-relative
   target: claude
   value: .claude/skills/gatekeeper/scripts/_guard_common.py
