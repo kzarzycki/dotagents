@@ -21,6 +21,7 @@ bot:
   # a pack bump a cloud worker pushes to claude/ready-pack-bump-<tag>: only the pin, its lock and what the pack
   # deploys, so a bump PR can't carry a change to the repo's own loop config past the verifier
   pack-bump:
+    verifier: tag-pin
     branch: claude/ready-pack-bump-
     paths:
       - apm.yml
