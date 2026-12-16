@@ -12,7 +12,7 @@ def test_every_step_is_logged_and_the_script_exits_zero_with_no_network(tmp_path
     home, repo, log = tmp_path / "home", tmp_path / "repo", tmp_path / "setup.log"
     home.mkdir()
     repo.mkdir()
-    (repo / "mise.toml").write_text('[tools]\n"github:microsoft/apm" = "0.30.0"\n')
+    (repo / "mise.toml").write_text('[tools]\n"github:microsoft/apm" = "0.33.0"\n')
     nowhere = (tmp_path / "none").as_uri()
     env = {
         "PATH": "/usr/bin:/bin",

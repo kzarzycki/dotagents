@@ -360,6 +360,39 @@ check_forwarders() {
   return "$found"
 }
 
+# The pinned pack must match apm.lock.yaml before any copy is judged against it:
+# a missing or stale own install would flag every up-to-date consumer repo. Each
+# `.agents/skills/` path the lock deploys must exist, and each one it records a
+# sha256 for must match. Prints what differs, and the action that clears it.
+check_own_pack_fresh() {
+  local lock="$REPO_ROOT/apm.lock.yaml" bad rel want have
+  [ -f "$lock" ] || return 0
+  bad=$(awk '
+    /^[^ ]/ { sec = "" }
+    /^  deployed_files:/ { sec = "f"; next }
+    /^  deployed_file_hashes:/ { sec = "h"; next }
+    /^  [^ -]/ { sec = "" }
+    sec == "f" && $1 == "-" && $2 ~ /^\.agents\/skills\// { print "P\t" $2 }
+    sec == "h" && $1 ~ /^\.agents\/skills\/.*:$/ { p = $1; sub(/:$/, "", p); h = $2; sub(/^sha256:/, "", h); print "H\t" p "\t" h }
+  ' "$lock" | {
+    local kind a b missing=0 stale=0 first=""
+    while IFS=$'\t' read -r kind a b; do
+      if [ "$kind" = P ]; then
+        [ -e "$REPO_ROOT/$a" ] || { missing=$((missing + 1)); first=${first:-$a}; }
+      elif [ -f "$REPO_ROOT/$a" ]; then
+        have=$({ sha256sum "$REPO_ROOT/$a" 2>/dev/null || shasum -a 256 "$REPO_ROOT/$a"; } | awk '{print $1}')
+        [ "$have" = "$b" ] || { stale=$((stale + 1)); first=${first:-$a}; }
+      fi
+    done
+    (( missing + stale )) && printf '%d missing, %d changed (first: %s)' "$missing" "$stale" "$first"
+    true
+  })
+  [ -z "$bad" ] || {
+    printf 'own pinned pack is stale: %s differs from apm.lock.yaml: %s; run `mise run agent-sync`\n' "$PINNED_SKILLS" "$bad"
+    return 1
+  }
+}
+
 # A skill script, in a skill path an agent loads (a project's or the global
 # .claude, .agents or .codex skills), that the pinned pack's skill of that name
 # doesn't have: an old pin, an old clone's install, a second copy of the skill.
@@ -384,6 +417,7 @@ check_stale_skill_copies() {
     printf 'no pinned pack: run `mise run setup:dev` in %s\n' "$REPO_ROOT"
     return 1
   }
+  check_own_pack_fresh || return 1
   local pinned_real
   pinned_real=$(cd "$PINNED_SKILLS" && pwd -P)
   # ponytail: a directory the account can't read (macOS TCC folders without Full
