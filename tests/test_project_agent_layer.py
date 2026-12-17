@@ -275,3 +275,48 @@ def test_runtime_artifacts_are_ignored():
             cwd=ROOT,
         )
         assert result.returncode == 0, path
+
+
+def run_frozen_sync(tmp_path, drift=False):
+    """Run the real agent-sync script, frozen, in a scratch git repo with a stub apm."""
+    run = tomllib.loads((ROOT / "mise.toml").read_text())["tasks"]["agent-sync"]["run"]
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "apm.yml").write_text("targets:\n- claude\n")
+    (repo / "apm.lock.yaml").write_text("lock: 1\n")
+    (repo / "AGENTS.md").write_text("committed\n")
+    (repo / ".gitignore").write_text("apm_modules/\n")
+    stale = repo / "apm_modules/pack"
+    stale.mkdir(parents=True)
+    (stale / "apm.yml").write_text("version: old\n")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    stub = bin_dir / "apm"
+    stub.write_text(
+        "#!/bin/sh\n"
+        'if [ "$1 $2" = "install --frozen" ] && [ -e apm_modules/pack/apm.yml ]; then\n'
+        '  echo "incompatible immutable requirements" >&2; exit 1\n'
+        "fi\n"
+        + ('if [ "$1" = compile ]; then echo drifted > AGENTS.md; fi\n' if drift else "")
+        + "exit 0\n"
+    )
+    stub.chmod(0o755)
+    env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "usage_frozen": "true"}
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com"]
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
+    subprocess.run([*git, "commit", "-qm", "init"], cwd=repo, check=True)
+    # mise runs task scripts with errexit, so use -e
+    return subprocess.run(["bash", "-ec", run], cwd=repo, env=env, text=True, capture_output=True)
+
+
+def test_agent_sync_frozen_ignores_stale_apm_modules(tmp_path):
+    result = run_frozen_sync(tmp_path)
+    assert result.returncode == 0, result.stderr
+    assert not (tmp_path / "repo/apm_modules").exists()
+
+
+def test_agent_sync_frozen_still_reports_real_drift(tmp_path):
+    result = run_frozen_sync(tmp_path, drift=True)
+    assert result.returncode == 1
+    assert "frozen agent configuration changed" in result.stderr
