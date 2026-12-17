@@ -306,7 +306,8 @@ def run_frozen_sync(tmp_path, drift=False):
     subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
     subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
     subprocess.run([*git, "commit", "-qm", "init"], cwd=repo, check=True)
-    return subprocess.run(["bash", "-c", run], cwd=repo, env=env, text=True, capture_output=True)
+    # mise runs task scripts with errexit, so use -e
+    return subprocess.run(["bash", "-ec", run], cwd=repo, env=env, text=True, capture_output=True)
 
 
 def test_agent_sync_frozen_ignores_stale_apm_modules(tmp_path):
