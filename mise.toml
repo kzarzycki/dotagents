@@ -61,6 +61,9 @@ case "$mode" in
   default) apm install --target "$agent_targets" ;;
   refresh) apm update --yes --target "$agent_targets" ;;
   frozen)
+    # apm_modules/ is gitignored cache; a copy left by an older pack version makes
+    # --frozen fail on stale immutable requirements, so resolve from apm.lock.yaml only.
+    rm -rf apm_modules
     apm install --frozen --target "$agent_targets"
     apm audit --ci --no-policy
     ;;
