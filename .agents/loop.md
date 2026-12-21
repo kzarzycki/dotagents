@@ -24,11 +24,11 @@ Run from the branch, never against the real `$HOME`:
 
 Only people approve. `.gatekeeper.yml` has no `spec` policy, so every spec waits for the owner. The
 merge proof is the `check` check that GitHub Actions (`.github/workflows/ci.yml`) runs on
-the PR head: `mise run check-fast` (the affected tests and the frozen agent-config check; the full `mise run check` runs nightly), `checks.affected` in `.gatekeeper.yml`, on every PR with no path filter, since a required check a
-filter skips never reports. `risk.verifier: true` lets the verifier decide what is
+the PR head: `mise run check-fast` (the affected tests and the frozen agent-config check; the full `mise run check` runs nightly), `checks.changed` in `.gatekeeper.yml`, on every PR with no path filter, since a required check a
+filter skips never reports. `when: {verifier: true}` on the `high` row of `risk.levels` lets the verifier decide what is
 high risk: a pass on the head whose `Risk:` line says anything but `low` holds the merge for
 the owner's `approved:merge`, and so do a `risk:high` label and a change to `.gatekeeper.yml` or `.agents/loop.yml`
-(`risk.paths`), since either changes how every later PR is judged.
+(that row's `paths`), since either changes how every later PR is judged.
 
 ## In use
 
@@ -46,7 +46,7 @@ tasks call. Remove it with `git worktree remove`.
 
 ## Affected tests
 
-`mise run test:affected` (inside `checks.affected`) reads only `git diff` against `GATE_BASE` (else `origin/main`), so it needs no saved state on a fresh clone or in CI, and runs everything when the base can't be diffed, or when the change touches anything but test files and docs: the installer tests read `home/`, `bin/` and `lib/` through paths no name search sees, so the selection only narrows a tests-only or docs-only change. CI runs it on a PR and on push to main (`mise run check-fast`); the nightly workflow runs the full `mise run check`, so a break the selection misses shows up there.
+`mise run test:affected` (inside `checks.changed`) reads only `git diff` against `GATE_BASE` (else `origin/main`), so it needs no saved state on a fresh clone or in CI, and runs everything when the base can't be diffed, or when the change touches anything but test files and docs: the installer tests read `home/`, `bin/` and `lib/` through paths no name search sees, so the selection only narrows a tests-only or docs-only change. CI runs it on a PR and on push to main (`mise run check-fast`); the nightly workflow runs the full `mise run check`, so a break the selection misses shows up there.
 
 ## Verifier checklist
 
