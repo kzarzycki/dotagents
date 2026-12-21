@@ -13,6 +13,9 @@ agents:
   worker:
     harness: claude
     model: opus
+    by_size:
+      XS: {model: sonnet}
+      S: {model: sonnet}
   helper:
     harness: claude
     model: sonnet

@@ -1494,15 +1494,16 @@ if command -v jq >/dev/null 2>&1; then
 fi
 
 # A family's frontier model above `top` (Claude Fable, pre-6.3 Codex Astra)
-# never runs, because it costs several times `top`. `gpt-6.3-astra` is the
-# Codex high tier and is allowed. Install keeps host keys, so a default
-# set on the host would go unnoticed: report it and leave it, since which model
-# a host runs is the owner's call. Codex: top-level `model` and each
+# never runs, because it costs several times `top`. Codex Astra from 6.3 on is
+# the high tier and is allowed, so a new release needs no edit here. Install
+# keeps host keys, so a default set on the host would go unnoticed: report it
+# and leave it, since which model a host runs is the owner's call. Codex: top-level `model` and each
 # [profiles.*] `model`, in the shared config and in each Omnigent session's
 # private copy, which Omnigent makes only when it is missing, so a stale default
 # outlives a fix to the shared file. Claude Code: settings.json `model`.
 # ponytail: line-based TOML read, misses inline tables (profiles = { x = { model = .. } }).
 frontier_rule='frontier models above top (Claude Fable, pre-6.3 Codex Astra) never run; set a top-tier model'
+astra_allowed='gpt-(6[.]([3-9]|[1-9][0-9]+)|([7-9]|[1-9][0-9]+)([.][0-9]+)?)-astra'
 codex_configs=()
 for f in "$HOME/.codex/config.toml" "$HOME"/.omnigent/codex-native/*/codex-home/config.toml; do
   [ -f "$f" ] && codex_configs+=("$f")
@@ -1511,7 +1512,7 @@ if is_selected ".codex" && (( ${#codex_configs[@]} )); then
   while IFS= read -r hit; do
     printf 'WARNING: %s is a frontier model; %s\n' "$hit" "$frontier_rule" >&2
     problems=$((problems + 1))
-  done < <(awk '
+  done < <(awk -v astra_allowed="$astra_allowed" '
     FNR == 1 { tbl = "" }
     /^[[:space:]]*\[/ { tbl = $0; sub(/^[[:space:]]*/, "", tbl); if (match(tbl, /^[^]]*\]+/)) tbl = substr(tbl, 1, RLENGTH); next }
     /^[[:space:]]*[^#=]+=/ {
@@ -1519,12 +1520,12 @@ if is_selected ".codex" && (( ${#codex_configs[@]} )); then
       v = $0; sub(/^[^=]*=[[:space:]]*/, "", v)
       if (!match(v, /^"[^"]*"|^'\''[^'\'']*'\''/)) next
       v = substr(v, 1, RLENGTH); lv = tolower(v); t = tbl; gsub(/[[:space:]"'\'']/, "", t)
-      if (((t == "" && (k == "model" || k ~ /^profiles\..+\.model$/)) || (t ~ /^\[profiles\./ && k == "model") || (t == "[profiles]" && k ~ /^.+\.model$/)) && (lv ~ /fable/ || (lv ~ /astra/ && lv !~ /gpt-6\.3-astra/)))
+      if (((t == "" && (k == "model" || k ~ /^profiles\..+\.model$/)) || (t ~ /^\[profiles\./ && k == "model") || (t == "[profiles]" && k ~ /^.+\.model$/)) && (lv ~ /fable/ || (lv ~ /astra/ && lv !~ astra_allowed)))
         print FILENAME ": " (tbl == "" ? "" : tbl " ") k " = " v
     }' "${codex_configs[@]}")
 fi
 if is_selected ".claude" && command -v jq >/dev/null 2>&1 \
-  && claude_model=$(jq -r '.model | strings | select(ascii_downcase | test("fable") or (test("astra") and (test("gpt-6\\.3-astra") | not)))' "$HOME/.claude/settings.json" 2>/dev/null) \
+  && claude_model=$(jq -r --arg ok "$astra_allowed" '.model | strings | select(ascii_downcase | test("fable") or (test("astra") and (test($ok) | not)))' "$HOME/.claude/settings.json" 2>/dev/null) \
   && [ -n "$claude_model" ]; then
   printf 'WARNING: %s: model = "%s" is a frontier model; %s\n' "$HOME/.claude/settings.json" "$claude_model" "$frontier_rule" >&2
   problems=$((problems + 1))
