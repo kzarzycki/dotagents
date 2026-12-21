@@ -54,7 +54,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\" ]; then HINDSIGHT_API_LLM_PROVIDER=openai-codex HINDSIGHT_API_LLM_MODEL=gpt-6.1-terra node \"$HOME/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\"; fi",
+            "command": "if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\" ]; then node \"$HOME/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\"; fi",
             "timeout": 30
           }
         ]
@@ -65,7 +65,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-hook.js\" ]; then HINDSIGHT_API_LLM_PROVIDER=openai-codex HINDSIGHT_API_LLM_MODEL=gpt-6.1-terra node \"$HOME/.hindsight/coding-agents/dist/claude-hook.js\"; fi",
+            "command": "if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-hook.js\" ]; then node \"$HOME/.hindsight/coding-agents/dist/claude-hook.js\"; fi",
             "timeout": 30
           }
         ]
@@ -76,7 +76,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-stop-hook.js\" ]; then HINDSIGHT_API_LLM_PROVIDER=openai-codex HINDSIGHT_API_LLM_MODEL=gpt-6.1-terra node \"$HOME/.hindsight/coding-agents/dist/claude-stop-hook.js\"; fi",
+            "command": "if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-stop-hook.js\" ]; then node \"$HOME/.hindsight/coding-agents/dist/claude-stop-hook.js\"; fi",
             "timeout": 60
           }
         ]

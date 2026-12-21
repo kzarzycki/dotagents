@@ -1,5 +1,6 @@
 import json
 
+import pytest
 from test_install_subsets import make_checkout, run_install
 
 
@@ -41,3 +42,31 @@ def test_frontier_default_model_fails_install_and_is_kept(tmp_path):
     result = run_install(repo, home, "--profile", "vps")
     assert result.returncode == 0, result.stdout + result.stderr
     assert "frontier" not in result.stderr
+
+
+@pytest.mark.parametrize(
+    "model, allowed",
+    [
+        ("gpt-6-astra", False),
+        ("gpt-6.2-astra", False),
+        ("gpt-5.9-astra", False),
+        ("astra", False),
+        ("gpt-6.3-astra", True),
+        ("openai-codex/gpt-6.4-astra", True),
+        ("gpt-6.10-astra", True),
+        ("gpt-7-astra", True),
+        ("gpt-10.1-astra", True),
+    ],
+)
+def test_astra_is_allowed_from_6_3_on(tmp_path, model, allowed):
+    repo, home = make_checkout(tmp_path)
+    codex = home / ".codex/config.toml"
+    codex.parent.mkdir()
+    codex.write_text(f'model = "{model}"\n')
+    settings = home / ".claude/settings.json"
+    settings.parent.mkdir()
+    settings.write_text(json.dumps({"model": model}))
+
+    result = run_install(repo, home, "--profile", "vps")
+    lines = [line for line in result.stderr.splitlines() if "is a frontier model" in line]
+    assert len(lines) == (0 if allowed else 2), result.stderr
