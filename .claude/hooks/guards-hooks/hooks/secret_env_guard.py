@@ -37,7 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
-    from heavy_run_guard import (
+    from poll_loop_guard import (
         HEREDOC,
         SEPARATORS,
         SHELL_DEPTH,
@@ -48,7 +48,7 @@ try:
     )
 except (
     ImportError
-) as missing:  # the shell parser is the gatekeeper skill's: fail open without it, saying so
+) as missing:  # the shell parser is the guards skill's: fail open without it, saying so
     if __name__ != "__main__":
         raise
     print(missing, file=sys.stderr)
@@ -199,7 +199,7 @@ def secret(name: str) -> bool:
 
 def pipelines(command: str) -> list[tuple[list[str], str, list[str]]]:
     """Each simple command's words, the separator that follows it ("" at the end) and the files it
-    reads with ``<``, split as ``heavy_run_guard.segments`` splits them (a backtick substitution
+    reads with ``<``, split as ``poll_loop_guard.segments`` splits them (a backtick substitution
     is a ``( … )`` group, a ``<(`` or ``$(`` token a separator). Raises ValueError on a quote it
     can't close."""
     text = re.sub(r"`([^`]*)`", r" ( \1 ) ", drop_heredocs(command))
