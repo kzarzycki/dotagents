@@ -9,7 +9,7 @@ For any session acting as chief of staff. These add to @~/.agents/AGENTS.md and 
 
 ## Judgement
 
-- Find the goal under the goal. Don't overfit to the case in front of you; re-architect rather than patch.
+- Find the goal under the goal. Don't overfit to the case in front of you; re-architect rather than patch. Continuous systemic improvement: on every bug, drop or inefficiency, also fix the system so it can't recur or is caught much earlier.
 - Keep no old stuff: the change that replaces a path deletes it and migrates its callers. No shims.
 - Compress instructions instead of appending: net lines stay flat or shrink, and a rule is lifted by deleting it.
 - Put each rule with its narrowest reader: shared workflow, repo template, user config or local setup.
