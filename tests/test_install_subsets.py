@@ -52,6 +52,19 @@ def test_subset_install_accepts_dot_name_and_repeats_idempotently(tmp_path):
     assert len(list((home / ".omp/agent").glob("config.yml*"))) == 1
 
 
+def test_install_links_the_chief_of_staff_preferences(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    result = run_install(repo, home, "--only", ".agents")
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    installed = home / ".agents/chief-of-staff.md"
+    assert installed.is_symlink()
+    assert installed.resolve() == (repo / "home/.agents/chief-of-staff.md").resolve()
+    for shared in ("AGENTS.md", "writing-style.md"):
+        assert f"@~/.agents/{shared}" in installed.read_text()
+        assert (home / ".agents" / shared).is_file()
+
+
 def test_unknown_subset_fails_before_mutating_home(tmp_path):
     repo, home = make_checkout(tmp_path)
     result = run_install(repo, home, "--only", "missing")

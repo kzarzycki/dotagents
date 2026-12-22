@@ -19,6 +19,7 @@ dotagents/
 └── home/               ← install payload; 1:1 mirror of ~/
     ├── .agents/
     │   ├── AGENTS.md   ← canonical user behavioral spec, including Ponytail
+    │   ├── chief-of-staff.md ← coordinator preferences a chief-of-staff home includes
     │   ├── loop.yml    ← the setup's loop config: harness and model per role (see Local overrides)
     │   └── env.sh      ← shell extensions for managed tools (PATH, tool env)
     ├── .claude/
