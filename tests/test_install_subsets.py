@@ -63,6 +63,8 @@ def test_install_links_the_chief_of_staff_preferences(tmp_path):
     for shared in ("AGENTS.md", "writing-style.md"):
         assert f"@~/.agents/{shared}" in installed.read_text()
         assert (home / ".agents" / shared).is_file()
+    judgement = installed.read_text().split("## Judgement\n")[1].split("\n## ")[0]
+    assert "Continuous systemic improvement:" in judgement
 
 
 def test_unknown_subset_fails_before_mutating_home(tmp_path):
