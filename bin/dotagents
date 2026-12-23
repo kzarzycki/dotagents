@@ -1532,7 +1532,7 @@ if (( ! ONLY_MODE )) || is_selected ".agents"; then
       problems=$((problems + 1))
       continue
     fi
-    if (( ! DRY_RUN )) && ! requirement_met "$tool" "$min"; then
+    if (( ! DRY_RUN )) && { ! requirement_met "$tool" "$min" || (( REQ_TIMED_OUT )); }; then
       printf 'WARNING: %s did not provide %s >= %s for skill %s\n' "$via" "$tool" "${min:-any}" "$skill" >&2
       problems=$((problems + 1))
       continue

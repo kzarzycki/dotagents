@@ -40,6 +40,7 @@ def sandbox(tmp_path, request):
         result = subprocess.run(
             ["/bin/bash", str(repo / "bin/dotagents"), "install", "--no-pull", *args],
             env=env,
+            input="not for any command\n",
             capture_output=True,
             text=True,
             timeout=60,
@@ -98,7 +99,8 @@ def test_hung_tool_step_times_out_and_counts_as_a_problem(sandbox, tmp_path, hun
     # tmp_path is the brew prefix, so a fake htool on PATH counts as Homebrew's copy
     answers_prefix = f'[ "$1" = --prefix ] && {{ echo {tmp_path}; exit 0; }}'
     brew = fakes / "brew"
-    brew.write_text(f"#!/bin/sh\n{answers_prefix}\nexit 0\n")
+    brew_calls = tmp_path / "brew-calls"
+    brew.write_text(f'#!/bin/sh\necho "$1" >> {brew_calls}\n{answers_prefix}\nexit 0\n')
     brew.chmod(0o755)
     if hung == "probe":
         hang(fakes / "htool", pids)
@@ -119,6 +121,23 @@ def test_hung_tool_step_times_out_and_counts_as_a_problem(sandbox, tmp_path, hun
     assert result.returncode == 1, result.stdout + result.stderr
     assert f"WARNING: timed out after 1s: {shown}" in result.stderr
     assert "0 validation problems" not in result.stdout
+    if hung == "probe":
+        assert "upgrade" not in brew_calls.read_text(), "upgraded a tool on a hung version probe"
+    assert_all_dead(pids)
+
+
+def test_hung_probe_of_a_newly_provided_tool_counts_as_a_problem(sandbox, tmp_path):
+    repo, _, fakes, install = sandbox
+    pids, hung_tool = tmp_path / "pids", tmp_path / "hung-tool"
+    skill(repo / ".agents/skills", "demo", requires="htool", scripts=["demo.sh"])
+    hang(hung_tool, pids)
+    (fakes / "mise").write_text(f"#!/bin/sh\ncp {hung_tool} {fakes}/htool\n")
+    (fakes / "mise").chmod(0o755)
+    result = install("--only", ".agents")
+
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "WARNING: timed out after 1s: htool --version" in result.stderr
+    assert "PROVIDED:" not in result.stdout
     assert_all_dead(pids)
 
 
