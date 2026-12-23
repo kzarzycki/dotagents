@@ -364,7 +364,7 @@ skill_requirements() {
         if (index(tool, ">=")) { min = substr(tool, index(tool, ">=") + 2); tool = substr(tool, 1, index(tool, ">=") - 1) }
         print tool "|" min "|" skill
       }
-    }' "${files[@]}"
+    }' "${files[@]}" </dev/null
 }
 
 # The first dotted number a tool's --version prints, from an agent shell's PATH.
@@ -408,7 +408,10 @@ check_requirements() {
 # script that runs `<skills dir>/<name>` (orchestrating-agents' omnigent_agent.py),
 # found beside the skill in the dir it is reached through.
 forwarder_targets() {
-  grep -hEs '^skill = "[a-z0-9-]+"$' "$1"/scripts/*.py 2>/dev/null | sed -E 's/^skill = "(.*)"$/\1/' | sort -u
+  # Under nullglob a skill with no scripts leaves grep no file, and it would read stdin.
+  local files=("$1"/scripts/*.py)
+  ((${#files[@]})) || return 0
+  grep -hEs '^skill = "[a-z0-9-]+"$' "${files[@]}" </dev/null 2>/dev/null | sed -E 's/^skill = "(.*)"$/\1/' | sort -u
 }
 
 # A forwarder in a skills dir whose target skill is not beside it: one line each,
@@ -1608,7 +1611,7 @@ if is_selected ".codex" && (( ${#codex_configs[@]} )); then
       v = substr(v, 1, RLENGTH); lv = tolower(v); t = tbl; gsub(/[[:space:]"'\'']/, "", t)
       if (((t == "" && (k == "model" || k ~ /^profiles\..+\.model$/)) || (t ~ /^\[profiles\./ && k == "model") || (t == "[profiles]" && k ~ /^.+\.model$/)) && (lv ~ /fable/ || (lv ~ /astra/ && lv !~ astra_allowed)))
         print FILENAME ": " (tbl == "" ? "" : tbl " ") k " = " v
-    }' "${codex_configs[@]}")
+    }' "${codex_configs[@]}" </dev/null)
 fi
 if is_selected ".claude" && command -v jq >/dev/null 2>&1 \
   && claude_model=$(jq -r --arg ok "$astra_allowed" '.model | strings | select(ascii_downcase | test("fable") or (test("astra") and (test($ok) | not)))' "$HOME/.claude/settings.json" 2>/dev/null) \
