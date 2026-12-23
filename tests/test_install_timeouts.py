@@ -28,7 +28,7 @@ def sandbox(tmp_path, request):
         system = tmp_path / "system"
         system.mkdir()
         for tool in [*Path("/usr/bin").iterdir(), *Path("/bin").iterdir()]:
-            if tool.name not in ("timeout", "gtimeout", "python3") and not (system / tool.name).exists():
+            if tool.name not in ("timeout", "gtimeout", "python3") and not (system / tool.name).is_symlink():
                 (system / tool.name).symlink_to(tool)
         (system / "python3").symlink_to(sys.executable)
         path = str(system)
