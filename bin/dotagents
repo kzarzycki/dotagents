@@ -159,6 +159,68 @@ run() {
   fi
 }
 
+# Run an external command with stdin closed and a time limit, so a stalled
+# download, lock or prompt can't hang the script. On expiry the command's process
+# group is killed, fd 3 (the script's own stderr, so a caller's 2>/dev/null
+# doesn't hide it) gets a warning, and the status is 124. DOTAGENTS_CMD_TIMEOUT
+# (whole seconds) overrides both limits.
+# ponytail: the command runs outside the terminal's process group, so with GNU
+# timeout a Ctrl-C takes effect only when it ends or hits its limit.
+case "${DOTAGENTS_CMD_TIMEOUT:-1}" in
+  *[!0-9]*|0*) echo "dotagents: DOTAGENTS_CMD_TIMEOUT must be a whole number of seconds above 0" >&2; exit 2 ;;
+esac
+PKG_TIMEOUT=${DOTAGENTS_CMD_TIMEOUT:-300}
+PROBE_TIMEOUT=${DOTAGENTS_CMD_TIMEOUT:-15}
+exec 3>&2
+
+bounded() {
+  local secs=$1 start=$SECONDS rc=0 bin
+  shift
+  if bin=$(command -v timeout || command -v gtimeout); then
+    "$bin" -k 5 "$secs" "$@" </dev/null || rc=$?
+    # 137: it ignored TERM and -k had to KILL it
+    if (( rc == 137 && SECONDS - start >= secs )); then rc=124; fi
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 -c '
+import os, signal, subprocess, sys
+
+def stop(*_):
+    raise KeyboardInterrupt
+
+def kill(child, sig):
+    try:
+        os.killpg(child.pid, sig)
+    except OSError:
+        pass
+
+for sig in (signal.SIGTERM, signal.SIGHUP):
+    signal.signal(sig, stop)
+try:
+    child = subprocess.Popen(sys.argv[2:], start_new_session=True)
+except FileNotFoundError:
+    sys.exit(127)
+except OSError:
+    sys.exit(126)
+try:
+    rc = child.wait(int(sys.argv[1]))
+    sys.exit(rc if rc >= 0 else 128 - rc)
+except (subprocess.TimeoutExpired, KeyboardInterrupt) as why:
+    kill(child, signal.SIGTERM)
+    try:
+        child.wait(5)
+    except subprocess.TimeoutExpired:
+        pass
+    kill(child, signal.SIGKILL)
+    child.wait()
+    sys.exit(130 if isinstance(why, KeyboardInterrupt) else 124)
+' "$secs" "$@" </dev/null || rc=$?
+  else
+    "$@" </dev/null || rc=$?
+  fi
+  if (( rc == 124 )); then printf 'WARNING: timed out after %ss: %s\n' "$secs" "$*" >&3; fi
+  return "$rc"
+}
+
 # Arm the pre-commit *framework* (each repo's .pre-commit-config.yaml: ruff,
 # gitleaks, ...) so a bad commit fails locally before CI. Two idempotent halves:
 # (a) git's template dir auto-arms every FUTURE clone/init; (b) a depth-limited
@@ -306,17 +368,23 @@ skill_requirements() {
 }
 
 # The first dotted number a tool's --version prints, from an agent shell's PATH.
+# Status 1 only when the probe timed out.
 tool_version() {
-  PATH="$AGENT_PATH" "$1" --version 2>/dev/null | grep -Eom1 '[0-9]+(\.[0-9]+)+' || true
+  local out rc=0
+  out=$(PATH="$AGENT_PATH" bounded "$PROBE_TIMEOUT" "$1" --version 2>/dev/null) || rc=$?
+  printf '%s\n' "$out" | grep -Eom1 '[0-9]+(\.[0-9]+)+' || true
+  (( rc != 124 ))
 }
 
 version_ge() {
   [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | head -1)" = "$2" ]
 }
 
-# 0 when an agent shell's tool meets the minimum; REQ_HAVE is the version it found.
+# 0 when an agent shell's tool meets the minimum; REQ_HAVE is the version it
+# found, REQ_TIMED_OUT is 1 when its version probe hung.
 requirement_met() {
-  REQ_HAVE=$(tool_version "$1")
+  REQ_TIMED_OUT=0
+  REQ_HAVE=$(tool_version "$1") || REQ_TIMED_OUT=1
   PATH="$AGENT_PATH" command -v "$1" >/dev/null 2>&1 || return 1
   [ -z "$2" ] || { [ -n "$REQ_HAVE" ] && version_ge "$REQ_HAVE" "$2"; }
 }
@@ -748,7 +816,7 @@ if { (( ! ONLY_MODE )) || is_selected ".agents"; } && [ -f "$REPO_ROOT/apm.lock.
   if (( DRY_RUN )); then
     printf 'DRY: cd %s && mise exec -- apm install --frozen\n' "$REPO_ROOT"
   elif lock_keep=$(mktemp) && cp "$REPO_ROOT/apm.lock.yaml" "$lock_keep" \
-    && { rm -f "$PACK_STAMP" && (cd "$REPO_ROOT" && mise exec -- apm install --frozen >/dev/null); apm_rc=$?
+    && { rm -f "$PACK_STAMP" && (cd "$REPO_ROOT" && bounded "$PKG_TIMEOUT" mise exec -- apm install --frozen >/dev/null); apm_rc=$?
          # an apm that rewrites the lock it was told to keep must not leave the checkout dirty
          cmp -s "$lock_keep" "$REPO_ROOT/apm.lock.yaml" || cp "$lock_keep" "$REPO_ROOT/apm.lock.yaml"
          rm -f "$lock_keep"; [ "$apm_rc" -eq 0 ]; }; then
@@ -1408,9 +1476,27 @@ problems=$pack_failed
 # shims after the system dirs. Any other copy (a system package) is reported for
 # its own package manager, never shadowed.
 if (( ! ONLY_MODE )) || is_selected ".agents"; then
-  brew_prefix=$(brew --prefix 2>/dev/null || true)
+  brew_rc=0
+  brew_prefix=$(bounded "$PROBE_TIMEOUT" brew --prefix 2>/dev/null) || brew_rc=$?
+  if (( brew_rc != 0 )); then brew_prefix=""; fi
+  if (( brew_rc == 124 )); then problems=$((problems + 1)); fi
+  # run, with the package-manager time limit
+  run_bounded() {
+    if (( DRY_RUN )); then
+      printf 'DRY: %s\n' "$*"
+    else
+      bounded "$PKG_TIMEOUT" "$@"
+    fi
+  }
   while IFS='|' read -r tool min skill; do
-    if requirement_met "$tool" "$min"; then
+    met=0
+    requirement_met "$tool" "$min" || met=$?
+    # a hung probe says nothing about the version: don't upgrade on it
+    if (( REQ_TIMED_OUT )); then
+      problems=$((problems + 1))
+      continue
+    fi
+    if (( met == 0 )); then
       printf 'TOOL: %s %s at %s, for skill %s%s\n' "$tool" "${REQ_HAVE:-(no version)}" \
         "$(PATH="$AGENT_PATH" command -v "$tool")" "$skill" "${min:+ (needs >= $min)}"
       continue
@@ -1419,7 +1505,7 @@ if (( ! ONLY_MODE )) || is_selected ".agents"; then
     link="$HOME/.local/bin/$tool"
     if [ -n "$found" ] && [ -n "$brew_prefix" ] && [ "${found#"$brew_prefix"/}" != "$found" ]; then
       via=brew
-      run brew upgrade "$tool" || true
+      run_bounded brew upgrade "$tool" || true
     elif [ -z "$found" ] || [ "$found" = "$MISE_SHIMS/$tool" ] \
       || { [ "$found" = "$link" ] && [ "$(readlink "$link")" = "$MISE_SHIMS/$tool" ]; }; then
       via=mise
@@ -1436,9 +1522,9 @@ if (( ! ONLY_MODE )) || is_selected ".agents"; then
       # mise fails, writing no config, when it can't provide the tool: a platform
       # its backend has no build for (ttyd's aqua package has none for macOS), or
       # an unreachable registry. Homebrew provides it then, where the host has it.
-      if ! run mise use -g "$tool@latest" && [ -n "$brew_prefix" ]; then
+      if ! run_bounded mise use -g "$tool@latest" && [ -n "$brew_prefix" ]; then
         via=brew
-        run brew install "$tool" || true
+        run_bounded brew install "$tool" || true
       fi
     else
       printf 'WARNING: %s %s at %s is too old for skill %s (needs >= %s); upgrade it with the package manager that installed it\n' \
@@ -1446,7 +1532,7 @@ if (( ! ONLY_MODE )) || is_selected ".agents"; then
       problems=$((problems + 1))
       continue
     fi
-    if (( ! DRY_RUN )) && ! requirement_met "$tool" "$min"; then
+    if (( ! DRY_RUN )) && { ! requirement_met "$tool" "$min" || (( REQ_TIMED_OUT )); }; then
       printf 'WARNING: %s did not provide %s >= %s for skill %s\n' "$via" "$tool" "${min:-any}" "$skill" >&2
       problems=$((problems + 1))
       continue
@@ -1476,7 +1562,7 @@ if (( ! ONLY_MODE )) || is_selected ".local"; then
   if [ -n "$gh_quota" ] && command -v python3 >/dev/null 2>&1; then
     if (( DRY_RUN )); then
       printf 'DRY: python3 %s install\n' "$gh_quota"
-    elif out=$(PATH="$HOME/.local/bin:$PATH" python3 "$gh_quota" install 2>&1); then
+    elif out=$(PATH="$HOME/.local/bin:$PATH" bounded "$PROBE_TIMEOUT" python3 "$gh_quota" install 2>&1); then
       printf 'GH-QUOTA: %s\n' "$out"
     else
       printf 'WARNING: gh-quota shim not installed: %s\n' "$out" >&2
