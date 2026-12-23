@@ -9,7 +9,7 @@
     "BRIDGE_TLS": "1",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_CODE_TEAMMATE_MODE": "tmux",
-    "MAX_THINKING_TOKENS": "32000",
+    "MAX_THINKING_TOKENS": "8000",
     "CLAUDE_CODE_FORK_SUBAGENT": "1",
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
     "CLAUDE_CODE_WORKFLOWS": "1",
@@ -54,7 +54,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\" ]; then node \"$HOME/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\"; fi",
+            "command": "case \"${AGENT_ROLE:-${OMNIGENT_ROLE:-${OMNI_ROLE:-}}}\" in worker|verifier|cron) exit 0 ;; esac; if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\" ]; then node \"$HOME/.hindsight/coding-agents/dist/claude-sessionstart-hook.js\"; fi",
             "timeout": 30
           }
         ]
@@ -65,7 +65,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-hook.js\" ]; then node \"$HOME/.hindsight/coding-agents/dist/claude-hook.js\"; fi",
+            "command": "case \"${AGENT_ROLE:-${OMNIGENT_ROLE:-${OMNI_ROLE:-}}}\" in worker|verifier|cron) exit 0 ;; esac; if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-hook.js\" ]; then node \"$HOME/.hindsight/coding-agents/dist/claude-hook.js\"; fi",
             "timeout": 30
           }
         ]
@@ -76,7 +76,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-stop-hook.js\" ]; then node \"$HOME/.hindsight/coding-agents/dist/claude-stop-hook.js\"; fi",
+            "command": "case \"${AGENT_ROLE:-${OMNIGENT_ROLE:-${OMNI_ROLE:-}}}\" in worker|verifier|cron) exit 0 ;; esac; if [ -f \"$HOME/.hindsight/coding-agents/dist/claude-stop-hook.js\" ]; then node \"$HOME/.hindsight/coding-agents/dist/claude-stop-hook.js\"; fi",
             "timeout": 60
           }
         ]
