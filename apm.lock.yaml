@@ -1,13 +1,13 @@
 lockfile_version: '1'
-generated_at: '2026-12-23T02:01:57.279197+00:00'
+generated_at: '2026-12-24T05:51:31.677338+00:00'
 apm_version: 0.33.0
 dependencies:
 - repo_url: kzarzycki/agent-skills
   name: engineering
   host: github.com
-  resolved_commit: 1754876ada1f67f712afcfbefb17c0aef9b079af
-  resolved_ref: engineering-v0.37.156-dev
-  version: 0.37.156
+  resolved_commit: 0d15af001144b724224b74061b22b8eba4523fe1
+  resolved_ref: engineering-v0.37.174-dev
+  version: 0.37.174
   virtual_path: engineering
   is_virtual: true
   package_type: skill_bundle
@@ -109,6 +109,12 @@ dependencies:
   - .agents/skills/retro
   - .agents/skills/retro/SKILL.md
   - .agents/skills/retro/agents/openai.yaml
+  - .agents/skills/security-review
+  - .agents/skills/security-review/LICENSE
+  - .agents/skills/security-review/SKILL.md
+  - .agents/skills/spec-challenger
+  - .agents/skills/spec-challenger/SKILL.md
+  - .agents/skills/spec-challenger/agents/openai.yaml
   - .agents/skills/tdd
   - .agents/skills/tdd/SKILL.md
   - .agents/skills/tdd/agents/openai.yaml
@@ -236,6 +242,12 @@ dependencies:
   - .claude/skills/retro
   - .claude/skills/retro/SKILL.md
   - .claude/skills/retro/agents/openai.yaml
+  - .claude/skills/security-review
+  - .claude/skills/security-review/LICENSE
+  - .claude/skills/security-review/SKILL.md
+  - .claude/skills/spec-challenger
+  - .claude/skills/spec-challenger/SKILL.md
+  - .claude/skills/spec-challenger/agents/openai.yaml
   - .claude/skills/tdd
   - .claude/skills/tdd/SKILL.md
   - .claude/skills/tdd/agents/openai.yaml
@@ -340,6 +352,10 @@ dependencies:
     .agents/skills/research/agents/openai.yaml: sha256:9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d
     .agents/skills/retro/SKILL.md: sha256:a36cc034f4fade40efaa252e68ef7ed93bd972d44460ef3107807f6870935e54
     .agents/skills/retro/agents/openai.yaml: sha256:cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c
+    .agents/skills/security-review/LICENSE: sha256:cbc09e88fe9077d8f189d7c58cf932661b118ecf576ab3083150cff75959b091
+    .agents/skills/security-review/SKILL.md: sha256:2c085da1989407213fc154d167192be130dd177c5d0bd9ec9e660f0cd6a41cee
+    .agents/skills/spec-challenger/SKILL.md: sha256:f8c71b672efe39485fba6f1c2b3011417f19691c97c37036b3099fc2cb4f35f5
+    .agents/skills/spec-challenger/agents/openai.yaml: sha256:814b3f80ec396d520bba9e096de81f963a1fe9e5b01c99e4e5f17ed93ae964d0
     .agents/skills/tdd/SKILL.md: sha256:aaab06adc6c7b141d9226c3db2bee5d471965a5b46a0905f939ed0728a94c35b
     .agents/skills/tdd/agents/openai.yaml: sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b
     .agents/skills/teach/LEARNING-RECORD-FORMAT.md: sha256:ade4fbe765ccadacd426fd772be6cfba08aca2e1240da3119de964a5a48fc443
@@ -347,7 +363,7 @@ dependencies:
     .agents/skills/teach/RESOURCES-FORMAT.md: sha256:2d98f5e126f80a8f383375f7153db64b2a26724d81c1ec907403f21afcb977a4
     .agents/skills/teach/SKILL.md: sha256:de2df09bedbe3d5fa318ab0e8d11f67545b735865cc787c8818e7ff91df02641
     .agents/skills/teach/agents/openai.yaml: sha256:5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f
-    .agents/skills/to-spec/SKILL.md: sha256:85b54eba6c12b220673c27f099c644e2035625790918ee4940794d93382aafa6
+    .agents/skills/to-spec/SKILL.md: sha256:ac9a6d40f749da9d0041c245892bbc8cd6b46614d790cf8985a18f56bfa234e7
     .agents/skills/to-spec/agents/openai.yaml: sha256:1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb
     .agents/skills/to-tickets/SKILL.md: sha256:2be12c06ff4fdac3b4528b56bcafe25441c48c3a5e78093deb94297168bb06a0
     .agents/skills/to-tickets/agents/openai.yaml: sha256:21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090
@@ -435,6 +451,10 @@ dependencies:
     .claude/skills/research/agents/openai.yaml: sha256:9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d
     .claude/skills/retro/SKILL.md: sha256:a36cc034f4fade40efaa252e68ef7ed93bd972d44460ef3107807f6870935e54
     .claude/skills/retro/agents/openai.yaml: sha256:cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c
+    .claude/skills/security-review/LICENSE: sha256:cbc09e88fe9077d8f189d7c58cf932661b118ecf576ab3083150cff75959b091
+    .claude/skills/security-review/SKILL.md: sha256:2c085da1989407213fc154d167192be130dd177c5d0bd9ec9e660f0cd6a41cee
+    .claude/skills/spec-challenger/SKILL.md: sha256:f8c71b672efe39485fba6f1c2b3011417f19691c97c37036b3099fc2cb4f35f5
+    .claude/skills/spec-challenger/agents/openai.yaml: sha256:814b3f80ec396d520bba9e096de81f963a1fe9e5b01c99e4e5f17ed93ae964d0
     .claude/skills/tdd/SKILL.md: sha256:aaab06adc6c7b141d9226c3db2bee5d471965a5b46a0905f939ed0728a94c35b
     .claude/skills/tdd/agents/openai.yaml: sha256:ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b
     .claude/skills/teach/LEARNING-RECORD-FORMAT.md: sha256:ade4fbe765ccadacd426fd772be6cfba08aca2e1240da3119de964a5a48fc443
@@ -442,7 +462,7 @@ dependencies:
     .claude/skills/teach/RESOURCES-FORMAT.md: sha256:2d98f5e126f80a8f383375f7153db64b2a26724d81c1ec907403f21afcb977a4
     .claude/skills/teach/SKILL.md: sha256:de2df09bedbe3d5fa318ab0e8d11f67545b735865cc787c8818e7ff91df02641
     .claude/skills/teach/agents/openai.yaml: sha256:5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f
-    .claude/skills/to-spec/SKILL.md: sha256:85b54eba6c12b220673c27f099c644e2035625790918ee4940794d93382aafa6
+    .claude/skills/to-spec/SKILL.md: sha256:ac9a6d40f749da9d0041c245892bbc8cd6b46614d790cf8985a18f56bfa234e7
     .claude/skills/to-spec/agents/openai.yaml: sha256:1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb
     .claude/skills/to-tickets/SKILL.md: sha256:2be12c06ff4fdac3b4528b56bcafe25441c48c3a5e78093deb94297168bb06a0
     .claude/skills/to-tickets/agents/openai.yaml: sha256:21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090
@@ -457,13 +477,13 @@ dependencies:
     .claude/skills/wizard/SKILL.md: sha256:2fb85928b7ab44f20348553392b68142e1da0022142772473e2daed45789b65e
     .claude/skills/wizard/agents/openai.yaml: sha256:98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83
     .claude/skills/wizard/template.sh: sha256:ebf67ff1337a2e3ea09d64c8c7bb6659739e6a1a33685db0b38c25dc6c6caff0
-  content_hash: sha256:23e9dcc252eb38bb2a76b1e8c36a716975ce34007cefaad2ede28b058f97e079
+  content_hash: sha256:a00279497789c833484e999a86c2ef140b9904e04b1f1b750f84fd33af0b1216
 - repo_url: kzarzycki/agent-skills
   name: chief-of-staff
   host: github.com
-  resolved_commit: 1754876ada1f67f712afcfbefb17c0aef9b079af
-  resolved_ref: chief-of-staff-v0.37.156-dev
-  version: 0.37.156
+  resolved_commit: 0d15af001144b724224b74061b22b8eba4523fe1
+  resolved_ref: chief-of-staff-v0.37.174-dev
+  version: 0.37.174
   virtual_path: chief-of-staff
   is_virtual: true
   depth: 2
@@ -475,7 +495,12 @@ dependencies:
   - .agents/skills/chief-of-staff/agents/openai.yaml
   - .agents/skills/chief-of-staff/contracts/cos.role.yaml
   - .agents/skills/chief-of-staff/contracts/pm.role.yaml
+  - .agents/skills/chief-of-staff/references/coordinators.md
   - .agents/skills/chief-of-staff/references/factory-dashboard.md
+  - .agents/skills/chief-of-staff/references/handover.md
+  - .agents/skills/chief-of-staff/references/lead-turns.md
+  - .agents/skills/chief-of-staff/references/setup-tools.md
+  - .agents/skills/chief-of-staff/references/starting-leads.md
   - .agents/skills/chief-of-staff/references/values-first-setup.yml
   - .agents/skills/chief-of-staff/references/values-second-setup.yml
   - .agents/skills/chief-of-staff/roles/pm.md
@@ -495,12 +520,18 @@ dependencies:
   - .agents/skills/chief-of-staff/scripts/queue_trends.py
   - .agents/skills/chief-of-staff/scripts/render_adapter.py
   - .agents/skills/chief-of-staff/scripts/start_gate.py
+  - .agents/skills/chief-of-staff/scripts/state_handoff.py
   - .claude/skills/chief-of-staff
   - .claude/skills/chief-of-staff/SKILL.md
   - .claude/skills/chief-of-staff/agents/openai.yaml
   - .claude/skills/chief-of-staff/contracts/cos.role.yaml
   - .claude/skills/chief-of-staff/contracts/pm.role.yaml
+  - .claude/skills/chief-of-staff/references/coordinators.md
   - .claude/skills/chief-of-staff/references/factory-dashboard.md
+  - .claude/skills/chief-of-staff/references/handover.md
+  - .claude/skills/chief-of-staff/references/lead-turns.md
+  - .claude/skills/chief-of-staff/references/setup-tools.md
+  - .claude/skills/chief-of-staff/references/starting-leads.md
   - .claude/skills/chief-of-staff/references/values-first-setup.yml
   - .claude/skills/chief-of-staff/references/values-second-setup.yml
   - .claude/skills/chief-of-staff/roles/pm.md
@@ -520,23 +551,29 @@ dependencies:
   - .claude/skills/chief-of-staff/scripts/queue_trends.py
   - .claude/skills/chief-of-staff/scripts/render_adapter.py
   - .claude/skills/chief-of-staff/scripts/start_gate.py
+  - .claude/skills/chief-of-staff/scripts/state_handoff.py
   deployed_file_hashes:
-    .agents/skills/chief-of-staff/SKILL.md: sha256:3aa938cec7b9d799a65e38d04a1649665516204d70f875206ddc366284115c93
+    .agents/skills/chief-of-staff/SKILL.md: sha256:d6b32eab3390e1cf1dd5671422b955727be942b0a211d0f86ad95ddb7af6bc0c
     .agents/skills/chief-of-staff/agents/openai.yaml: sha256:a2999df9f29bea6c2ff76f3e084b290aa8be2e83b08010f0aa811f68c2e33ec1
     .agents/skills/chief-of-staff/contracts/cos.role.yaml: sha256:76efb84cb90b270e9e4d5e96de75b03184d9ece745842a5889b70e48050de4ea
     .agents/skills/chief-of-staff/contracts/pm.role.yaml: sha256:9187ebdafe7feb79bc60910530f824671ced53aa94780c2e4cf91d49eac20fc4
+    .agents/skills/chief-of-staff/references/coordinators.md: sha256:1784154cf5e5df7dbaee9bbc381054782f1fd1f0d9d5dad931f7c69dcb13375d
     .agents/skills/chief-of-staff/references/factory-dashboard.md: sha256:e9926f41a7765774f1a73961c04f6c0e375209179265c77be35da2ed40c32202
+    .agents/skills/chief-of-staff/references/handover.md: sha256:ad544882653442a2d1f2ee26457ac1900af55b2c606feddb3a16815f2acc833b
+    .agents/skills/chief-of-staff/references/lead-turns.md: sha256:aa78b6f8dfbbade017c2ad6db9aa5f1794ce6b4cb970b005938855993cbc0bb4
+    .agents/skills/chief-of-staff/references/setup-tools.md: sha256:cf58f17556a4a09d0a380940526bc0262f84b096d25d8d6a6aa2ec7587ef2086
+    .agents/skills/chief-of-staff/references/starting-leads.md: sha256:d447eec3111b6c404270441e36b21e8d1ecdb88bf68a1559091303a882a0c7e7
     .agents/skills/chief-of-staff/references/values-first-setup.yml: sha256:bedcfeabdf7852eb2dc8fe345c179e503cee1908741f0a67a34a2d389455036e
     .agents/skills/chief-of-staff/references/values-second-setup.yml: sha256:4521c2af6626df62978ce2d93f063989cde06a043f2173f5cb83b57cb5906a13
-    .agents/skills/chief-of-staff/roles/pm.md: sha256:6256db6d42e746dd11536a5c1ce72add7e99be2eccce97b69c5f17185bf030a8
+    .agents/skills/chief-of-staff/roles/pm.md: sha256:63508a31013bb7013c64f21df23dd0a4e9470a820661aa7dc451ea4ac17b0c4e
     .agents/skills/chief-of-staff/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .agents/skills/chief-of-staff/scripts/_installed.py: sha256:94c0384f2f8aec2beece40d0c0876a44d8be7f540397cef8ac03bbb6f510903f
     .agents/skills/chief-of-staff/scripts/cos_page.py: sha256:d1bae7e274030ceaace930c13e6e0e9c56449b965eba84b7a11783829b5a675b
-    .agents/skills/chief-of-staff/scripts/cos_values.py: sha256:0c0fdd72effa7812fb60fd1092035bca9c3109170b325325c934ddac0f1757fd
-    .agents/skills/chief-of-staff/scripts/decisions.py: sha256:48bab7c5136c8371d4036084bac6b1b8a9ace0f8a37adfecac20bac702785fa9
+    .agents/skills/chief-of-staff/scripts/cos_values.py: sha256:dd397e153dbb7c520147edb268f01c7b3f8f965380dc1dd62b583eaaf47407ff
+    .agents/skills/chief-of-staff/scripts/decisions.py: sha256:f3d63305fd32c5198e23ea9f645d6ee9b521af21cb72f8d7e02e81a15b108791
     .agents/skills/chief-of-staff/scripts/factory.html: sha256:318b7d7b0a962673cb81c461321ffccee60afc0f35b054acd0c8b3e1014e8de9
     .agents/skills/chief-of-staff/scripts/factory.py: sha256:6119befda7bb366c33394e870e4c8d697467750636a37979efbd7d8e20a3d3cd
-    .agents/skills/chief-of-staff/scripts/hygiene.py: sha256:777dd7b61706cfda49024bebeb45de50ccab40816e4b5968c63b6126e6c88bdb
+    .agents/skills/chief-of-staff/scripts/hygiene.py: sha256:02145ed6269f4b855f8eae202018fd714562851bb1ad75bf347c5ce664619777
     .agents/skills/chief-of-staff/scripts/intake_dispatcher.py: sha256:0e2fd8d08155b36d4a43b2189c568e85152fd5698e3e5c3d538fd75d87d641e0
     .agents/skills/chief-of-staff/scripts/memory.py: sha256:c37c7f34d5a5dd8a5c4454c6e5b5a0ed33f7d911dd8b405b3f8fd2e2195d6b17
     .agents/skills/chief-of-staff/scripts/omnigent_hosts.py: sha256:162ccb10d00d5199cd10aa325cb5942f2a446a1675153a89a6b6f1bdf2ad411c
@@ -544,23 +581,29 @@ dependencies:
     .agents/skills/chief-of-staff/scripts/portfolio.py: sha256:65e761d62c5bdd68f47ec129f0b3259f31b2960605c9e019f2809325da51c30b
     .agents/skills/chief-of-staff/scripts/queue_trends.py: sha256:e3d391093139a5c32651c4e4bba4a870ce7c585005f98f85b92f97cddfb4153a
     .agents/skills/chief-of-staff/scripts/render_adapter.py: sha256:b3ea4aa172a88a587f74458ab6d893f3f9f40e2786db1b9ba4ff7da603f0c243
-    .agents/skills/chief-of-staff/scripts/start_gate.py: sha256:484d3d21f80b3bc9d4ebf0bb5284a568c61396fcd2c9b75e6d27f871b2dd5269
-    .claude/skills/chief-of-staff/SKILL.md: sha256:3aa938cec7b9d799a65e38d04a1649665516204d70f875206ddc366284115c93
+    .agents/skills/chief-of-staff/scripts/start_gate.py: sha256:291f85e52ed53f05c59ddad4694a5f52667557d4439b01a3767f2806a8c46ced
+    .agents/skills/chief-of-staff/scripts/state_handoff.py: sha256:2e09a7bf144778c7cc701e13839314a9baa739f1ca10b66b451eb0e2816a68c3
+    .claude/skills/chief-of-staff/SKILL.md: sha256:d6b32eab3390e1cf1dd5671422b955727be942b0a211d0f86ad95ddb7af6bc0c
     .claude/skills/chief-of-staff/agents/openai.yaml: sha256:a2999df9f29bea6c2ff76f3e084b290aa8be2e83b08010f0aa811f68c2e33ec1
     .claude/skills/chief-of-staff/contracts/cos.role.yaml: sha256:76efb84cb90b270e9e4d5e96de75b03184d9ece745842a5889b70e48050de4ea
     .claude/skills/chief-of-staff/contracts/pm.role.yaml: sha256:9187ebdafe7feb79bc60910530f824671ced53aa94780c2e4cf91d49eac20fc4
+    .claude/skills/chief-of-staff/references/coordinators.md: sha256:1784154cf5e5df7dbaee9bbc381054782f1fd1f0d9d5dad931f7c69dcb13375d
     .claude/skills/chief-of-staff/references/factory-dashboard.md: sha256:e9926f41a7765774f1a73961c04f6c0e375209179265c77be35da2ed40c32202
+    .claude/skills/chief-of-staff/references/handover.md: sha256:ad544882653442a2d1f2ee26457ac1900af55b2c606feddb3a16815f2acc833b
+    .claude/skills/chief-of-staff/references/lead-turns.md: sha256:aa78b6f8dfbbade017c2ad6db9aa5f1794ce6b4cb970b005938855993cbc0bb4
+    .claude/skills/chief-of-staff/references/setup-tools.md: sha256:cf58f17556a4a09d0a380940526bc0262f84b096d25d8d6a6aa2ec7587ef2086
+    .claude/skills/chief-of-staff/references/starting-leads.md: sha256:d447eec3111b6c404270441e36b21e8d1ecdb88bf68a1559091303a882a0c7e7
     .claude/skills/chief-of-staff/references/values-first-setup.yml: sha256:bedcfeabdf7852eb2dc8fe345c179e503cee1908741f0a67a34a2d389455036e
     .claude/skills/chief-of-staff/references/values-second-setup.yml: sha256:4521c2af6626df62978ce2d93f063989cde06a043f2173f5cb83b57cb5906a13
-    .claude/skills/chief-of-staff/roles/pm.md: sha256:6256db6d42e746dd11536a5c1ce72add7e99be2eccce97b69c5f17185bf030a8
+    .claude/skills/chief-of-staff/roles/pm.md: sha256:63508a31013bb7013c64f21df23dd0a4e9470a820661aa7dc451ea4ac17b0c4e
     .claude/skills/chief-of-staff/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .claude/skills/chief-of-staff/scripts/_installed.py: sha256:94c0384f2f8aec2beece40d0c0876a44d8be7f540397cef8ac03bbb6f510903f
     .claude/skills/chief-of-staff/scripts/cos_page.py: sha256:d1bae7e274030ceaace930c13e6e0e9c56449b965eba84b7a11783829b5a675b
-    .claude/skills/chief-of-staff/scripts/cos_values.py: sha256:0c0fdd72effa7812fb60fd1092035bca9c3109170b325325c934ddac0f1757fd
-    .claude/skills/chief-of-staff/scripts/decisions.py: sha256:48bab7c5136c8371d4036084bac6b1b8a9ace0f8a37adfecac20bac702785fa9
+    .claude/skills/chief-of-staff/scripts/cos_values.py: sha256:dd397e153dbb7c520147edb268f01c7b3f8f965380dc1dd62b583eaaf47407ff
+    .claude/skills/chief-of-staff/scripts/decisions.py: sha256:f3d63305fd32c5198e23ea9f645d6ee9b521af21cb72f8d7e02e81a15b108791
     .claude/skills/chief-of-staff/scripts/factory.html: sha256:318b7d7b0a962673cb81c461321ffccee60afc0f35b054acd0c8b3e1014e8de9
     .claude/skills/chief-of-staff/scripts/factory.py: sha256:6119befda7bb366c33394e870e4c8d697467750636a37979efbd7d8e20a3d3cd
-    .claude/skills/chief-of-staff/scripts/hygiene.py: sha256:777dd7b61706cfda49024bebeb45de50ccab40816e4b5968c63b6126e6c88bdb
+    .claude/skills/chief-of-staff/scripts/hygiene.py: sha256:02145ed6269f4b855f8eae202018fd714562851bb1ad75bf347c5ce664619777
     .claude/skills/chief-of-staff/scripts/intake_dispatcher.py: sha256:0e2fd8d08155b36d4a43b2189c568e85152fd5698e3e5c3d538fd75d87d641e0
     .claude/skills/chief-of-staff/scripts/memory.py: sha256:c37c7f34d5a5dd8a5c4454c6e5b5a0ed33f7d911dd8b405b3f8fd2e2195d6b17
     .claude/skills/chief-of-staff/scripts/omnigent_hosts.py: sha256:162ccb10d00d5199cd10aa325cb5942f2a446a1675153a89a6b6f1bdf2ad411c
@@ -568,16 +611,17 @@ dependencies:
     .claude/skills/chief-of-staff/scripts/portfolio.py: sha256:65e761d62c5bdd68f47ec129f0b3259f31b2960605c9e019f2809325da51c30b
     .claude/skills/chief-of-staff/scripts/queue_trends.py: sha256:e3d391093139a5c32651c4e4bba4a870ce7c585005f98f85b92f97cddfb4153a
     .claude/skills/chief-of-staff/scripts/render_adapter.py: sha256:b3ea4aa172a88a587f74458ab6d893f3f9f40e2786db1b9ba4ff7da603f0c243
-    .claude/skills/chief-of-staff/scripts/start_gate.py: sha256:484d3d21f80b3bc9d4ebf0bb5284a568c61396fcd2c9b75e6d27f871b2dd5269
-  content_hash: sha256:62d83c4974ad942975eeec9cf825362b389c20cccb3b96483b2edc05451b80c6
+    .claude/skills/chief-of-staff/scripts/start_gate.py: sha256:291f85e52ed53f05c59ddad4694a5f52667557d4439b01a3767f2806a8c46ced
+    .claude/skills/chief-of-staff/scripts/state_handoff.py: sha256:2e09a7bf144778c7cc701e13839314a9baa739f1ca10b66b451eb0e2816a68c3
+  content_hash: sha256:dbe52d43ffd5b263b524d6b2eebb82ad846a6538e406930b88ea53337f514eea
   skill_subset:
   - chief-of-staff
 - repo_url: kzarzycki/agent-skills
   name: cloud-run-hooks
   host: github.com
-  resolved_commit: 1754876ada1f67f712afcfbefb17c0aef9b079af
-  resolved_ref: cloud-run-hooks-v0.37.156-dev
-  version: 0.37.156
+  resolved_commit: 0d15af001144b724224b74061b22b8eba4523fe1
+  resolved_ref: cloud-run-hooks-v0.37.174-dev
+  version: 0.37.174
   virtual_path: cloud-run-hooks
   is_virtual: true
   depth: 2
@@ -589,13 +633,13 @@ dependencies:
   deployed_file_hashes:
     .claude/hooks/cloud-run-hooks/hooks/cloud_run_guard.py: sha256:b412893b18267fe2058ec8f7ccc74c5968b3f6c068508677a4688c9708675ae0
     .claude/hooks/cloud-run-hooks/hooks/dispatch.py: sha256:219793db3e610b4434b426ab38f1f23b50992c9623d3e33bfadf24a96f7b061e
-  content_hash: sha256:04dcdad6979893061a01d25c73a200583d6a2bca8a5fc30e2fabc926a89e2fc4
+  content_hash: sha256:c8511233d8b11200a14b3af57b70a132bab5896f59ac2981b47a04a873ab9694
 - repo_url: kzarzycki/agent-skills
   name: gatekeeper
   host: github.com
-  resolved_commit: 1754876ada1f67f712afcfbefb17c0aef9b079af
-  resolved_ref: gatekeeper-v0.37.156-dev
-  version: 0.37.156
+  resolved_commit: 0d15af001144b724224b74061b22b8eba4523fe1
+  resolved_ref: gatekeeper-v0.37.174-dev
+  version: 0.37.174
   virtual_path: gatekeeper
   is_virtual: true
   depth: 2
@@ -611,6 +655,19 @@ dependencies:
   - .agents/skills/gatekeeper/mergify.yml
   - .agents/skills/gatekeeper/policy.md
   - .agents/skills/gatekeeper/queue-only-ci.yml
+  - .agents/skills/gatekeeper/references/policy-branches.md
+  - .agents/skills/gatekeeper/references/policy-keys.md
+  - .agents/skills/gatekeeper/references/policy-land-needs.md
+  - .agents/skills/gatekeeper/references/policy-migrating.md
+  - .agents/skills/gatekeeper/references/policy-rerun.md
+  - .agents/skills/gatekeeper/references/policy-settings.md
+  - .agents/skills/gatekeeper/references/verbs-approvals.md
+  - .agents/skills/gatekeeper/references/verbs-check.md
+  - .agents/skills/gatekeeper/references/verbs-land.md
+  - .agents/skills/gatekeeper/references/verbs-lint-issue.md
+  - .agents/skills/gatekeeper/references/verbs-policy-block.md
+  - .agents/skills/gatekeeper/references/verbs-records.md
+  - .agents/skills/gatekeeper/references/verbs-usage.md
   - .agents/skills/gatekeeper/scripts/.gitignore
   - .agents/skills/gatekeeper/scripts/_installed.py
   - .agents/skills/gatekeeper/scripts/acceptance.py
@@ -619,6 +676,7 @@ dependencies:
   - .agents/skills/gatekeeper/scripts/events.py
   - .agents/skills/gatekeeper/scripts/folding.py
   - .agents/skills/gatekeeper/scripts/gatekeeper.py
+  - .agents/skills/gatekeeper/scripts/gatekeeper_otel.py
   - .agents/skills/gatekeeper/scripts/github_adapter.py
   - .agents/skills/gatekeeper/scripts/hook_sync.py
   - .agents/skills/gatekeeper/scripts/init.py
@@ -635,6 +693,19 @@ dependencies:
   - .claude/skills/gatekeeper/mergify.yml
   - .claude/skills/gatekeeper/policy.md
   - .claude/skills/gatekeeper/queue-only-ci.yml
+  - .claude/skills/gatekeeper/references/policy-branches.md
+  - .claude/skills/gatekeeper/references/policy-keys.md
+  - .claude/skills/gatekeeper/references/policy-land-needs.md
+  - .claude/skills/gatekeeper/references/policy-migrating.md
+  - .claude/skills/gatekeeper/references/policy-rerun.md
+  - .claude/skills/gatekeeper/references/policy-settings.md
+  - .claude/skills/gatekeeper/references/verbs-approvals.md
+  - .claude/skills/gatekeeper/references/verbs-check.md
+  - .claude/skills/gatekeeper/references/verbs-land.md
+  - .claude/skills/gatekeeper/references/verbs-lint-issue.md
+  - .claude/skills/gatekeeper/references/verbs-policy-block.md
+  - .claude/skills/gatekeeper/references/verbs-records.md
+  - .claude/skills/gatekeeper/references/verbs-usage.md
   - .claude/skills/gatekeeper/scripts/.gitignore
   - .claude/skills/gatekeeper/scripts/_installed.py
   - .claude/skills/gatekeeper/scripts/acceptance.py
@@ -643,6 +714,7 @@ dependencies:
   - .claude/skills/gatekeeper/scripts/events.py
   - .claude/skills/gatekeeper/scripts/folding.py
   - .claude/skills/gatekeeper/scripts/gatekeeper.py
+  - .claude/skills/gatekeeper/scripts/gatekeeper_otel.py
   - .claude/skills/gatekeeper/scripts/github_adapter.py
   - .claude/skills/gatekeeper/scripts/hook_sync.py
   - .claude/skills/gatekeeper/scripts/init.py
@@ -651,14 +723,27 @@ dependencies:
   - .claude/skills/gatekeeper/scripts/verdict_otel.py
   - .claude/skills/gatekeeper/verbs.md
   deployed_file_hashes:
-    .agents/skills/gatekeeper/SKILL.md: sha256:c3e8ddf898c6f8ea70bf94cfe925ef57a5d65a9e3fb89b093156f48eb051e5c8
+    .agents/skills/gatekeeper/SKILL.md: sha256:eed38bb43701352646c7a886251d184b9c3b96fbc416d61e559c077d173fbca8
     .agents/skills/gatekeeper/auto-land.yml: sha256:eaf21ec34bad956461e2345bc45c175ff486f2bdda84c57fd7fcca7fb2a13513
     .agents/skills/gatekeeper/breakglass.md: sha256:a9e9ecaeada9a51da1614219c7612c2e4bdbda4fbb21ef8d9e7704b6f06deac9
     .agents/skills/gatekeeper/events.md: sha256:9c0b749a4ba36c3cff7b6f597b6aedef91d744008c90399be5fe02203bc48d6a
     .agents/skills/gatekeeper/loop-refs.yml: sha256:9fb34394ae2bfe9b987946ad29ae46aa65270a57e598288f26a90acbe1487b6b
     .agents/skills/gatekeeper/mergify.yml: sha256:0502b1529a8addf89b1e0e51ff3475c8c493e610d6577698ea9397a79a27df78
-    .agents/skills/gatekeeper/policy.md: sha256:592ef092de6e4348565f12fa0b7eb8d0e51a304c29aeccc1f8901e93418d509b
+    .agents/skills/gatekeeper/policy.md: sha256:3d7942ceb184a8fc5e93d0f35cc710ac4f9ef95b131212df67c461a81712471b
     .agents/skills/gatekeeper/queue-only-ci.yml: sha256:1cb7dd5809f8dadb846c437c847e8d4d2d45df81589ea8c9bec01d2e1c0b7cc7
+    .agents/skills/gatekeeper/references/policy-branches.md: sha256:617df3a5b5d930b33f6c46e2616e0ec8f55f3f7c94073d79e7de01217e9c309f
+    .agents/skills/gatekeeper/references/policy-keys.md: sha256:947f16276ab55fc02e2c87a82f0bd6e8fa3a2d9838936ad7b6f872972b27df44
+    .agents/skills/gatekeeper/references/policy-land-needs.md: sha256:50d032dc8637deffb69c50cf7c8942e298d8df585557a309b514e959544644ff
+    .agents/skills/gatekeeper/references/policy-migrating.md: sha256:f7fb094ec6dd149395e6be4c3491fef57772c5299ac384e17f38de983ca4b776
+    .agents/skills/gatekeeper/references/policy-rerun.md: sha256:a22c1c0ba94bac1ff9451fb4047c18d85780aa21b5c0bc17687a3029bb029340
+    .agents/skills/gatekeeper/references/policy-settings.md: sha256:52e7807e077848522cb289f8cf683cbe3ad4a2f9bf876608b7cf9b13fc7bc840
+    .agents/skills/gatekeeper/references/verbs-approvals.md: sha256:be6744afd1f4d8b8c26a4383de96b4b0b63d8673054613616a4b8801b966722e
+    .agents/skills/gatekeeper/references/verbs-check.md: sha256:6ffa79ab11af87b89dde51d7108336b4b5f87c23ed1a0ad80b1525aba3886197
+    .agents/skills/gatekeeper/references/verbs-land.md: sha256:a44b0d33c9e8fff22ba2b656be917267b15154d7c8ebc3094be8652f23b40060
+    .agents/skills/gatekeeper/references/verbs-lint-issue.md: sha256:bee1f716dc68c31f8620725378bc5b3f2202182eee6085f101581d1816beabf4
+    .agents/skills/gatekeeper/references/verbs-policy-block.md: sha256:2c2c2fa54230b393166d8553ba5da75e6df056473c2aeafd8997c0bacad279d5
+    .agents/skills/gatekeeper/references/verbs-records.md: sha256:13d64577fbf843e8531793e8f9b0c7d6cb803231fd2fbbdeb810378bf61ebb3b
+    .agents/skills/gatekeeper/references/verbs-usage.md: sha256:ab24c15af84437ceebdc1c2ecc6604c488fa688600f8dd3ae307d391f59bea55
     .agents/skills/gatekeeper/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .agents/skills/gatekeeper/scripts/_installed.py: sha256:94c0384f2f8aec2beece40d0c0876a44d8be7f540397cef8ac03bbb6f510903f
     .agents/skills/gatekeeper/scripts/acceptance.py: sha256:eb5696570e7c737dccb040dbbd61afa9b56f80b7b6217354eed537f127f57b0f
@@ -666,22 +751,36 @@ dependencies:
     .agents/skills/gatekeeper/scripts/denylist.py: sha256:e6f80ba55ee1c6152c499a34eefe90feec95ad9b367552ec132fef3f9baf7993
     .agents/skills/gatekeeper/scripts/events.py: sha256:10099fe1283d1058627456215dc3fc1c8c343bd6742a66ea38f8609d75cc93d9
     .agents/skills/gatekeeper/scripts/folding.py: sha256:32d04516ae86ffcc641edcdd73cda671f1a85dc28426fa11dc2b67cdcee1f598
-    .agents/skills/gatekeeper/scripts/gatekeeper.py: sha256:387acc4ecd3badc2125b172a42067bf1755b46c9969fb9eca7e018344a821c90
-    .agents/skills/gatekeeper/scripts/github_adapter.py: sha256:f357bd61f9d1026c1e6c17680b2f21a6908e4bed5c553b4a81be31b2d8522ed1
+    .agents/skills/gatekeeper/scripts/gatekeeper.py: sha256:5c428ad130ea8912ea458b5fe5c73436615d66075241bb8d72b64d991f905915
+    .agents/skills/gatekeeper/scripts/gatekeeper_otel.py: sha256:06e070d3ce994160555d1a466526384c560c5ddcf48fdc341dac061b1b830311
+    .agents/skills/gatekeeper/scripts/github_adapter.py: sha256:1df82cfddb0cf47cff1e4f30aef136333584284e9bd6110cad36aa541a096d74
     .agents/skills/gatekeeper/scripts/hook_sync.py: sha256:39ed65241fd6365e0e3bc27d732fda317ae99419ec181e27657a1d4efc3e0c07
     .agents/skills/gatekeeper/scripts/init.py: sha256:9f38312f36f1c047423f41c70eab15f569c8dd30b7c06276d5b58118f33eb25b
-    .agents/skills/gatekeeper/scripts/issue_lint.py: sha256:56147fa497b2dffab773c54470640e9e4615f1aaac5cc982ed57eb4e5470e147
+    .agents/skills/gatekeeper/scripts/issue_lint.py: sha256:c69b9dad0507c9403a59794b306fba2f0cc4919383ff384eaaad7c6eb6d16a78
     .agents/skills/gatekeeper/scripts/job.py: sha256:bcb03703ab91ace2be78a898acd007027ad49461e49870d6de95fff0916d737e
     .agents/skills/gatekeeper/scripts/verdict_otel.py: sha256:0cd7bda4af3e05c550cc4a45837878b4436ce41d2180fb5b4b8696b842a3426a
-    .agents/skills/gatekeeper/verbs.md: sha256:a2d24e463ec97afeb521cc4fbf6c4a8be58e7bcf76761eee27ef108cabe2c19c
-    .claude/skills/gatekeeper/SKILL.md: sha256:c3e8ddf898c6f8ea70bf94cfe925ef57a5d65a9e3fb89b093156f48eb051e5c8
+    .agents/skills/gatekeeper/verbs.md: sha256:89062b10ba3762578b571743e48d2f0b62c27bd785a68313fcc61932ad9f7a4b
+    .claude/skills/gatekeeper/SKILL.md: sha256:eed38bb43701352646c7a886251d184b9c3b96fbc416d61e559c077d173fbca8
     .claude/skills/gatekeeper/auto-land.yml: sha256:eaf21ec34bad956461e2345bc45c175ff486f2bdda84c57fd7fcca7fb2a13513
     .claude/skills/gatekeeper/breakglass.md: sha256:a9e9ecaeada9a51da1614219c7612c2e4bdbda4fbb21ef8d9e7704b6f06deac9
     .claude/skills/gatekeeper/events.md: sha256:9c0b749a4ba36c3cff7b6f597b6aedef91d744008c90399be5fe02203bc48d6a
     .claude/skills/gatekeeper/loop-refs.yml: sha256:9fb34394ae2bfe9b987946ad29ae46aa65270a57e598288f26a90acbe1487b6b
     .claude/skills/gatekeeper/mergify.yml: sha256:0502b1529a8addf89b1e0e51ff3475c8c493e610d6577698ea9397a79a27df78
-    .claude/skills/gatekeeper/policy.md: sha256:592ef092de6e4348565f12fa0b7eb8d0e51a304c29aeccc1f8901e93418d509b
+    .claude/skills/gatekeeper/policy.md: sha256:3d7942ceb184a8fc5e93d0f35cc710ac4f9ef95b131212df67c461a81712471b
     .claude/skills/gatekeeper/queue-only-ci.yml: sha256:1cb7dd5809f8dadb846c437c847e8d4d2d45df81589ea8c9bec01d2e1c0b7cc7
+    .claude/skills/gatekeeper/references/policy-branches.md: sha256:617df3a5b5d930b33f6c46e2616e0ec8f55f3f7c94073d79e7de01217e9c309f
+    .claude/skills/gatekeeper/references/policy-keys.md: sha256:947f16276ab55fc02e2c87a82f0bd6e8fa3a2d9838936ad7b6f872972b27df44
+    .claude/skills/gatekeeper/references/policy-land-needs.md: sha256:50d032dc8637deffb69c50cf7c8942e298d8df585557a309b514e959544644ff
+    .claude/skills/gatekeeper/references/policy-migrating.md: sha256:f7fb094ec6dd149395e6be4c3491fef57772c5299ac384e17f38de983ca4b776
+    .claude/skills/gatekeeper/references/policy-rerun.md: sha256:a22c1c0ba94bac1ff9451fb4047c18d85780aa21b5c0bc17687a3029bb029340
+    .claude/skills/gatekeeper/references/policy-settings.md: sha256:52e7807e077848522cb289f8cf683cbe3ad4a2f9bf876608b7cf9b13fc7bc840
+    .claude/skills/gatekeeper/references/verbs-approvals.md: sha256:be6744afd1f4d8b8c26a4383de96b4b0b63d8673054613616a4b8801b966722e
+    .claude/skills/gatekeeper/references/verbs-check.md: sha256:6ffa79ab11af87b89dde51d7108336b4b5f87c23ed1a0ad80b1525aba3886197
+    .claude/skills/gatekeeper/references/verbs-land.md: sha256:a44b0d33c9e8fff22ba2b656be917267b15154d7c8ebc3094be8652f23b40060
+    .claude/skills/gatekeeper/references/verbs-lint-issue.md: sha256:bee1f716dc68c31f8620725378bc5b3f2202182eee6085f101581d1816beabf4
+    .claude/skills/gatekeeper/references/verbs-policy-block.md: sha256:2c2c2fa54230b393166d8553ba5da75e6df056473c2aeafd8997c0bacad279d5
+    .claude/skills/gatekeeper/references/verbs-records.md: sha256:13d64577fbf843e8531793e8f9b0c7d6cb803231fd2fbbdeb810378bf61ebb3b
+    .claude/skills/gatekeeper/references/verbs-usage.md: sha256:ab24c15af84437ceebdc1c2ecc6604c488fa688600f8dd3ae307d391f59bea55
     .claude/skills/gatekeeper/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .claude/skills/gatekeeper/scripts/_installed.py: sha256:94c0384f2f8aec2beece40d0c0876a44d8be7f540397cef8ac03bbb6f510903f
     .claude/skills/gatekeeper/scripts/acceptance.py: sha256:eb5696570e7c737dccb040dbbd61afa9b56f80b7b6217354eed537f127f57b0f
@@ -689,23 +788,24 @@ dependencies:
     .claude/skills/gatekeeper/scripts/denylist.py: sha256:e6f80ba55ee1c6152c499a34eefe90feec95ad9b367552ec132fef3f9baf7993
     .claude/skills/gatekeeper/scripts/events.py: sha256:10099fe1283d1058627456215dc3fc1c8c343bd6742a66ea38f8609d75cc93d9
     .claude/skills/gatekeeper/scripts/folding.py: sha256:32d04516ae86ffcc641edcdd73cda671f1a85dc28426fa11dc2b67cdcee1f598
-    .claude/skills/gatekeeper/scripts/gatekeeper.py: sha256:387acc4ecd3badc2125b172a42067bf1755b46c9969fb9eca7e018344a821c90
-    .claude/skills/gatekeeper/scripts/github_adapter.py: sha256:f357bd61f9d1026c1e6c17680b2f21a6908e4bed5c553b4a81be31b2d8522ed1
+    .claude/skills/gatekeeper/scripts/gatekeeper.py: sha256:5c428ad130ea8912ea458b5fe5c73436615d66075241bb8d72b64d991f905915
+    .claude/skills/gatekeeper/scripts/gatekeeper_otel.py: sha256:06e070d3ce994160555d1a466526384c560c5ddcf48fdc341dac061b1b830311
+    .claude/skills/gatekeeper/scripts/github_adapter.py: sha256:1df82cfddb0cf47cff1e4f30aef136333584284e9bd6110cad36aa541a096d74
     .claude/skills/gatekeeper/scripts/hook_sync.py: sha256:39ed65241fd6365e0e3bc27d732fda317ae99419ec181e27657a1d4efc3e0c07
     .claude/skills/gatekeeper/scripts/init.py: sha256:9f38312f36f1c047423f41c70eab15f569c8dd30b7c06276d5b58118f33eb25b
-    .claude/skills/gatekeeper/scripts/issue_lint.py: sha256:56147fa497b2dffab773c54470640e9e4615f1aaac5cc982ed57eb4e5470e147
+    .claude/skills/gatekeeper/scripts/issue_lint.py: sha256:c69b9dad0507c9403a59794b306fba2f0cc4919383ff384eaaad7c6eb6d16a78
     .claude/skills/gatekeeper/scripts/job.py: sha256:bcb03703ab91ace2be78a898acd007027ad49461e49870d6de95fff0916d737e
     .claude/skills/gatekeeper/scripts/verdict_otel.py: sha256:0cd7bda4af3e05c550cc4a45837878b4436ce41d2180fb5b4b8696b842a3426a
-    .claude/skills/gatekeeper/verbs.md: sha256:a2d24e463ec97afeb521cc4fbf6c4a8be58e7bcf76761eee27ef108cabe2c19c
-  content_hash: sha256:dc90f4eb3b1ac0815ebc5a60de8630c76d90d4e3e6de4c03f98b055598e016e4
+    .claude/skills/gatekeeper/verbs.md: sha256:89062b10ba3762578b571743e48d2f0b62c27bd785a68313fcc61932ad9f7a4b
+  content_hash: sha256:7daeaa54e3c7cb3203d1bc2bfe8497e731845e6f617cb8309a29e171c1cde325
   skill_subset:
   - gatekeeper
 - repo_url: kzarzycki/agent-skills
   name: github
   host: github.com
-  resolved_commit: 1754876ada1f67f712afcfbefb17c0aef9b079af
-  resolved_ref: github-v0.37.156-dev
-  version: 0.37.156
+  resolved_commit: 0d15af001144b724224b74061b22b8eba4523fe1
+  resolved_ref: github-v0.37.174-dev
+  version: 0.37.174
   virtual_path: github
   is_virtual: true
   depth: 2
@@ -799,7 +899,7 @@ dependencies:
     .claude/skills/github-tracker/scripts/issue_forms.py: sha256:5fe6d903fb58fdc82a878bc590a019e78b791f97fe43ae730dbdcd7a1465b8bb
     .claude/skills/github-tracker/scripts/labels.py: sha256:8dc04ebce809f7b810ae855b31fb83e80ad58b42bfb2acbba4e6f6240f1991f2
     .claude/skills/github-tracker/scripts/rulesets.py: sha256:2a6906f5083c01e4f3cec5bad3f5035924b5278230c9ea5eb9a54cb2f570c9a9
-  content_hash: sha256:e9bcceba7f04d5fc0c01148bebeebdd7ef6ae0560730b32c9b9066e4a898d5b3
+  content_hash: sha256:bc24922f9c121e67d481a6a7cc1dc6ab9e6f901461607d5a520e23f859667ef0
   skill_subset:
   - gh-quota
   - github-project-board-setup
@@ -807,9 +907,9 @@ dependencies:
 - repo_url: kzarzycki/agent-skills
   name: guards-hooks
   host: github.com
-  resolved_commit: 1754876ada1f67f712afcfbefb17c0aef9b079af
-  resolved_ref: guards-hooks-v0.37.156-dev
-  version: 0.37.156
+  resolved_commit: 0d15af001144b724224b74061b22b8eba4523fe1
+  resolved_ref: guards-hooks-v0.37.174-dev
+  version: 0.37.174
   virtual_path: guards-hooks
   is_virtual: true
   depth: 2
@@ -833,13 +933,13 @@ dependencies:
     .claude/hooks/guards-hooks/hooks/poll_loop_guard.py: sha256:c77b4631c98bf252d27f8fb985c49afac0f6d41ba4bd6bc26b0f5df70066675a
     .claude/hooks/guards-hooks/hooks/push_merge_guard.py: sha256:6415f5baf87fcdeac508f3e170bebcca95dac984e6eda23a22c69ab28eebf57d
     .claude/hooks/guards-hooks/hooks/secret_env_guard.py: sha256:954cab740dfecb8f9778b01ab4d7511d25a8e6f1c4bb2fdf1c5b5f84832644ea
-  content_hash: sha256:93b00ecf703847519c633b22b0af5a5dd32e2cac7e4d46c0401575870022baf4
+  content_hash: sha256:4ad981b4eef36a2e69a05d5dedb16a80a3960ce971cb1a71362693b66c1ce8c7
 - repo_url: kzarzycki/agent-skills
   name: loop
   host: github.com
-  resolved_commit: 1754876ada1f67f712afcfbefb17c0aef9b079af
-  resolved_ref: loop-v0.37.156-dev
-  version: 0.37.156
+  resolved_commit: 0d15af001144b724224b74061b22b8eba4523fe1
+  resolved_ref: loop-v0.37.174-dev
+  version: 0.37.174
   virtual_path: loop
   is_virtual: true
   depth: 2
@@ -865,6 +965,8 @@ dependencies:
   - .agents/skills/engineering-loop/references/long-runs.md
   - .agents/skills/engineering-loop/references/placement.md
   - .agents/skills/engineering-loop/references/scripts.md
+  - .agents/skills/engineering-loop/references/spec-challenge.md
+  - .agents/skills/engineering-loop/references/verifier-angles.md
   - .agents/skills/engineering-loop/scripts/.gitignore
   - .agents/skills/engineering-loop/scripts/_installed.py
   - .agents/skills/engineering-loop/scripts/acceptance.py
@@ -909,6 +1011,8 @@ dependencies:
   - .claude/skills/engineering-loop/references/long-runs.md
   - .claude/skills/engineering-loop/references/placement.md
   - .claude/skills/engineering-loop/references/scripts.md
+  - .claude/skills/engineering-loop/references/spec-challenge.md
+  - .claude/skills/engineering-loop/references/verifier-angles.md
   - .claude/skills/engineering-loop/scripts/.gitignore
   - .claude/skills/engineering-loop/scripts/_installed.py
   - .claude/skills/engineering-loop/scripts/acceptance.py
@@ -935,24 +1039,26 @@ dependencies:
   - .claude/skills/verify
   - .claude/skills/verify/SKILL.md
   deployed_file_hashes:
-    .agents/skills/engineering-loop/SKILL.md: sha256:6340100e0b1da09206b6b904a4b6ab010d8eea4a8a8c57847b678ad07d0291e9
+    .agents/skills/engineering-loop/SKILL.md: sha256:a92fe824135a1ad9d990b60300a276f360aedef6c573285a423cca7717935f63
     .agents/skills/engineering-loop/agents/openai.yaml: sha256:26e240be83b139fc23b1e361c26a732119fcfddd89c066e6afdb2f99217f039e
-    .agents/skills/engineering-loop/cloud-lead.md: sha256:ac551a10ea13dbcaaa74f9334eb739fff4c65f36f7af1606ad6affd2d20b3f4f
+    .agents/skills/engineering-loop/cloud-lead.md: sha256:a4fa0da9d9b259aa7c6c5bea750746461f332899e65e0db2bb5715a553235d49
     .agents/skills/engineering-loop/coding-standards.md: sha256:73380d83e86aa9f3a8062173b1ea026a3cd4c8848f4b066e2fea75085315fda7
-    .agents/skills/engineering-loop/issues.md: sha256:5ad3cdc0e810bb787792a564b376b577299f4ca63513e3dac459bd75f03bbe27
+    .agents/skills/engineering-loop/issues.md: sha256:1d3abb3a5310659ad922af1e2ad90878b87b108dc7e76d129dd55fdc3cdb1356
     .agents/skills/engineering-loop/land.md: sha256:b8c1bd236f976148734858583d9387ccc31927204eba13a52fc39f9c71c1855d
-    .agents/skills/engineering-loop/lead.md: sha256:0fa611960fa5776cb85ee027a974cc5701703e9629ceb470b6740a7be33b34fc
+    .agents/skills/engineering-loop/lead.md: sha256:86d352b6e47e7077014169045a924245746ece35031c0810ecb61079841459f7
     .agents/skills/engineering-loop/one-shot-verifier.md: sha256:8ffcf3190f1286524c16217a0e2d2ac3959d4ba3e43f306543e6a4d844e10241
     .agents/skills/engineering-loop/proof-run.md: sha256:4bda0045bab7dfa7c2d21027496fff8069e8f43a38aa6c0852d56b5066b6d8ff
-    .agents/skills/engineering-loop/references/adopting.md: sha256:d1cb7124ca29a2c6fff0795f311cffa21ecd127e3cb303b1f47abf8690c53032
+    .agents/skills/engineering-loop/references/adopting.md: sha256:fe45599f93340fa66e20ff46b8d8c32865977d66c11e34b07851bc5064138a6c
     .agents/skills/engineering-loop/references/agent-tracking.md: sha256:7243bf110e2309aa6e85b4308b16c66bc664914e1198e4c27d10255f6cb42531
-    .agents/skills/engineering-loop/references/approvals-and-merge.md: sha256:a57eccd91928aa6e602ce41e93f0a20d5667aaba564fd479fc0cf4cc25d1fae9
-    .agents/skills/engineering-loop/references/check-rules.md: sha256:ff7b952bce8a091b8351d6da8c4ce8f223fdd16a7dc021fdc4ea56bb171176d0
+    .agents/skills/engineering-loop/references/approvals-and-merge.md: sha256:23292fa9fec7a9e3e79dd49a41d47bebc4c870c30bf1bcc9a613f8e8b1490253
+    .agents/skills/engineering-loop/references/check-rules.md: sha256:d544b0efdf31ebbaf71847afb5ec8c5f35c52c1e90af04fb4b8661110eccc714
     .agents/skills/engineering-loop/references/cloud-worker.md: sha256:92956dd81e83a0399b4828d365caaf5824d38b74531ac78cac61ae3e80b500bb
     .agents/skills/engineering-loop/references/incubating.md: sha256:f4b6847d738a147089f0379d79118c3a2858cce2ab88a0eb95635275bede5665
-    .agents/skills/engineering-loop/references/long-runs.md: sha256:c514cea9fabbb58e33603ab91a1523e16459c96d7d3de04191558cee945ec79c
-    .agents/skills/engineering-loop/references/placement.md: sha256:1ef9f9bd978c1674cbc692115ca136f5aed5a1dcbf07bbd74c21764dc4d3c5f2
+    .agents/skills/engineering-loop/references/long-runs.md: sha256:231f73111fe51dc727d9133a6cefc948566d31d493afe0a5b60032b694bbfb2e
+    .agents/skills/engineering-loop/references/placement.md: sha256:0bf1882e6e8a6952718178b63f89c8924e22fa0988a2aead030b2142cc8b14ab
     .agents/skills/engineering-loop/references/scripts.md: sha256:3a1743cf4473b5605c11a7cecda66418248fa974559883929c0c2bed4bacc761
+    .agents/skills/engineering-loop/references/spec-challenge.md: sha256:ce75b5f477d1efa8a2608c723ea8dce871f105db14997e772935657e9ae7662a
+    .agents/skills/engineering-loop/references/verifier-angles.md: sha256:d08b4b453f4b52e748e71374dcaad77b6d0075c0fded2a9e02e5badb52c39380
     .agents/skills/engineering-loop/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .agents/skills/engineering-loop/scripts/_installed.py: sha256:94c0384f2f8aec2beece40d0c0876a44d8be7f540397cef8ac03bbb6f510903f
     .agents/skills/engineering-loop/scripts/acceptance.py: sha256:4120d3923ffe02fa1515fbc4283813da24a04f2cc93b19dff4d8403f1f7d73fd
@@ -960,41 +1066,43 @@ dependencies:
     .agents/skills/engineering-loop/scripts/board.py: sha256:ed2ce82c2e590770ab0ef40e940d8c25812c919cc90a7a9d0b5ba2996bad7557
     .agents/skills/engineering-loop/scripts/browse.py: sha256:8799f83e3fb136180b50be31ca656fc430982e113d42b9d4bf85a2ebad396043
     .agents/skills/engineering-loop/scripts/cloud-setup-lib.sh: sha256:a1df6147d1edb62681e5c18bd8981eabf37d5d7958c24c65bdbdd9f18a856652
-    .agents/skills/engineering-loop/scripts/cloud_verifier.py: sha256:3cfe5700fa45a08062f637f64bfbd52ef4f27fa79b85a611b1ba04de97a0e5c8
+    .agents/skills/engineering-loop/scripts/cloud_verifier.py: sha256:1be194399fa0d92446308e6d594416ce0e4b9e5c8ffd1e879e0a6822dc8fc5f7
     .agents/skills/engineering-loop/scripts/events.py: sha256:678594ef36bfded37953d8b3226a44d67fe673176272598f5fbccdd3fd954c16
     .agents/skills/engineering-loop/scripts/gatekeeper.py: sha256:d04fd8befca6d5d716509b481ea8771397611a0e5cbd56a2ede138c2e376502e
     .agents/skills/engineering-loop/scripts/init_loop.py: sha256:077aebe9a20cb8a6d29f864a52a8c35579af19549aa5d2dde4d26a87e50f923a
     .agents/skills/engineering-loop/scripts/job.py: sha256:5de5dfe1acfefe767b7ee8309731c130f06fa94866f61d1457a4c569eafeb8e4
     .agents/skills/engineering-loop/scripts/labels.py: sha256:00014c074305f67a3a2ce2c2c0bf87ab358cf169e711a0380ca1ec2e9285afe2
-    .agents/skills/engineering-loop/scripts/loop.py: sha256:5dff59e67287e907a5b852ab5c11f4bf7cb151a3df4bac0a2aa6bbe532b96513
+    .agents/skills/engineering-loop/scripts/loop.py: sha256:1ec2e18372a08e5fad89ff1ed095804ad7a62c69ae052449bb1ee03ff57554d8
     .agents/skills/engineering-loop/scripts/loop_metrics.py: sha256:976403709c674efc82025dc5f88831cba50e6ae8e10bddc436d292bc10911fb1
-    .agents/skills/engineering-loop/scripts/mutate.py: sha256:4eb3e72a469b1b3dcf263e735a87421f43900c7dd2ea1c0d13cc49049edd8510
+    .agents/skills/engineering-loop/scripts/mutate.py: sha256:e5d6e38cc55a8013855fe766e76ccfdfa2c56ab34d7a38b7710d4836a6237605
     .agents/skills/engineering-loop/scripts/nightly.py: sha256:5391f1ca7d9775c8b821a41bac868e7c85a42e3611194d84af4e650564395f5b
     .agents/skills/engineering-loop/scripts/one_shot.py: sha256:a29d8492e155c381083829f1a47910374d1a39fd8b9ff0dca2a6937835112f02
     .agents/skills/engineering-loop/scripts/rulesets.py: sha256:df0c6e60762596ebeb3906943ba362c06d13124fb9bdf9e2a39e8e1cc9a1e06e
-    .agents/skills/engineering-loop/scripts/verifier_metrics.py: sha256:95aa02e0c7c59e6cc7c21bd463a306c04d6f939861cda6095c2a28731c795026
+    .agents/skills/engineering-loop/scripts/verifier_metrics.py: sha256:3be1641733d240be71d2a9a976e20b2d60ef6e9d6cacb2f2785948cd05574ee9
     .agents/skills/engineering-loop/scripts/verifier_pass.py: sha256:e35f77001a7c6bfe1cdc557b977d6275cb37cf4b2c28ef2079885cab5d9d5fed
     .agents/skills/engineering-loop/verifier.md: sha256:b9185366550219b1c7e8c2fd83208d264267568f55158e34dbe76ba2d05dffb9
-    .agents/skills/engineering-loop/worker.md: sha256:7ba3802e173c49536a14db65c9260bde2969a9cb488eb6a56e24a0785daf289f
+    .agents/skills/engineering-loop/worker.md: sha256:6fbc0cba251090b083692747173ed7950d1fb9f8f4fb4da0725622811760a5d5
     .agents/skills/verify/SKILL.md: sha256:74cdbb4a66e3c2b11d5e8b45ed577584fe93ea6f09029bdd5a4555a0e0b16505
-    .claude/skills/engineering-loop/SKILL.md: sha256:6340100e0b1da09206b6b904a4b6ab010d8eea4a8a8c57847b678ad07d0291e9
+    .claude/skills/engineering-loop/SKILL.md: sha256:a92fe824135a1ad9d990b60300a276f360aedef6c573285a423cca7717935f63
     .claude/skills/engineering-loop/agents/openai.yaml: sha256:26e240be83b139fc23b1e361c26a732119fcfddd89c066e6afdb2f99217f039e
-    .claude/skills/engineering-loop/cloud-lead.md: sha256:ac551a10ea13dbcaaa74f9334eb739fff4c65f36f7af1606ad6affd2d20b3f4f
+    .claude/skills/engineering-loop/cloud-lead.md: sha256:a4fa0da9d9b259aa7c6c5bea750746461f332899e65e0db2bb5715a553235d49
     .claude/skills/engineering-loop/coding-standards.md: sha256:73380d83e86aa9f3a8062173b1ea026a3cd4c8848f4b066e2fea75085315fda7
-    .claude/skills/engineering-loop/issues.md: sha256:5ad3cdc0e810bb787792a564b376b577299f4ca63513e3dac459bd75f03bbe27
+    .claude/skills/engineering-loop/issues.md: sha256:1d3abb3a5310659ad922af1e2ad90878b87b108dc7e76d129dd55fdc3cdb1356
     .claude/skills/engineering-loop/land.md: sha256:b8c1bd236f976148734858583d9387ccc31927204eba13a52fc39f9c71c1855d
-    .claude/skills/engineering-loop/lead.md: sha256:0fa611960fa5776cb85ee027a974cc5701703e9629ceb470b6740a7be33b34fc
+    .claude/skills/engineering-loop/lead.md: sha256:86d352b6e47e7077014169045a924245746ece35031c0810ecb61079841459f7
     .claude/skills/engineering-loop/one-shot-verifier.md: sha256:8ffcf3190f1286524c16217a0e2d2ac3959d4ba3e43f306543e6a4d844e10241
     .claude/skills/engineering-loop/proof-run.md: sha256:4bda0045bab7dfa7c2d21027496fff8069e8f43a38aa6c0852d56b5066b6d8ff
-    .claude/skills/engineering-loop/references/adopting.md: sha256:d1cb7124ca29a2c6fff0795f311cffa21ecd127e3cb303b1f47abf8690c53032
+    .claude/skills/engineering-loop/references/adopting.md: sha256:fe45599f93340fa66e20ff46b8d8c32865977d66c11e34b07851bc5064138a6c
     .claude/skills/engineering-loop/references/agent-tracking.md: sha256:7243bf110e2309aa6e85b4308b16c66bc664914e1198e4c27d10255f6cb42531
-    .claude/skills/engineering-loop/references/approvals-and-merge.md: sha256:a57eccd91928aa6e602ce41e93f0a20d5667aaba564fd479fc0cf4cc25d1fae9
-    .claude/skills/engineering-loop/references/check-rules.md: sha256:ff7b952bce8a091b8351d6da8c4ce8f223fdd16a7dc021fdc4ea56bb171176d0
+    .claude/skills/engineering-loop/references/approvals-and-merge.md: sha256:23292fa9fec7a9e3e79dd49a41d47bebc4c870c30bf1bcc9a613f8e8b1490253
+    .claude/skills/engineering-loop/references/check-rules.md: sha256:d544b0efdf31ebbaf71847afb5ec8c5f35c52c1e90af04fb4b8661110eccc714
     .claude/skills/engineering-loop/references/cloud-worker.md: sha256:92956dd81e83a0399b4828d365caaf5824d38b74531ac78cac61ae3e80b500bb
     .claude/skills/engineering-loop/references/incubating.md: sha256:f4b6847d738a147089f0379d79118c3a2858cce2ab88a0eb95635275bede5665
-    .claude/skills/engineering-loop/references/long-runs.md: sha256:c514cea9fabbb58e33603ab91a1523e16459c96d7d3de04191558cee945ec79c
-    .claude/skills/engineering-loop/references/placement.md: sha256:1ef9f9bd978c1674cbc692115ca136f5aed5a1dcbf07bbd74c21764dc4d3c5f2
+    .claude/skills/engineering-loop/references/long-runs.md: sha256:231f73111fe51dc727d9133a6cefc948566d31d493afe0a5b60032b694bbfb2e
+    .claude/skills/engineering-loop/references/placement.md: sha256:0bf1882e6e8a6952718178b63f89c8924e22fa0988a2aead030b2142cc8b14ab
     .claude/skills/engineering-loop/references/scripts.md: sha256:3a1743cf4473b5605c11a7cecda66418248fa974559883929c0c2bed4bacc761
+    .claude/skills/engineering-loop/references/spec-challenge.md: sha256:ce75b5f477d1efa8a2608c723ea8dce871f105db14997e772935657e9ae7662a
+    .claude/skills/engineering-loop/references/verifier-angles.md: sha256:d08b4b453f4b52e748e71374dcaad77b6d0075c0fded2a9e02e5badb52c39380
     .claude/skills/engineering-loop/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .claude/skills/engineering-loop/scripts/_installed.py: sha256:94c0384f2f8aec2beece40d0c0876a44d8be7f540397cef8ac03bbb6f510903f
     .claude/skills/engineering-loop/scripts/acceptance.py: sha256:4120d3923ffe02fa1515fbc4283813da24a04f2cc93b19dff4d8403f1f7d73fd
@@ -1002,33 +1110,33 @@ dependencies:
     .claude/skills/engineering-loop/scripts/board.py: sha256:ed2ce82c2e590770ab0ef40e940d8c25812c919cc90a7a9d0b5ba2996bad7557
     .claude/skills/engineering-loop/scripts/browse.py: sha256:8799f83e3fb136180b50be31ca656fc430982e113d42b9d4bf85a2ebad396043
     .claude/skills/engineering-loop/scripts/cloud-setup-lib.sh: sha256:a1df6147d1edb62681e5c18bd8981eabf37d5d7958c24c65bdbdd9f18a856652
-    .claude/skills/engineering-loop/scripts/cloud_verifier.py: sha256:3cfe5700fa45a08062f637f64bfbd52ef4f27fa79b85a611b1ba04de97a0e5c8
+    .claude/skills/engineering-loop/scripts/cloud_verifier.py: sha256:1be194399fa0d92446308e6d594416ce0e4b9e5c8ffd1e879e0a6822dc8fc5f7
     .claude/skills/engineering-loop/scripts/events.py: sha256:678594ef36bfded37953d8b3226a44d67fe673176272598f5fbccdd3fd954c16
     .claude/skills/engineering-loop/scripts/gatekeeper.py: sha256:d04fd8befca6d5d716509b481ea8771397611a0e5cbd56a2ede138c2e376502e
     .claude/skills/engineering-loop/scripts/init_loop.py: sha256:077aebe9a20cb8a6d29f864a52a8c35579af19549aa5d2dde4d26a87e50f923a
     .claude/skills/engineering-loop/scripts/job.py: sha256:5de5dfe1acfefe767b7ee8309731c130f06fa94866f61d1457a4c569eafeb8e4
     .claude/skills/engineering-loop/scripts/labels.py: sha256:00014c074305f67a3a2ce2c2c0bf87ab358cf169e711a0380ca1ec2e9285afe2
-    .claude/skills/engineering-loop/scripts/loop.py: sha256:5dff59e67287e907a5b852ab5c11f4bf7cb151a3df4bac0a2aa6bbe532b96513
+    .claude/skills/engineering-loop/scripts/loop.py: sha256:1ec2e18372a08e5fad89ff1ed095804ad7a62c69ae052449bb1ee03ff57554d8
     .claude/skills/engineering-loop/scripts/loop_metrics.py: sha256:976403709c674efc82025dc5f88831cba50e6ae8e10bddc436d292bc10911fb1
-    .claude/skills/engineering-loop/scripts/mutate.py: sha256:4eb3e72a469b1b3dcf263e735a87421f43900c7dd2ea1c0d13cc49049edd8510
+    .claude/skills/engineering-loop/scripts/mutate.py: sha256:e5d6e38cc55a8013855fe766e76ccfdfa2c56ab34d7a38b7710d4836a6237605
     .claude/skills/engineering-loop/scripts/nightly.py: sha256:5391f1ca7d9775c8b821a41bac868e7c85a42e3611194d84af4e650564395f5b
     .claude/skills/engineering-loop/scripts/one_shot.py: sha256:a29d8492e155c381083829f1a47910374d1a39fd8b9ff0dca2a6937835112f02
     .claude/skills/engineering-loop/scripts/rulesets.py: sha256:df0c6e60762596ebeb3906943ba362c06d13124fb9bdf9e2a39e8e1cc9a1e06e
-    .claude/skills/engineering-loop/scripts/verifier_metrics.py: sha256:95aa02e0c7c59e6cc7c21bd463a306c04d6f939861cda6095c2a28731c795026
+    .claude/skills/engineering-loop/scripts/verifier_metrics.py: sha256:3be1641733d240be71d2a9a976e20b2d60ef6e9d6cacb2f2785948cd05574ee9
     .claude/skills/engineering-loop/scripts/verifier_pass.py: sha256:e35f77001a7c6bfe1cdc557b977d6275cb37cf4b2c28ef2079885cab5d9d5fed
     .claude/skills/engineering-loop/verifier.md: sha256:b9185366550219b1c7e8c2fd83208d264267568f55158e34dbe76ba2d05dffb9
-    .claude/skills/engineering-loop/worker.md: sha256:7ba3802e173c49536a14db65c9260bde2969a9cb488eb6a56e24a0785daf289f
+    .claude/skills/engineering-loop/worker.md: sha256:6fbc0cba251090b083692747173ed7950d1fb9f8f4fb4da0725622811760a5d5
     .claude/skills/verify/SKILL.md: sha256:74cdbb4a66e3c2b11d5e8b45ed577584fe93ea6f09029bdd5a4555a0e0b16505
-  content_hash: sha256:91ec77ec729fb0341e6e1c6d30c54b0cc54fc4d2df63be416301d2c4632c26c1
+  content_hash: sha256:93af5c486688d16534c55564bcb722f5a5479ede4ee3d99d4b4eb5459de63394
   skill_subset:
   - engineering-loop
   - verify
 - repo_url: kzarzycki/agent-skills
   name: omnigent
   host: github.com
-  resolved_commit: 1754876ada1f67f712afcfbefb17c0aef9b079af
-  resolved_ref: omnigent-v0.37.156-dev
-  version: 0.37.156
+  resolved_commit: 0d15af001144b724224b74061b22b8eba4523fe1
+  resolved_ref: omnigent-v0.37.174-dev
+  version: 0.37.174
   virtual_path: omnigent
   is_virtual: true
   depth: 2
@@ -1037,9 +1145,18 @@ dependencies:
   deployed_files:
   - .agents/skills/omnigent-agents
   - .agents/skills/omnigent-agents/SKILL.md
+  - .agents/skills/omnigent-agents/references/cloud.md
+  - .agents/skills/omnigent-agents/references/hosts.md
+  - .agents/skills/omnigent-agents/references/leads.md
+  - .agents/skills/omnigent-agents/references/loop-config.md
+  - .agents/skills/omnigent-agents/references/messaging.md
+  - .agents/skills/omnigent-agents/references/runs.md
+  - .agents/skills/omnigent-agents/references/start-options.md
+  - .agents/skills/omnigent-agents/references/watching.md
   - .agents/skills/omnigent-agents/scripts/.gitignore
   - .agents/skills/omnigent-agents/scripts/_installed.py
   - .agents/skills/omnigent-agents/scripts/agy_cloud_token.py
+  - .agents/skills/omnigent-agents/scripts/from_env.py
   - .agents/skills/omnigent-agents/scripts/loop_config.py
   - .agents/skills/omnigent-agents/scripts/omnigent_agent.py
   - .agents/skills/omnigent-agents/scripts/queue_failure.py
@@ -1052,9 +1169,18 @@ dependencies:
   - .agents/skills/operating-omnigent/SKILL.md
   - .claude/skills/omnigent-agents
   - .claude/skills/omnigent-agents/SKILL.md
+  - .claude/skills/omnigent-agents/references/cloud.md
+  - .claude/skills/omnigent-agents/references/hosts.md
+  - .claude/skills/omnigent-agents/references/leads.md
+  - .claude/skills/omnigent-agents/references/loop-config.md
+  - .claude/skills/omnigent-agents/references/messaging.md
+  - .claude/skills/omnigent-agents/references/runs.md
+  - .claude/skills/omnigent-agents/references/start-options.md
+  - .claude/skills/omnigent-agents/references/watching.md
   - .claude/skills/omnigent-agents/scripts/.gitignore
   - .claude/skills/omnigent-agents/scripts/_installed.py
   - .claude/skills/omnigent-agents/scripts/agy_cloud_token.py
+  - .claude/skills/omnigent-agents/scripts/from_env.py
   - .claude/skills/omnigent-agents/scripts/loop_config.py
   - .claude/skills/omnigent-agents/scripts/omnigent_agent.py
   - .claude/skills/omnigent-agents/scripts/queue_failure.py
@@ -1066,31 +1192,49 @@ dependencies:
   - .claude/skills/operating-omnigent
   - .claude/skills/operating-omnigent/SKILL.md
   deployed_file_hashes:
-    .agents/skills/omnigent-agents/SKILL.md: sha256:ddaf7e68183aa592499fe14ef2c0545a4ffbdacbe8cecf1c23b55047c61e07c3
+    .agents/skills/omnigent-agents/SKILL.md: sha256:e8dd641b8f7b80f1a1ae0b6007475375cc9e0474bd5d3b422ecff652ed7bab76
+    .agents/skills/omnigent-agents/references/cloud.md: sha256:527e64a321a17f77c11f5ac10ef38941c78c4b83f5ade823890c26de099eca92
+    .agents/skills/omnigent-agents/references/hosts.md: sha256:128d16bdd17a6503a9282cab676a003b92a75b64f45bfd783dc5eaaaa78a6e34
+    .agents/skills/omnigent-agents/references/leads.md: sha256:ab9905d9b01ecdca7d1aaa16ae46cf91607b1e8cbf637f95c01561e075c53eb9
+    .agents/skills/omnigent-agents/references/loop-config.md: sha256:43ba9994eb84f850db98c8fe1bb657a4cdf64290a2907f270c6d3ec84e60b894
+    .agents/skills/omnigent-agents/references/messaging.md: sha256:b290713ea4e17477dc308d7e98337f02fc23e0fe6d6d1c9107bafa21e7fae18f
+    .agents/skills/omnigent-agents/references/runs.md: sha256:4b6ea7dd805b56fe127897f1f6adb9075c5fad2af1ae21a25f6787695d6d3cba
+    .agents/skills/omnigent-agents/references/start-options.md: sha256:076c08c73093c07698b94c61d4e277696ea218ece69bcdbffb57b3445e5e1f39
+    .agents/skills/omnigent-agents/references/watching.md: sha256:8b9e2e20900a6eb30c6b606261bc2052b3a8fc7a5c1ec897a4b9429f028089f0
     .agents/skills/omnigent-agents/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .agents/skills/omnigent-agents/scripts/_installed.py: sha256:94c0384f2f8aec2beece40d0c0876a44d8be7f540397cef8ac03bbb6f510903f
-    .agents/skills/omnigent-agents/scripts/agy_cloud_token.py: sha256:8ded08d2b04d4bdd1c8bee17e3d5d50b6d36e71e314864f581eedc3abf0995e0
-    .agents/skills/omnigent-agents/scripts/loop_config.py: sha256:cb3910e74f07ef563a8446228db00d57c86086e3a258455f2e5c3e4e8bb28d75
-    .agents/skills/omnigent-agents/scripts/omnigent_agent.py: sha256:c10791d9df35646b7fd66e6286a2775fca904cd42271d984e1178c42524a86f6
+    .agents/skills/omnigent-agents/scripts/agy_cloud_token.py: sha256:865c2025775ee665eca3512dc480394c3eeab120f583be81f3d7c538af57723d
+    .agents/skills/omnigent-agents/scripts/from_env.py: sha256:598685ac903e85724c45861b8b69f37abbba157ec58ce7d78cff92ef4a9e35b2
+    .agents/skills/omnigent-agents/scripts/loop_config.py: sha256:67dbe605e10c07f62a348bc6b20c95092b2bd0d3e90c86b7345cd24788f85eee
+    .agents/skills/omnigent-agents/scripts/omnigent_agent.py: sha256:3c8d75aff2e9750076f475d9247984f4a91ceab301dfe648694f139075ab82c8
     .agents/skills/omnigent-agents/scripts/queue_failure.py: sha256:45b1c92623a5ca36d7ebe98ef11f58d4470f607b267f8ba3d40c2b9aba873ed5
     .agents/skills/omnigent-telemetry/SKILL.md: sha256:7b199b46c9c8ad3a1a57b2782ee5ea26e35b59a6af7d10d07cafa991a2f950a4
     .agents/skills/omnigent-telemetry/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .agents/skills/omnigent-telemetry/scripts/activity_telemetry.py: sha256:fa1f4559ed30cb4ffcd699f56ee65609b6c0595ad006a1a02eae495b9d286a73
     .agents/skills/omnigent-telemetry/scripts/omnigent_telemetry.py: sha256:4fc0ac2c19be4c795ebfd727069257a2b5a204f83bcd96fda9370be9ff37b5de
-    .agents/skills/operating-omnigent/SKILL.md: sha256:1167b0ed496d9c50eac6b5f043f95cf4ec316fee832cc0c2d20d3e2aac3ea37d
-    .claude/skills/omnigent-agents/SKILL.md: sha256:ddaf7e68183aa592499fe14ef2c0545a4ffbdacbe8cecf1c23b55047c61e07c3
+    .agents/skills/operating-omnigent/SKILL.md: sha256:7484688aaf9f5589dd6d1aff1de77ac175fab66193770752bc835cd239c7aa5a
+    .claude/skills/omnigent-agents/SKILL.md: sha256:e8dd641b8f7b80f1a1ae0b6007475375cc9e0474bd5d3b422ecff652ed7bab76
+    .claude/skills/omnigent-agents/references/cloud.md: sha256:527e64a321a17f77c11f5ac10ef38941c78c4b83f5ade823890c26de099eca92
+    .claude/skills/omnigent-agents/references/hosts.md: sha256:128d16bdd17a6503a9282cab676a003b92a75b64f45bfd783dc5eaaaa78a6e34
+    .claude/skills/omnigent-agents/references/leads.md: sha256:ab9905d9b01ecdca7d1aaa16ae46cf91607b1e8cbf637f95c01561e075c53eb9
+    .claude/skills/omnigent-agents/references/loop-config.md: sha256:43ba9994eb84f850db98c8fe1bb657a4cdf64290a2907f270c6d3ec84e60b894
+    .claude/skills/omnigent-agents/references/messaging.md: sha256:b290713ea4e17477dc308d7e98337f02fc23e0fe6d6d1c9107bafa21e7fae18f
+    .claude/skills/omnigent-agents/references/runs.md: sha256:4b6ea7dd805b56fe127897f1f6adb9075c5fad2af1ae21a25f6787695d6d3cba
+    .claude/skills/omnigent-agents/references/start-options.md: sha256:076c08c73093c07698b94c61d4e277696ea218ece69bcdbffb57b3445e5e1f39
+    .claude/skills/omnigent-agents/references/watching.md: sha256:8b9e2e20900a6eb30c6b606261bc2052b3a8fc7a5c1ec897a4b9429f028089f0
     .claude/skills/omnigent-agents/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .claude/skills/omnigent-agents/scripts/_installed.py: sha256:94c0384f2f8aec2beece40d0c0876a44d8be7f540397cef8ac03bbb6f510903f
-    .claude/skills/omnigent-agents/scripts/agy_cloud_token.py: sha256:8ded08d2b04d4bdd1c8bee17e3d5d50b6d36e71e314864f581eedc3abf0995e0
-    .claude/skills/omnigent-agents/scripts/loop_config.py: sha256:cb3910e74f07ef563a8446228db00d57c86086e3a258455f2e5c3e4e8bb28d75
-    .claude/skills/omnigent-agents/scripts/omnigent_agent.py: sha256:c10791d9df35646b7fd66e6286a2775fca904cd42271d984e1178c42524a86f6
+    .claude/skills/omnigent-agents/scripts/agy_cloud_token.py: sha256:865c2025775ee665eca3512dc480394c3eeab120f583be81f3d7c538af57723d
+    .claude/skills/omnigent-agents/scripts/from_env.py: sha256:598685ac903e85724c45861b8b69f37abbba157ec58ce7d78cff92ef4a9e35b2
+    .claude/skills/omnigent-agents/scripts/loop_config.py: sha256:67dbe605e10c07f62a348bc6b20c95092b2bd0d3e90c86b7345cd24788f85eee
+    .claude/skills/omnigent-agents/scripts/omnigent_agent.py: sha256:3c8d75aff2e9750076f475d9247984f4a91ceab301dfe648694f139075ab82c8
     .claude/skills/omnigent-agents/scripts/queue_failure.py: sha256:45b1c92623a5ca36d7ebe98ef11f58d4470f607b267f8ba3d40c2b9aba873ed5
     .claude/skills/omnigent-telemetry/SKILL.md: sha256:7b199b46c9c8ad3a1a57b2782ee5ea26e35b59a6af7d10d07cafa991a2f950a4
     .claude/skills/omnigent-telemetry/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .claude/skills/omnigent-telemetry/scripts/activity_telemetry.py: sha256:fa1f4559ed30cb4ffcd699f56ee65609b6c0595ad006a1a02eae495b9d286a73
     .claude/skills/omnigent-telemetry/scripts/omnigent_telemetry.py: sha256:4fc0ac2c19be4c795ebfd727069257a2b5a204f83bcd96fda9370be9ff37b5de
-    .claude/skills/operating-omnigent/SKILL.md: sha256:1167b0ed496d9c50eac6b5f043f95cf4ec316fee832cc0c2d20d3e2aac3ea37d
-  content_hash: sha256:a2e0748e44ec5e0c0b93aa2f6256635b757ba888742aeb4f47de0025ddcb515f
+    .claude/skills/operating-omnigent/SKILL.md: sha256:7484688aaf9f5589dd6d1aff1de77ac175fab66193770752bc835cd239c7aa5a
+  content_hash: sha256:7cc0f6d19edad6a857e28ac2dc99d89357eb5121aed1cd17a00920a841225431
   skill_subset:
   - omnigent-agents
   - omnigent-telemetry
@@ -1098,9 +1242,9 @@ dependencies:
 - repo_url: kzarzycki/agent-skills
   name: cloud-run
   host: github.com
-  resolved_commit: 1754876ada1f67f712afcfbefb17c0aef9b079af
-  resolved_ref: cloud-run-v0.37.156-dev
-  version: 0.37.156
+  resolved_commit: 0d15af001144b724224b74061b22b8eba4523fe1
+  resolved_ref: cloud-run-v0.37.174-dev
+  version: 0.37.174
   virtual_path: cloud-run
   is_virtual: true
   depth: 3
@@ -1126,15 +1270,15 @@ dependencies:
     .claude/skills/cloud-run/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .claude/skills/cloud-run/scripts/claude_cloud.py: sha256:28f1bd32befc4f1219670237042d8e9208b95d91db1b20e63c3d094dbb39d3eb
     .claude/skills/cloud-run/scripts/claude_environments.py: sha256:e625087abe874721e87a29458866c649b46efc9150863050f40c592a2a2fd14b
-  content_hash: sha256:4ab532c7876146717848f72666211e94220fcc7127d3918617d4a1b901efee13
+  content_hash: sha256:79e6c72fbb8e8aba07fd9ba21e43cd64822c11ec87a69dc4f6c5d64eca5d8114
   skill_subset:
   - cloud-run
 - repo_url: kzarzycki/agent-skills
   name: guards
   host: github.com
-  resolved_commit: 1754876ada1f67f712afcfbefb17c0aef9b079af
-  resolved_ref: guards-v0.37.156-dev
-  version: 0.37.156
+  resolved_commit: 0d15af001144b724224b74061b22b8eba4523fe1
+  resolved_ref: guards-v0.37.174-dev
+  version: 0.37.174
   virtual_path: guards
   is_virtual: true
   depth: 3
@@ -1145,6 +1289,7 @@ dependencies:
   - .agents/skills/guards/SKILL.md
   - .agents/skills/guards/scripts/.gitignore
   - .agents/skills/guards/scripts/_guard_common.py
+  - .agents/skills/guards/scripts/condense_output.py
   - .agents/skills/guards/scripts/hold_guard.py
   - .agents/skills/guards/scripts/leak_guard.py
   - .agents/skills/guards/scripts/push_merge_guard.py
@@ -1153,26 +1298,29 @@ dependencies:
   - .claude/skills/guards/SKILL.md
   - .claude/skills/guards/scripts/.gitignore
   - .claude/skills/guards/scripts/_guard_common.py
+  - .claude/skills/guards/scripts/condense_output.py
   - .claude/skills/guards/scripts/hold_guard.py
   - .claude/skills/guards/scripts/leak_guard.py
   - .claude/skills/guards/scripts/push_merge_guard.py
   - .claude/skills/guards/scripts/smart_read.py
   deployed_file_hashes:
-    .agents/skills/guards/SKILL.md: sha256:997174a8457f38fe004ee3c861030d32685ef697ecf07dbcdff08521feff622d
+    .agents/skills/guards/SKILL.md: sha256:ecb5c819bfefe8c21fc73581de9c90cfb0e98ba0576d7aded371067b1b2938f4
     .agents/skills/guards/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .agents/skills/guards/scripts/_guard_common.py: sha256:cf429a1d8a117eaf4aba136d891919ff4c51be4eb12b7636449bcd92b7d84340
+    .agents/skills/guards/scripts/condense_output.py: sha256:68f484820884891b53c4bc019a3bd2f6efe4c798cd3fcb71e747b528f78d2adf
     .agents/skills/guards/scripts/hold_guard.py: sha256:b554b3f55530d514bb812faf3daf7978792473bb24de1697e392678a0b4774da
     .agents/skills/guards/scripts/leak_guard.py: sha256:be3f32451cd832443d53a4274983d107a96c47fc99df941b5205d1493611badc
     .agents/skills/guards/scripts/push_merge_guard.py: sha256:fc3d5d882cb8ed6c2cae7f82db0f63af9905084e81e8f01dcf4fe57f155a2d6e
     .agents/skills/guards/scripts/smart_read.py: sha256:31a6dc9dac6b6be3bd896260a5f4d39b30dca6754751ffff5906d943ba878f44
-    .claude/skills/guards/SKILL.md: sha256:997174a8457f38fe004ee3c861030d32685ef697ecf07dbcdff08521feff622d
+    .claude/skills/guards/SKILL.md: sha256:ecb5c819bfefe8c21fc73581de9c90cfb0e98ba0576d7aded371067b1b2938f4
     .claude/skills/guards/scripts/.gitignore: sha256:32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b
     .claude/skills/guards/scripts/_guard_common.py: sha256:cf429a1d8a117eaf4aba136d891919ff4c51be4eb12b7636449bcd92b7d84340
+    .claude/skills/guards/scripts/condense_output.py: sha256:68f484820884891b53c4bc019a3bd2f6efe4c798cd3fcb71e747b528f78d2adf
     .claude/skills/guards/scripts/hold_guard.py: sha256:b554b3f55530d514bb812faf3daf7978792473bb24de1697e392678a0b4774da
     .claude/skills/guards/scripts/leak_guard.py: sha256:be3f32451cd832443d53a4274983d107a96c47fc99df941b5205d1493611badc
     .claude/skills/guards/scripts/push_merge_guard.py: sha256:fc3d5d882cb8ed6c2cae7f82db0f63af9905084e81e8f01dcf4fe57f155a2d6e
     .claude/skills/guards/scripts/smart_read.py: sha256:31a6dc9dac6b6be3bd896260a5f4d39b30dca6754751ffff5906d943ba878f44
-  content_hash: sha256:73ecc95530d866c81dc50749b43f34aada0bd145fff05723f2aa7d2420581d6c
+  content_hash: sha256:4b002f32da9abc0091d857e1d7e992570da9bb9adfe9bb4e84bb13e9d99cbc48
   skill_subset:
   - guards
 deployments:
@@ -1445,7 +1593,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:3aa938cec7b9d799a65e38d04a1649665516204d70f875206ddc366284115c93
+  content_hash: sha256:d6b32eab3390e1cf1dd5671422b955727be942b0a211d0f86ad95ddb7af6bc0c
 - kind: project-relative
   target: claude
   value: .claude/skills/chief-of-staff/agents/openai.yaml
@@ -1475,6 +1623,15 @@ deployments:
   content_hash: sha256:9187ebdafe7feb79bc60910530f824671ced53aa94780c2e4cf91d49eac20fc4
 - kind: project-relative
   target: claude
+  value: .claude/skills/chief-of-staff/references/coordinators.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:1784154cf5e5df7dbaee9bbc381054782f1fd1f0d9d5dad931f7c69dcb13375d
+- kind: project-relative
+  target: claude
   value: .claude/skills/chief-of-staff/references/factory-dashboard.md
   runtime: null
   scope: project
@@ -1482,6 +1639,42 @@ deployments:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
   content_hash: sha256:e9926f41a7765774f1a73961c04f6c0e375209179265c77be35da2ed40c32202
+- kind: project-relative
+  target: claude
+  value: .claude/skills/chief-of-staff/references/handover.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:ad544882653442a2d1f2ee26457ac1900af55b2c606feddb3a16815f2acc833b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/chief-of-staff/references/lead-turns.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:aa78b6f8dfbbade017c2ad6db9aa5f1794ce6b4cb970b005938855993cbc0bb4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/chief-of-staff/references/setup-tools.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:cf58f17556a4a09d0a380940526bc0262f84b096d25d8d6a6aa2ec7587ef2086
+- kind: project-relative
+  target: claude
+  value: .claude/skills/chief-of-staff/references/starting-leads.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:d447eec3111b6c404270441e36b21e8d1ecdb88bf68a1559091303a882a0c7e7
 - kind: project-relative
   target: claude
   value: .claude/skills/chief-of-staff/references/values-first-setup.yml
@@ -1508,7 +1701,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:6256db6d42e746dd11536a5c1ce72add7e99be2eccce97b69c5f17185bf030a8
+  content_hash: sha256:63508a31013bb7013c64f21df23dd0a4e9470a820661aa7dc451ea4ac17b0c4e
 - kind: project-relative
   target: claude
   value: .claude/skills/chief-of-staff/scripts/.gitignore
@@ -1544,7 +1737,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:0c0fdd72effa7812fb60fd1092035bca9c3109170b325325c934ddac0f1757fd
+  content_hash: sha256:dd397e153dbb7c520147edb268f01c7b3f8f965380dc1dd62b583eaaf47407ff
 - kind: project-relative
   target: claude
   value: .claude/skills/chief-of-staff/scripts/decisions.py
@@ -1553,7 +1746,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:48bab7c5136c8371d4036084bac6b1b8a9ace0f8a37adfecac20bac702785fa9
+  content_hash: sha256:f3d63305fd32c5198e23ea9f645d6ee9b521af21cb72f8d7e02e81a15b108791
 - kind: project-relative
   target: claude
   value: .claude/skills/chief-of-staff/scripts/factory.html
@@ -1580,7 +1773,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:777dd7b61706cfda49024bebeb45de50ccab40816e4b5968c63b6126e6c88bdb
+  content_hash: sha256:02145ed6269f4b855f8eae202018fd714562851bb1ad75bf347c5ce664619777
 - kind: project-relative
   target: claude
   value: .claude/skills/chief-of-staff/scripts/intake_dispatcher.py
@@ -1652,7 +1845,16 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:484d3d21f80b3bc9d4ebf0bb5284a568c61396fcd2c9b75e6d27f871b2dd5269
+  content_hash: sha256:291f85e52ed53f05c59ddad4694a5f52667557d4439b01a3767f2806a8c46ced
+- kind: project-relative
+  target: claude
+  value: .claude/skills/chief-of-staff/scripts/state_handoff.py
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:2e09a7bf144778c7cc701e13839314a9baa739f1ca10b66b451eb0e2816a68c3
 - kind: project-relative
   target: claude
   value: .claude/skills/claude-handoff
@@ -1976,7 +2178,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:6340100e0b1da09206b6b904a4b6ab010d8eea4a8a8c57847b678ad07d0291e9
+  content_hash: sha256:a92fe824135a1ad9d990b60300a276f360aedef6c573285a423cca7717935f63
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/agents/openai.yaml
@@ -1994,7 +2196,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:ac551a10ea13dbcaaa74f9334eb739fff4c65f36f7af1606ad6affd2d20b3f4f
+  content_hash: sha256:a4fa0da9d9b259aa7c6c5bea750746461f332899e65e0db2bb5715a553235d49
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/coding-standards.md
@@ -2012,7 +2214,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:5ad3cdc0e810bb787792a564b376b577299f4ca63513e3dac459bd75f03bbe27
+  content_hash: sha256:1d3abb3a5310659ad922af1e2ad90878b87b108dc7e76d129dd55fdc3cdb1356
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/land.md
@@ -2030,7 +2232,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:0fa611960fa5776cb85ee027a974cc5701703e9629ceb470b6740a7be33b34fc
+  content_hash: sha256:86d352b6e47e7077014169045a924245746ece35031c0810ecb61079841459f7
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/one-shot-verifier.md
@@ -2057,7 +2259,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:d1cb7124ca29a2c6fff0795f311cffa21ecd127e3cb303b1f47abf8690c53032
+  content_hash: sha256:fe45599f93340fa66e20ff46b8d8c32865977d66c11e34b07851bc5064138a6c
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/references/agent-tracking.md
@@ -2075,7 +2277,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:a57eccd91928aa6e602ce41e93f0a20d5667aaba564fd479fc0cf4cc25d1fae9
+  content_hash: sha256:23292fa9fec7a9e3e79dd49a41d47bebc4c870c30bf1bcc9a613f8e8b1490253
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/references/check-rules.md
@@ -2084,7 +2286,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:ff7b952bce8a091b8351d6da8c4ce8f223fdd16a7dc021fdc4ea56bb171176d0
+  content_hash: sha256:d544b0efdf31ebbaf71847afb5ec8c5f35c52c1e90af04fb4b8661110eccc714
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/references/cloud-worker.md
@@ -2111,7 +2313,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:c514cea9fabbb58e33603ab91a1523e16459c96d7d3de04191558cee945ec79c
+  content_hash: sha256:231f73111fe51dc727d9133a6cefc948566d31d493afe0a5b60032b694bbfb2e
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/references/placement.md
@@ -2120,7 +2322,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:1ef9f9bd978c1674cbc692115ca136f5aed5a1dcbf07bbd74c21764dc4d3c5f2
+  content_hash: sha256:0bf1882e6e8a6952718178b63f89c8924e22fa0988a2aead030b2142cc8b14ab
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/references/scripts.md
@@ -2130,6 +2332,24 @@ deployments:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
   content_hash: sha256:3a1743cf4473b5605c11a7cecda66418248fa974559883929c0c2bed4bacc761
+- kind: project-relative
+  target: claude
+  value: .claude/skills/engineering-loop/references/spec-challenge.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/loop
+  active_owner: kzarzycki/agent-skills/loop
+  content_hash: sha256:ce75b5f477d1efa8a2608c723ea8dce871f105db14997e772935657e9ae7662a
+- kind: project-relative
+  target: claude
+  value: .claude/skills/engineering-loop/references/verifier-angles.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/loop
+  active_owner: kzarzycki/agent-skills/loop
+  content_hash: sha256:d08b4b453f4b52e748e71374dcaad77b6d0075c0fded2a9e02e5badb52c39380
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/scripts/.gitignore
@@ -2201,7 +2421,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:3cfe5700fa45a08062f637f64bfbd52ef4f27fa79b85a611b1ba04de97a0e5c8
+  content_hash: sha256:1be194399fa0d92446308e6d594416ce0e4b9e5c8ffd1e879e0a6822dc8fc5f7
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/scripts/events.py
@@ -2255,7 +2475,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:5dff59e67287e907a5b852ab5c11f4bf7cb151a3df4bac0a2aa6bbe532b96513
+  content_hash: sha256:1ec2e18372a08e5fad89ff1ed095804ad7a62c69ae052449bb1ee03ff57554d8
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/scripts/loop_metrics.py
@@ -2273,7 +2493,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:4eb3e72a469b1b3dcf263e735a87421f43900c7dd2ea1c0d13cc49049edd8510
+  content_hash: sha256:e5d6e38cc55a8013855fe766e76ccfdfa2c56ab34d7a38b7710d4836a6237605
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/scripts/nightly.py
@@ -2309,7 +2529,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:95aa02e0c7c59e6cc7c21bd463a306c04d6f939861cda6095c2a28731c795026
+  content_hash: sha256:3be1641733d240be71d2a9a976e20b2d60ef6e9d6cacb2f2785948cd05574ee9
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-loop/scripts/verifier_pass.py
@@ -2336,7 +2556,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:7ba3802e173c49536a14db65c9260bde2969a9cb488eb6a56e24a0785daf289f
+  content_hash: sha256:6fbc0cba251090b083692747173ed7950d1fb9f8f4fb4da0725622811760a5d5
 - kind: project-relative
   target: claude
   value: .claude/skills/gatekeeper
@@ -2354,7 +2574,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:c3e8ddf898c6f8ea70bf94cfe925ef57a5d65a9e3fb89b093156f48eb051e5c8
+  content_hash: sha256:eed38bb43701352646c7a886251d184b9c3b96fbc416d61e559c077d173fbca8
 - kind: project-relative
   target: claude
   value: .claude/skills/gatekeeper/auto-land.yml
@@ -2408,7 +2628,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:592ef092de6e4348565f12fa0b7eb8d0e51a304c29aeccc1f8901e93418d509b
+  content_hash: sha256:3d7942ceb184a8fc5e93d0f35cc710ac4f9ef95b131212df67c461a81712471b
 - kind: project-relative
   target: claude
   value: .claude/skills/gatekeeper/queue-only-ci.yml
@@ -2418,6 +2638,123 @@ deployments:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
   content_hash: sha256:1cb7dd5809f8dadb846c437c847e8d4d2d45df81589ea8c9bec01d2e1c0b7cc7
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/policy-branches.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:617df3a5b5d930b33f6c46e2616e0ec8f55f3f7c94073d79e7de01217e9c309f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/policy-keys.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:947f16276ab55fc02e2c87a82f0bd6e8fa3a2d9838936ad7b6f872972b27df44
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/policy-land-needs.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:50d032dc8637deffb69c50cf7c8942e298d8df585557a309b514e959544644ff
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/policy-migrating.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:f7fb094ec6dd149395e6be4c3491fef57772c5299ac384e17f38de983ca4b776
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/policy-rerun.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:a22c1c0ba94bac1ff9451fb4047c18d85780aa21b5c0bc17687a3029bb029340
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/policy-settings.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:52e7807e077848522cb289f8cf683cbe3ad4a2f9bf876608b7cf9b13fc7bc840
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/verbs-approvals.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:be6744afd1f4d8b8c26a4383de96b4b0b63d8673054613616a4b8801b966722e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/verbs-check.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:6ffa79ab11af87b89dde51d7108336b4b5f87c23ed1a0ad80b1525aba3886197
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/verbs-land.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:a44b0d33c9e8fff22ba2b656be917267b15154d7c8ebc3094be8652f23b40060
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/verbs-lint-issue.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:bee1f716dc68c31f8620725378bc5b3f2202182eee6085f101581d1816beabf4
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/verbs-policy-block.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:2c2c2fa54230b393166d8553ba5da75e6df056473c2aeafd8997c0bacad279d5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/verbs-records.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:13d64577fbf843e8531793e8f9b0c7d6cb803231fd2fbbdeb810378bf61ebb3b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/references/verbs-usage.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:ab24c15af84437ceebdc1c2ecc6604c488fa688600f8dd3ae307d391f59bea55
 - kind: project-relative
   target: claude
   value: .claude/skills/gatekeeper/scripts/.gitignore
@@ -2489,7 +2826,16 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:387acc4ecd3badc2125b172a42067bf1755b46c9969fb9eca7e018344a821c90
+  content_hash: sha256:5c428ad130ea8912ea458b5fe5c73436615d66075241bb8d72b64d991f905915
+- kind: project-relative
+  target: claude
+  value: .claude/skills/gatekeeper/scripts/gatekeeper_otel.py
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:06e070d3ce994160555d1a466526384c560c5ddcf48fdc341dac061b1b830311
 - kind: project-relative
   target: claude
   value: .claude/skills/gatekeeper/scripts/github_adapter.py
@@ -2498,7 +2844,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:f357bd61f9d1026c1e6c17680b2f21a6908e4bed5c553b4a81be31b2d8522ed1
+  content_hash: sha256:1df82cfddb0cf47cff1e4f30aef136333584284e9bd6110cad36aa541a096d74
 - kind: project-relative
   target: claude
   value: .claude/skills/gatekeeper/scripts/hook_sync.py
@@ -2525,7 +2871,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:56147fa497b2dffab773c54470640e9e4615f1aaac5cc982ed57eb4e5470e147
+  content_hash: sha256:c69b9dad0507c9403a59794b306fba2f0cc4919383ff384eaaad7c6eb6d16a78
 - kind: project-relative
   target: claude
   value: .claude/skills/gatekeeper/scripts/job.py
@@ -2552,7 +2898,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:a2d24e463ec97afeb521cc4fbf6c4a8be58e7bcf76761eee27ef108cabe2c19c
+  content_hash: sha256:89062b10ba3762578b571743e48d2f0b62c27bd785a68313fcc61932ad9f7a4b
 - kind: project-relative
   target: claude
   value: .claude/skills/gh-quota
@@ -2831,7 +3177,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/guards
   active_owner: kzarzycki/agent-skills/guards
-  content_hash: sha256:997174a8457f38fe004ee3c861030d32685ef697ecf07dbcdff08521feff622d
+  content_hash: sha256:ecb5c819bfefe8c21fc73581de9c90cfb0e98ba0576d7aded371067b1b2938f4
 - kind: project-relative
   target: claude
   value: .claude/skills/guards/scripts/.gitignore
@@ -2850,6 +3196,15 @@ deployments:
   - kzarzycki/agent-skills/guards
   active_owner: kzarzycki/agent-skills/guards
   content_hash: sha256:cf429a1d8a117eaf4aba136d891919ff4c51be4eb12b7636449bcd92b7d84340
+- kind: project-relative
+  target: claude
+  value: .claude/skills/guards/scripts/condense_output.py
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/guards
+  active_owner: kzarzycki/agent-skills/guards
+  content_hash: sha256:68f484820884891b53c4bc019a3bd2f6efe4c798cd3fcb71e747b528f78d2adf
 - kind: project-relative
   target: claude
   value: .claude/skills/guards/scripts/hold_guard.py
@@ -3038,7 +3393,79 @@ deployments:
   owners:
   - kzarzycki/agent-skills/omnigent
   active_owner: kzarzycki/agent-skills/omnigent
-  content_hash: sha256:ddaf7e68183aa592499fe14ef2c0545a4ffbdacbe8cecf1c23b55047c61e07c3
+  content_hash: sha256:e8dd641b8f7b80f1a1ae0b6007475375cc9e0474bd5d3b422ecff652ed7bab76
+- kind: project-relative
+  target: claude
+  value: .claude/skills/omnigent-agents/references/cloud.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:527e64a321a17f77c11f5ac10ef38941c78c4b83f5ade823890c26de099eca92
+- kind: project-relative
+  target: claude
+  value: .claude/skills/omnigent-agents/references/hosts.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:128d16bdd17a6503a9282cab676a003b92a75b64f45bfd783dc5eaaaa78a6e34
+- kind: project-relative
+  target: claude
+  value: .claude/skills/omnigent-agents/references/leads.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:ab9905d9b01ecdca7d1aaa16ae46cf91607b1e8cbf637f95c01561e075c53eb9
+- kind: project-relative
+  target: claude
+  value: .claude/skills/omnigent-agents/references/loop-config.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:43ba9994eb84f850db98c8fe1bb657a4cdf64290a2907f270c6d3ec84e60b894
+- kind: project-relative
+  target: claude
+  value: .claude/skills/omnigent-agents/references/messaging.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:b290713ea4e17477dc308d7e98337f02fc23e0fe6d6d1c9107bafa21e7fae18f
+- kind: project-relative
+  target: claude
+  value: .claude/skills/omnigent-agents/references/runs.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:4b6ea7dd805b56fe127897f1f6adb9075c5fad2af1ae21a25f6787695d6d3cba
+- kind: project-relative
+  target: claude
+  value: .claude/skills/omnigent-agents/references/start-options.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:076c08c73093c07698b94c61d4e277696ea218ece69bcdbffb57b3445e5e1f39
+- kind: project-relative
+  target: claude
+  value: .claude/skills/omnigent-agents/references/watching.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:8b9e2e20900a6eb30c6b606261bc2052b3a8fc7a5c1ec897a4b9429f028089f0
 - kind: project-relative
   target: claude
   value: .claude/skills/omnigent-agents/scripts/.gitignore
@@ -3065,7 +3492,16 @@ deployments:
   owners:
   - kzarzycki/agent-skills/omnigent
   active_owner: kzarzycki/agent-skills/omnigent
-  content_hash: sha256:8ded08d2b04d4bdd1c8bee17e3d5d50b6d36e71e314864f581eedc3abf0995e0
+  content_hash: sha256:865c2025775ee665eca3512dc480394c3eeab120f583be81f3d7c538af57723d
+- kind: project-relative
+  target: claude
+  value: .claude/skills/omnigent-agents/scripts/from_env.py
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:598685ac903e85724c45861b8b69f37abbba157ec58ce7d78cff92ef4a9e35b2
 - kind: project-relative
   target: claude
   value: .claude/skills/omnigent-agents/scripts/loop_config.py
@@ -3074,7 +3510,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/omnigent
   active_owner: kzarzycki/agent-skills/omnigent
-  content_hash: sha256:cb3910e74f07ef563a8446228db00d57c86086e3a258455f2e5c3e4e8bb28d75
+  content_hash: sha256:67dbe605e10c07f62a348bc6b20c95092b2bd0d3e90c86b7345cd24788f85eee
 - kind: project-relative
   target: claude
   value: .claude/skills/omnigent-agents/scripts/omnigent_agent.py
@@ -3083,7 +3519,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/omnigent
   active_owner: kzarzycki/agent-skills/omnigent
-  content_hash: sha256:c10791d9df35646b7fd66e6286a2775fca904cd42271d984e1178c42524a86f6
+  content_hash: sha256:3c8d75aff2e9750076f475d9247984f4a91ceab301dfe648694f139075ab82c8
 - kind: project-relative
   target: claude
   value: .claude/skills/omnigent-agents/scripts/queue_failure.py
@@ -3155,7 +3591,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/omnigent
   active_owner: kzarzycki/agent-skills/omnigent
-  content_hash: sha256:1167b0ed496d9c50eac6b5f043f95cf4ec316fee832cc0c2d20d3e2aac3ea37d
+  content_hash: sha256:7484688aaf9f5589dd6d1aff1de77ac175fab66193770752bc835cd239c7aa5a
 - kind: project-relative
   target: claude
   value: .claude/skills/orchestrating-agents
@@ -3428,6 +3864,60 @@ deployments:
   content_hash: sha256:cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c
 - kind: project-relative
   target: claude
+  value: .claude/skills/security-review
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/security-review/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: sha256:cbc09e88fe9077d8f189d7c58cf932661b118ecf576ab3083150cff75959b091
+- kind: project-relative
+  target: claude
+  value: .claude/skills/security-review/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: sha256:2c085da1989407213fc154d167192be130dd177c5d0bd9ec9e660f0cd6a41cee
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-challenger
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-challenger/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: sha256:f8c71b672efe39485fba6f1c2b3011417f19691c97c37036b3099fc2cb4f35f5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/spec-challenger/agents/openai.yaml
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: sha256:814b3f80ec396d520bba9e096de81f963a1fe9e5b01c99e4e5f17ed93ae964d0
+- kind: project-relative
+  target: claude
   value: .claude/skills/tdd
   runtime: null
   scope: project
@@ -3524,7 +4014,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/engineering
   active_owner: kzarzycki/agent-skills/engineering
-  content_hash: sha256:85b54eba6c12b220673c27f099c644e2035625790918ee4940794d93382aafa6
+  content_hash: sha256:ac9a6d40f749da9d0041c245892bbc8cd6b46614d790cf8985a18f56bfa234e7
 - kind: project-relative
   target: claude
   value: .claude/skills/to-spec/agents/openai.yaml
@@ -3884,7 +4374,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:3aa938cec7b9d799a65e38d04a1649665516204d70f875206ddc366284115c93
+  content_hash: sha256:d6b32eab3390e1cf1dd5671422b955727be942b0a211d0f86ad95ddb7af6bc0c
 - kind: project-relative
   target: codex
   value: .agents/skills/chief-of-staff/agents/openai.yaml
@@ -3914,6 +4404,15 @@ deployments:
   content_hash: sha256:9187ebdafe7feb79bc60910530f824671ced53aa94780c2e4cf91d49eac20fc4
 - kind: project-relative
   target: codex
+  value: .agents/skills/chief-of-staff/references/coordinators.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:1784154cf5e5df7dbaee9bbc381054782f1fd1f0d9d5dad931f7c69dcb13375d
+- kind: project-relative
+  target: codex
   value: .agents/skills/chief-of-staff/references/factory-dashboard.md
   runtime: null
   scope: project
@@ -3921,6 +4420,42 @@ deployments:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
   content_hash: sha256:e9926f41a7765774f1a73961c04f6c0e375209179265c77be35da2ed40c32202
+- kind: project-relative
+  target: codex
+  value: .agents/skills/chief-of-staff/references/handover.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:ad544882653442a2d1f2ee26457ac1900af55b2c606feddb3a16815f2acc833b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/chief-of-staff/references/lead-turns.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:aa78b6f8dfbbade017c2ad6db9aa5f1794ce6b4cb970b005938855993cbc0bb4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/chief-of-staff/references/setup-tools.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:cf58f17556a4a09d0a380940526bc0262f84b096d25d8d6a6aa2ec7587ef2086
+- kind: project-relative
+  target: codex
+  value: .agents/skills/chief-of-staff/references/starting-leads.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:d447eec3111b6c404270441e36b21e8d1ecdb88bf68a1559091303a882a0c7e7
 - kind: project-relative
   target: codex
   value: .agents/skills/chief-of-staff/references/values-first-setup.yml
@@ -3947,7 +4482,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:6256db6d42e746dd11536a5c1ce72add7e99be2eccce97b69c5f17185bf030a8
+  content_hash: sha256:63508a31013bb7013c64f21df23dd0a4e9470a820661aa7dc451ea4ac17b0c4e
 - kind: project-relative
   target: codex
   value: .agents/skills/chief-of-staff/scripts/.gitignore
@@ -3983,7 +4518,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:0c0fdd72effa7812fb60fd1092035bca9c3109170b325325c934ddac0f1757fd
+  content_hash: sha256:dd397e153dbb7c520147edb268f01c7b3f8f965380dc1dd62b583eaaf47407ff
 - kind: project-relative
   target: codex
   value: .agents/skills/chief-of-staff/scripts/decisions.py
@@ -3992,7 +4527,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:48bab7c5136c8371d4036084bac6b1b8a9ace0f8a37adfecac20bac702785fa9
+  content_hash: sha256:f3d63305fd32c5198e23ea9f645d6ee9b521af21cb72f8d7e02e81a15b108791
 - kind: project-relative
   target: codex
   value: .agents/skills/chief-of-staff/scripts/factory.html
@@ -4019,7 +4554,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:777dd7b61706cfda49024bebeb45de50ccab40816e4b5968c63b6126e6c88bdb
+  content_hash: sha256:02145ed6269f4b855f8eae202018fd714562851bb1ad75bf347c5ce664619777
 - kind: project-relative
   target: codex
   value: .agents/skills/chief-of-staff/scripts/intake_dispatcher.py
@@ -4091,7 +4626,16 @@ deployments:
   owners:
   - kzarzycki/agent-skills/chief-of-staff
   active_owner: kzarzycki/agent-skills/chief-of-staff
-  content_hash: sha256:484d3d21f80b3bc9d4ebf0bb5284a568c61396fcd2c9b75e6d27f871b2dd5269
+  content_hash: sha256:291f85e52ed53f05c59ddad4694a5f52667557d4439b01a3767f2806a8c46ced
+- kind: project-relative
+  target: codex
+  value: .agents/skills/chief-of-staff/scripts/state_handoff.py
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/chief-of-staff
+  active_owner: kzarzycki/agent-skills/chief-of-staff
+  content_hash: sha256:2e09a7bf144778c7cc701e13839314a9baa739f1ca10b66b451eb0e2816a68c3
 - kind: project-relative
   target: codex
   value: .agents/skills/claude-handoff
@@ -4415,7 +4959,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:6340100e0b1da09206b6b904a4b6ab010d8eea4a8a8c57847b678ad07d0291e9
+  content_hash: sha256:a92fe824135a1ad9d990b60300a276f360aedef6c573285a423cca7717935f63
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/agents/openai.yaml
@@ -4433,7 +4977,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:ac551a10ea13dbcaaa74f9334eb739fff4c65f36f7af1606ad6affd2d20b3f4f
+  content_hash: sha256:a4fa0da9d9b259aa7c6c5bea750746461f332899e65e0db2bb5715a553235d49
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/coding-standards.md
@@ -4451,7 +4995,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:5ad3cdc0e810bb787792a564b376b577299f4ca63513e3dac459bd75f03bbe27
+  content_hash: sha256:1d3abb3a5310659ad922af1e2ad90878b87b108dc7e76d129dd55fdc3cdb1356
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/land.md
@@ -4469,7 +5013,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:0fa611960fa5776cb85ee027a974cc5701703e9629ceb470b6740a7be33b34fc
+  content_hash: sha256:86d352b6e47e7077014169045a924245746ece35031c0810ecb61079841459f7
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/one-shot-verifier.md
@@ -4496,7 +5040,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:d1cb7124ca29a2c6fff0795f311cffa21ecd127e3cb303b1f47abf8690c53032
+  content_hash: sha256:fe45599f93340fa66e20ff46b8d8c32865977d66c11e34b07851bc5064138a6c
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/references/agent-tracking.md
@@ -4514,7 +5058,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:a57eccd91928aa6e602ce41e93f0a20d5667aaba564fd479fc0cf4cc25d1fae9
+  content_hash: sha256:23292fa9fec7a9e3e79dd49a41d47bebc4c870c30bf1bcc9a613f8e8b1490253
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/references/check-rules.md
@@ -4523,7 +5067,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:ff7b952bce8a091b8351d6da8c4ce8f223fdd16a7dc021fdc4ea56bb171176d0
+  content_hash: sha256:d544b0efdf31ebbaf71847afb5ec8c5f35c52c1e90af04fb4b8661110eccc714
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/references/cloud-worker.md
@@ -4550,7 +5094,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:c514cea9fabbb58e33603ab91a1523e16459c96d7d3de04191558cee945ec79c
+  content_hash: sha256:231f73111fe51dc727d9133a6cefc948566d31d493afe0a5b60032b694bbfb2e
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/references/placement.md
@@ -4559,7 +5103,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:1ef9f9bd978c1674cbc692115ca136f5aed5a1dcbf07bbd74c21764dc4d3c5f2
+  content_hash: sha256:0bf1882e6e8a6952718178b63f89c8924e22fa0988a2aead030b2142cc8b14ab
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/references/scripts.md
@@ -4569,6 +5113,24 @@ deployments:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
   content_hash: sha256:3a1743cf4473b5605c11a7cecda66418248fa974559883929c0c2bed4bacc761
+- kind: project-relative
+  target: codex
+  value: .agents/skills/engineering-loop/references/spec-challenge.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/loop
+  active_owner: kzarzycki/agent-skills/loop
+  content_hash: sha256:ce75b5f477d1efa8a2608c723ea8dce871f105db14997e772935657e9ae7662a
+- kind: project-relative
+  target: codex
+  value: .agents/skills/engineering-loop/references/verifier-angles.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/loop
+  active_owner: kzarzycki/agent-skills/loop
+  content_hash: sha256:d08b4b453f4b52e748e71374dcaad77b6d0075c0fded2a9e02e5badb52c39380
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/scripts/.gitignore
@@ -4640,7 +5202,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:3cfe5700fa45a08062f637f64bfbd52ef4f27fa79b85a611b1ba04de97a0e5c8
+  content_hash: sha256:1be194399fa0d92446308e6d594416ce0e4b9e5c8ffd1e879e0a6822dc8fc5f7
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/scripts/events.py
@@ -4694,7 +5256,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:5dff59e67287e907a5b852ab5c11f4bf7cb151a3df4bac0a2aa6bbe532b96513
+  content_hash: sha256:1ec2e18372a08e5fad89ff1ed095804ad7a62c69ae052449bb1ee03ff57554d8
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/scripts/loop_metrics.py
@@ -4712,7 +5274,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:4eb3e72a469b1b3dcf263e735a87421f43900c7dd2ea1c0d13cc49049edd8510
+  content_hash: sha256:e5d6e38cc55a8013855fe766e76ccfdfa2c56ab34d7a38b7710d4836a6237605
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/scripts/nightly.py
@@ -4748,7 +5310,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:95aa02e0c7c59e6cc7c21bd463a306c04d6f939861cda6095c2a28731c795026
+  content_hash: sha256:3be1641733d240be71d2a9a976e20b2d60ef6e9d6cacb2f2785948cd05574ee9
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-loop/scripts/verifier_pass.py
@@ -4775,7 +5337,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/loop
   active_owner: kzarzycki/agent-skills/loop
-  content_hash: sha256:7ba3802e173c49536a14db65c9260bde2969a9cb488eb6a56e24a0785daf289f
+  content_hash: sha256:6fbc0cba251090b083692747173ed7950d1fb9f8f4fb4da0725622811760a5d5
 - kind: project-relative
   target: codex
   value: .agents/skills/gatekeeper
@@ -4793,7 +5355,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:c3e8ddf898c6f8ea70bf94cfe925ef57a5d65a9e3fb89b093156f48eb051e5c8
+  content_hash: sha256:eed38bb43701352646c7a886251d184b9c3b96fbc416d61e559c077d173fbca8
 - kind: project-relative
   target: codex
   value: .agents/skills/gatekeeper/auto-land.yml
@@ -4847,7 +5409,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:592ef092de6e4348565f12fa0b7eb8d0e51a304c29aeccc1f8901e93418d509b
+  content_hash: sha256:3d7942ceb184a8fc5e93d0f35cc710ac4f9ef95b131212df67c461a81712471b
 - kind: project-relative
   target: codex
   value: .agents/skills/gatekeeper/queue-only-ci.yml
@@ -4857,6 +5419,123 @@ deployments:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
   content_hash: sha256:1cb7dd5809f8dadb846c437c847e8d4d2d45df81589ea8c9bec01d2e1c0b7cc7
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/policy-branches.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:617df3a5b5d930b33f6c46e2616e0ec8f55f3f7c94073d79e7de01217e9c309f
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/policy-keys.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:947f16276ab55fc02e2c87a82f0bd6e8fa3a2d9838936ad7b6f872972b27df44
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/policy-land-needs.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:50d032dc8637deffb69c50cf7c8942e298d8df585557a309b514e959544644ff
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/policy-migrating.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:f7fb094ec6dd149395e6be4c3491fef57772c5299ac384e17f38de983ca4b776
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/policy-rerun.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:a22c1c0ba94bac1ff9451fb4047c18d85780aa21b5c0bc17687a3029bb029340
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/policy-settings.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:52e7807e077848522cb289f8cf683cbe3ad4a2f9bf876608b7cf9b13fc7bc840
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/verbs-approvals.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:be6744afd1f4d8b8c26a4383de96b4b0b63d8673054613616a4b8801b966722e
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/verbs-check.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:6ffa79ab11af87b89dde51d7108336b4b5f87c23ed1a0ad80b1525aba3886197
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/verbs-land.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:a44b0d33c9e8fff22ba2b656be917267b15154d7c8ebc3094be8652f23b40060
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/verbs-lint-issue.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:bee1f716dc68c31f8620725378bc5b3f2202182eee6085f101581d1816beabf4
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/verbs-policy-block.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:2c2c2fa54230b393166d8553ba5da75e6df056473c2aeafd8997c0bacad279d5
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/verbs-records.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:13d64577fbf843e8531793e8f9b0c7d6cb803231fd2fbbdeb810378bf61ebb3b
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/references/verbs-usage.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:ab24c15af84437ceebdc1c2ecc6604c488fa688600f8dd3ae307d391f59bea55
 - kind: project-relative
   target: codex
   value: .agents/skills/gatekeeper/scripts/.gitignore
@@ -4928,7 +5607,16 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:387acc4ecd3badc2125b172a42067bf1755b46c9969fb9eca7e018344a821c90
+  content_hash: sha256:5c428ad130ea8912ea458b5fe5c73436615d66075241bb8d72b64d991f905915
+- kind: project-relative
+  target: codex
+  value: .agents/skills/gatekeeper/scripts/gatekeeper_otel.py
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/gatekeeper
+  active_owner: kzarzycki/agent-skills/gatekeeper
+  content_hash: sha256:06e070d3ce994160555d1a466526384c560c5ddcf48fdc341dac061b1b830311
 - kind: project-relative
   target: codex
   value: .agents/skills/gatekeeper/scripts/github_adapter.py
@@ -4937,7 +5625,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:f357bd61f9d1026c1e6c17680b2f21a6908e4bed5c553b4a81be31b2d8522ed1
+  content_hash: sha256:1df82cfddb0cf47cff1e4f30aef136333584284e9bd6110cad36aa541a096d74
 - kind: project-relative
   target: codex
   value: .agents/skills/gatekeeper/scripts/hook_sync.py
@@ -4964,7 +5652,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:56147fa497b2dffab773c54470640e9e4615f1aaac5cc982ed57eb4e5470e147
+  content_hash: sha256:c69b9dad0507c9403a59794b306fba2f0cc4919383ff384eaaad7c6eb6d16a78
 - kind: project-relative
   target: codex
   value: .agents/skills/gatekeeper/scripts/job.py
@@ -4991,7 +5679,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/gatekeeper
   active_owner: kzarzycki/agent-skills/gatekeeper
-  content_hash: sha256:a2d24e463ec97afeb521cc4fbf6c4a8be58e7bcf76761eee27ef108cabe2c19c
+  content_hash: sha256:89062b10ba3762578b571743e48d2f0b62c27bd785a68313fcc61932ad9f7a4b
 - kind: project-relative
   target: codex
   value: .agents/skills/gh-quota
@@ -5270,7 +5958,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/guards
   active_owner: kzarzycki/agent-skills/guards
-  content_hash: sha256:997174a8457f38fe004ee3c861030d32685ef697ecf07dbcdff08521feff622d
+  content_hash: sha256:ecb5c819bfefe8c21fc73581de9c90cfb0e98ba0576d7aded371067b1b2938f4
 - kind: project-relative
   target: codex
   value: .agents/skills/guards/scripts/.gitignore
@@ -5289,6 +5977,15 @@ deployments:
   - kzarzycki/agent-skills/guards
   active_owner: kzarzycki/agent-skills/guards
   content_hash: sha256:cf429a1d8a117eaf4aba136d891919ff4c51be4eb12b7636449bcd92b7d84340
+- kind: project-relative
+  target: codex
+  value: .agents/skills/guards/scripts/condense_output.py
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/guards
+  active_owner: kzarzycki/agent-skills/guards
+  content_hash: sha256:68f484820884891b53c4bc019a3bd2f6efe4c798cd3fcb71e747b528f78d2adf
 - kind: project-relative
   target: codex
   value: .agents/skills/guards/scripts/hold_guard.py
@@ -5477,7 +6174,79 @@ deployments:
   owners:
   - kzarzycki/agent-skills/omnigent
   active_owner: kzarzycki/agent-skills/omnigent
-  content_hash: sha256:ddaf7e68183aa592499fe14ef2c0545a4ffbdacbe8cecf1c23b55047c61e07c3
+  content_hash: sha256:e8dd641b8f7b80f1a1ae0b6007475375cc9e0474bd5d3b422ecff652ed7bab76
+- kind: project-relative
+  target: codex
+  value: .agents/skills/omnigent-agents/references/cloud.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:527e64a321a17f77c11f5ac10ef38941c78c4b83f5ade823890c26de099eca92
+- kind: project-relative
+  target: codex
+  value: .agents/skills/omnigent-agents/references/hosts.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:128d16bdd17a6503a9282cab676a003b92a75b64f45bfd783dc5eaaaa78a6e34
+- kind: project-relative
+  target: codex
+  value: .agents/skills/omnigent-agents/references/leads.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:ab9905d9b01ecdca7d1aaa16ae46cf91607b1e8cbf637f95c01561e075c53eb9
+- kind: project-relative
+  target: codex
+  value: .agents/skills/omnigent-agents/references/loop-config.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:43ba9994eb84f850db98c8fe1bb657a4cdf64290a2907f270c6d3ec84e60b894
+- kind: project-relative
+  target: codex
+  value: .agents/skills/omnigent-agents/references/messaging.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:b290713ea4e17477dc308d7e98337f02fc23e0fe6d6d1c9107bafa21e7fae18f
+- kind: project-relative
+  target: codex
+  value: .agents/skills/omnigent-agents/references/runs.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:4b6ea7dd805b56fe127897f1f6adb9075c5fad2af1ae21a25f6787695d6d3cba
+- kind: project-relative
+  target: codex
+  value: .agents/skills/omnigent-agents/references/start-options.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:076c08c73093c07698b94c61d4e277696ea218ece69bcdbffb57b3445e5e1f39
+- kind: project-relative
+  target: codex
+  value: .agents/skills/omnigent-agents/references/watching.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:8b9e2e20900a6eb30c6b606261bc2052b3a8fc7a5c1ec897a4b9429f028089f0
 - kind: project-relative
   target: codex
   value: .agents/skills/omnigent-agents/scripts/.gitignore
@@ -5504,7 +6273,16 @@ deployments:
   owners:
   - kzarzycki/agent-skills/omnigent
   active_owner: kzarzycki/agent-skills/omnigent
-  content_hash: sha256:8ded08d2b04d4bdd1c8bee17e3d5d50b6d36e71e314864f581eedc3abf0995e0
+  content_hash: sha256:865c2025775ee665eca3512dc480394c3eeab120f583be81f3d7c538af57723d
+- kind: project-relative
+  target: codex
+  value: .agents/skills/omnigent-agents/scripts/from_env.py
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/omnigent
+  active_owner: kzarzycki/agent-skills/omnigent
+  content_hash: sha256:598685ac903e85724c45861b8b69f37abbba157ec58ce7d78cff92ef4a9e35b2
 - kind: project-relative
   target: codex
   value: .agents/skills/omnigent-agents/scripts/loop_config.py
@@ -5513,7 +6291,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/omnigent
   active_owner: kzarzycki/agent-skills/omnigent
-  content_hash: sha256:cb3910e74f07ef563a8446228db00d57c86086e3a258455f2e5c3e4e8bb28d75
+  content_hash: sha256:67dbe605e10c07f62a348bc6b20c95092b2bd0d3e90c86b7345cd24788f85eee
 - kind: project-relative
   target: codex
   value: .agents/skills/omnigent-agents/scripts/omnigent_agent.py
@@ -5522,7 +6300,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/omnigent
   active_owner: kzarzycki/agent-skills/omnigent
-  content_hash: sha256:c10791d9df35646b7fd66e6286a2775fca904cd42271d984e1178c42524a86f6
+  content_hash: sha256:3c8d75aff2e9750076f475d9247984f4a91ceab301dfe648694f139075ab82c8
 - kind: project-relative
   target: codex
   value: .agents/skills/omnigent-agents/scripts/queue_failure.py
@@ -5594,7 +6372,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/omnigent
   active_owner: kzarzycki/agent-skills/omnigent
-  content_hash: sha256:1167b0ed496d9c50eac6b5f043f95cf4ec316fee832cc0c2d20d3e2aac3ea37d
+  content_hash: sha256:7484688aaf9f5589dd6d1aff1de77ac175fab66193770752bc835cd239c7aa5a
 - kind: project-relative
   target: codex
   value: .agents/skills/orchestrating-agents
@@ -5867,6 +6645,60 @@ deployments:
   content_hash: sha256:cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c
 - kind: project-relative
   target: codex
+  value: .agents/skills/security-review
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/security-review/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: sha256:cbc09e88fe9077d8f189d7c58cf932661b118ecf576ab3083150cff75959b091
+- kind: project-relative
+  target: codex
+  value: .agents/skills/security-review/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: sha256:2c085da1989407213fc154d167192be130dd177c5d0bd9ec9e660f0cd6a41cee
+- kind: project-relative
+  target: codex
+  value: .agents/skills/spec-challenger
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/spec-challenger/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: sha256:f8c71b672efe39485fba6f1c2b3011417f19691c97c37036b3099fc2cb4f35f5
+- kind: project-relative
+  target: codex
+  value: .agents/skills/spec-challenger/agents/openai.yaml
+  runtime: null
+  scope: project
+  owners:
+  - kzarzycki/agent-skills/engineering
+  active_owner: kzarzycki/agent-skills/engineering
+  content_hash: sha256:814b3f80ec396d520bba9e096de81f963a1fe9e5b01c99e4e5f17ed93ae964d0
+- kind: project-relative
+  target: codex
   value: .agents/skills/tdd
   runtime: null
   scope: project
@@ -5963,7 +6795,7 @@ deployments:
   owners:
   - kzarzycki/agent-skills/engineering
   active_owner: kzarzycki/agent-skills/engineering
-  content_hash: sha256:85b54eba6c12b220673c27f099c644e2035625790918ee4940794d93382aafa6
+  content_hash: sha256:ac9a6d40f749da9d0041c245892bbc8cd6b46614d790cf8985a18f56bfa234e7
 - kind: project-relative
   target: codex
   value: .agents/skills/to-spec/agents/openai.yaml

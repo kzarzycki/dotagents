@@ -6,6 +6,10 @@
 # agents start, and are watched, as Omnigent sessions, so they stay visible and resumable on the owner's board
 backend: omnigent
 
+# the harnesses a session or verifier may start on. codex stays off; a machine that differs lists its own in
+# ~/.agents/loop.local.yml
+harnesses: [claude, agy]
+
 agents:
   lead:
     harness: claude
