@@ -74,9 +74,11 @@ from _guard_common import (  # noqa: F401  (shell parsing shared with the guards
     SEPARATORS,
     SHELL_DEPTH,
     SHELLS,
+    UNREAD,  # a setting the hook can't read for sure: the guard stays on
     chdir,
     drop_heredocs,
     head_branch,
+    ignore_branches_of,
     repo_root,
     segments,
     shell_string,
@@ -143,7 +145,6 @@ SETTINGS = (
     Path(".claude") / "settings.local.json"
 )  # where `claude_cloud.py setup` pins the environment
 DEFINITION = Path(".claude") / "claude-cloud-environment.json"  # the project's committed definition
-UNREAD = "\0unread"  # a setting the hook can't read for sure: the guard stays on
 SCRIPT = Path("skills") / "cloud-run" / "scripts" / "claude_cloud.py"
 NOTICE = (
     "cloud_run_guard: this test or check run stayed on this machine, since this checkout has no pinned cloud"
@@ -180,11 +181,12 @@ def layers(root: Path) -> list[Path]:
 
 def setting(text: str, key: str):
     """``key`` at the top level of a cloud-run.yml's ``text``: its value, None where it sets none, UNREAD where it can't
-    be read for sure. PyYAML where it is installed, else a read of ``key: value`` and ``key: [a, b]`` lines."""
+    be read for sure. PyYAML where it is installed, else a line read: ``guard: value``, and ``ignore_branches`` as the
+    guards' own reader takes it (a block or a flow list of strings)."""
     try:
         import yaml  # optional: the hook stays stdlib only without it
     except ImportError:
-        return _by_line(text, key)
+        return ignore_branches_of(text) if key == "ignore_branches" else _by_line(text, key)
     try:
         data = yaml.safe_load(text)
     except yaml.YAMLError:
@@ -195,16 +197,12 @@ def setting(text: str, key: str):
 
 
 def _by_line(text: str, key: str):
+    """A top-level scalar ``key: value``, lowercased and unquoted."""
     lines = [ln for ln in text.splitlines() if re.match(rf"^{key}:", ln)]
     if len(lines) != 1 or any(re.match(r"^[\[{]", ln) for ln in text.splitlines()):
         return None if not lines else UNREAD
     value = re.sub(r"(?:^|[ \t]+)#.*$", "", lines[0][len(key) + 1 :]).strip()
-    if key == "guard":
-        return value.strip("'\"").lower() or UNREAD
-    flow = re.fullmatch(r"\[([^\[\]{}]*)\]", value)
-    if not flow:
-        return UNREAD  # a block list or another shape: YAML's to read
-    return [item.strip().strip("'\"") for item in flow[1].split(",") if item.strip()]
+    return value.strip("'\"").lower() or UNREAD
 
 
 def layered(root: Path, key: str):
