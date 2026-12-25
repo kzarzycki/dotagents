@@ -8,7 +8,7 @@ targets:
 dependencies:
   apm:
   - git: kzarzycki/agent-skills/engineering
-    ref: engineering-v0.37.174-dev
+    ref: engineering-v0.37.189-dev
   mcp: []
 includes: auto
 scripts: {}

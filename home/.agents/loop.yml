@@ -6,8 +6,8 @@
 # agents start, and are watched, as Omnigent sessions, so they stay visible and resumable on the owner's board
 backend: omnigent
 
-# the harnesses a session or verifier may start on. codex stays off; a machine that differs lists its own in
-# ~/.agents/loop.local.yml
+# the harnesses a session or verifier may start on; `claude` allows claude-cloud and `agy` allows agy-cloud. codex
+# stays off; a machine that differs lists its own in ~/.agents/loop.local.yml
 harnesses: [claude, agy]
 
 agents:
@@ -24,11 +24,18 @@ agents:
     harness: claude
     model: sonnet
   verifier:
-    # the other model family from the Claude author, since it misses different things; a Claude verifier only when
-    # agy can't start, and its verdict then lands only as the repo's `verifier.same_family` allows
-    harness: agy
+    # the other model family from the author, since it misses different things: cloud first (agy-cloud, then
+    # claude-cloud), the host harnesses only when no host offers the cloud one. `preferred` tries the author's own
+    # family last, and a same-family verdict then lands only as the repo's `verifier.same_family` allows
+    cross_family: preferred
+    harness: agy-cloud
     model: gemini-4-neon-medium
     fallback:
+      - harness: claude-cloud
+        model: opus
+        effort: high
+      - harness: agy
+        model: gemini-4-neon-medium
       - harness: claude
         model: opus
 
