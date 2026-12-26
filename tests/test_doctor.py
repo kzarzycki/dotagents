@@ -121,6 +121,10 @@ def test_doctor_reports_a_skill_script_the_pinned_pack_does_not_have(tmp_path):
         "demo",
         scripts=["post_demo.sh"],
     )
+    # A deleted plugin's trash and a plugin's backup folder are no skill path.
+    skill(home / ".claude/plugins/.trash/p1/.claude/skills", "demo", scripts=["post_demo.sh"])
+    skill(home / "dev/y/.trash/.claude/skills", "demo", scripts=["post_demo.sh"])
+    skill(home / ".claude/plugins/cache/p.bak/.claude/skills", "demo", scripts=["post_demo.sh"])
     skill(home / ".agents/skills", "other", scripts=["any.sh"])
 
     stale = (".claude-knowledge/skills", "dev/old/.agents/skills", "dev/old/.claude/skills")
@@ -187,6 +191,78 @@ def test_doctor_skips_a_project_pinned_between_two_releases_but_not_one_at_the_p
     result = doctor(repo, home, tmp_path / "bin")
     assert result.returncode == 1, result.stdout + result.stderr
     assert result.stdout.splitlines() == [f"stale skill copy: {project}/.agents/skills/alpha: new_helper.sh: {DELETE}"]
+
+
+def checkout_behind_its_remote(home, upstream_pin):
+    """A project on pack 0.25.1, one commit behind its origin/main, which pins upstream_pin."""
+    project = home / "dev/widgets"
+    deployed = (".agents/skills/demo", ".agents/skills/other")
+    for name in ("demo", "other"):
+        skill(project / ".agents/skills", name, scripts=["run.sh", "old_helper.sh"])
+    lock(project, "0.25.1", *deployed)
+    git("init", "-q", "-b", "main", str(project))
+    git("-C", str(project), "add", "-A")
+    git("-C", str(project), "commit", "-q", "-m", "old pin")
+    lock(project, upstream_pin, *deployed)
+    git("-C", str(project), "commit", "-q", "--allow-empty", "-am", "newer")
+    git("-C", str(project), "update-ref", "refs/remotes/origin/main", "HEAD")
+    git("-C", str(project), "reset", "-q", "--hard", "HEAD~1")
+    return project
+
+
+def pinned_demo(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    for name in ("demo", "other"):
+        skill(repo / ".agents/skills", name, scripts=["run.sh"])
+    lock(repo, "0.26.0", ".agents/skills/demo", ".agents/skills/other")
+    return repo, home
+
+
+def behind_line(project):
+    return f"pack behind: {project} (no git origin) pack 0.25.1 behind 0.26.0: bump the project's pack"
+
+
+@pytest.mark.parametrize("default", ["main", "trunk"])
+def test_doctor_judges_a_lagging_checkout_by_the_remote_default_branch(tmp_path, default):
+    repo, home = pinned_demo(tmp_path)
+    project = checkout_behind_its_remote(home, "0.26.0")
+    if default != "main":
+        git("-C", str(project), "update-ref", f"refs/remotes/origin/{default}", "refs/remotes/origin/main")
+        git("-C", str(project), "update-ref", "-d", "refs/remotes/origin/main")
+        git("-C", str(project), "symbolic-ref", "refs/remotes/origin/HEAD", f"refs/remotes/origin/{default}")
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.stdout.splitlines() == [
+        f"stale checkout: {project} (no git origin) pack 0.25.1, origin/{default} already has 0.26.0: pull it"
+    ], result.stderr
+
+    git("-C", str(project), "checkout", "-q", "--detach")
+    result = doctor(repo, home, tmp_path / "bin")
+    assert (result.returncode, result.stdout) == (0, ""), result.stdout + result.stderr
+
+
+def test_doctor_still_asks_for_a_bump_when_the_remote_is_behind_too(tmp_path):
+    repo, home = pinned_demo(tmp_path)
+    project = checkout_behind_its_remote(home, "0.25.9")
+    git("-C", str(project), "checkout", "-q", "--detach")
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.stdout.splitlines() == [behind_line(project)], result.stderr
+
+
+def test_doctor_still_asks_for_a_bump_in_a_checkout_that_does_not_just_lag(tmp_path):
+    repo, home = pinned_demo(tmp_path)
+    project = checkout_behind_its_remote(home, "0.26.0")
+    # A detached commit of its own: not an older commit of the default branch.
+    git("-C", str(project), "checkout", "-q", "--detach")
+    git("-C", str(project), "commit", "-q", "--allow-empty", "-m", "local")
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.stdout.splitlines() == [behind_line(project)], result.stderr
+
+    # At the remote's tip, an older lock in the working tree is a local change.
+    git("-C", str(project), "checkout", "-q", "--detach", "refs/remotes/origin/main")
+    lock(project, "0.25.1", ".agents/skills/demo", ".agents/skills/other")
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.stdout.splitlines() == [behind_line(project)], result.stderr
 
 
 @pytest.mark.parametrize(
