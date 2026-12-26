@@ -476,11 +476,13 @@ check_own_pack_fresh() {
 # stores and the apm cache are no skill path. Otherwise one line per skill
 # directory holding such scripts, ending with the action that clears it: `apm
 # install` in a project with an apm.yml, a re-install for a global skill path,
-# else deleting the copy. A linked git worktree's copy refreshes with its branch,
+# else deleting the copy. A project behind only because its checkout lags the
+# remote default branch, whose lock is current (as last fetched), is skipped when
+# its HEAD is detached, else gets one `stale checkout:` line. A linked git worktree's copy refreshes with its branch,
 # so it gets no line of its own: it adds `(also in N linked worktrees)` to its
 # main checkout's line for that skill (or its `pack behind:` line), and without
 # one it is not reported at all. Caches (.cache, and .tmp, where Codex clones its
-# marketplaces) and tmp dirs (a loop's evidence copies of other repos) are no
+# marketplaces), trashed or backed-up plugins and tmp dirs (a loop's evidence copies of other repos) are no
 # skill path either. Gitignored paths are scanned: a project's installed skill
 # dirs are gitignored.
 check_stale_skill_copies() {
@@ -495,14 +497,16 @@ check_stale_skill_copies() {
   # Disk Access) is skipped silently; report it if a skill path ever lives there.
   { find "$HOME" \( -name .git -o -name node_modules -o -name apm_modules -o -name __pycache__ \
       -o -name Library -o -name .Trash -o -name .cache -o -name .tmp -o -name tmp \
-      -o -name workspaces -o -name runs \) -prune \
+      -o -name workspaces -o -name runs -o -name .trash \
+      -o \( -path '*/.claude/plugins/*' -name '*.bak' \) \) -prune \
       -o \( -path '*/.claude/skills/*/scripts/*' -o -path '*/.agents/skills/*/scripts/*' \
       -o -path '*/.claude-knowledge/skills/*/scripts/*' -o -path '*/.codex/skills/*/scripts/*' \) \
       -type f -print 2>/dev/null || true; } \
     | awk -v pinned="$PINNED_SKILLS" -v pinned_real="$pinned_real" -v pinned_lock="$REPO_ROOT/apm.lock.yaml" -v home="$HOME" '
-      # The version of the apm.lock.yaml dependency that deploys skill `name`, or "".
-      function lockver(file, name,   line, ver, v) {
-        while ((getline line < file) > 0) {
+      # The version of the apm.lock.yaml dependency that deploys skill `name`, or "". With piped, file is a command
+      # that prints the lock.
+      function lockver(file, name, piped,   line, ver, v) {
+        while ((piped ? (file | getline line) : (getline line < file)) > 0) {
           if (line ~ /^- /) ver = ""
           if (line ~ /^  version: /) { ver = line; sub(/^  version: /, "", ver); gsub(/["'\'']/, "", ver) }
           if (line ~ ("^  - [.][a-z-]+/skills/" name "$")) v = ver
@@ -562,6 +566,23 @@ check_stale_skill_copies() {
         g = c = ""; cmd | getline g; cmd | getline c; close(cmd)
         common[root] = c; linked[root] = (g != "" && c != "" && g != c)
       }
+      # The remote default branch, as last fetched (no network), when the checkout at root only lags it: HEAD is an
+      # ancestor of it with commits to catch up on. Else "". Sets detached[root].
+      function lagged(root,   g, cmd, tip, n, a) {
+        if (root in lags) return lags[root]
+        g = "git -C " sq(root)
+        cmd = g " symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null"
+        tip = ""; cmd | getline tip; close(cmd)
+        if (tip == "") tip = "refs/remotes/origin/main"
+        cmd = g " rev-list --left-right --count " sq("HEAD..." tip) " 2>/dev/null"
+        n = ""; cmd | getline n; close(cmd)
+        split(n, a, /[ \t]+/)
+        cmd = g " symbolic-ref -q HEAD 2>/dev/null"
+        n = ""; cmd | getline n; close(cmd)
+        detached[root] = (n == "")
+        lags[root] = (a[1] == "0" && a[2] > 0) ? tip : ""
+        return lags[root]
+      }
       # The one action that clears a stale copy under root.
       function action(root, d,   f, r, x) {
         if (root == home && d ~ /\/\.(claude|claude-knowledge|agents|codex)\/skills\/[^\/]+$/) return "re-run bin/dotagents install"
@@ -586,8 +607,20 @@ check_stale_skill_copies() {
             if (!((c, sk[d], r) in seen)) { seen[c, sk[d], r] = 1; nwt[c, sk[d]]++ }
             continue
           }
-          found = 1
           if (have != "" && pin != "" && newer(pin, have)) {
+            # A checkout that only lags a remote default branch with a current pin needs no bump. Detached (pinned to
+            # launch sessions from), it is left as it is; on a branch, it needs a pull.
+            tip = lagged(r)
+            up = tip == "" ? "" : lockver("git -C " sq(r) " show " sq(tip ":./apm.lock.yaml") " 2>/dev/null", sk[d], 1)
+            if (up != "" && !newer(pin, up)) {
+              if (!detached[r] && !((r, have, up) in pulls)) {
+                pulls[r, have, up] = 1
+                sub(/^refs\/remotes\//, "", tip)
+                msg[++m] = sprintf("stale checkout: %s (%s) pack %s, %s already has %s: pull it", r, origin(r), have, tip, up)
+                fold[m] = common[r]
+              }
+              continue
+            }
             key = r SUBSEP have SUBSEP pin
             if (!(key in behind)) {
               behind[key] = 1
@@ -600,7 +633,7 @@ check_stale_skill_copies() {
           fold[m] = common[r] == "" ? "" : common[r] SUBSEP sk[d]
         }
         for (k = 1; k <= m; k++) print msg[k] also(nwt[fold[k]])
-        exit found
+        exit m > 0
       }'
 }
 
