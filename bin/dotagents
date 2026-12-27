@@ -465,62 +465,104 @@ check_own_pack_fresh() {
 }
 
 # A skill script, in a skill path an agent loads (a project's or the global
-# .claude, .agents or .codex skills), that the pinned pack's skill of that name
-# doesn't have: an old pin, an old clone's install, a second copy of the skill.
+# .claude, .agents or .codex skills), that either drifts from its project's own
+# apm.lock.yaml (a recorded deployed_file_hashes sha256 mismatch, or a script
+# absent from deployed_files when the lock enumerates scripts for that skill
+# dir) or that the pinned pack's skill of that name doesn't have and neither
+# the project's own lock nor a newer/older project pack explains.
 # A project whose apm.lock.yaml deploys that skill at a newer version than this
 # checkout's lock is skipped: its copy is ahead, not stale, and so is one at the same version but another resolved_commit
 # (pinned between two releases). At an older version
 # the project's pack is behind: all its flagged dirs fold into one `pack behind:`
 # line naming the project, its origin repo and both versions, so several hosts'
 # lines merge into one finding for that project. Source trees, package
-# stores and the apm cache are no skill path. Otherwise one line per skill
-# directory holding such scripts, ending with the action that clears it: `apm
-# install` in a project with an apm.yml, a re-install for a global skill path,
-# else deleting the copy. A project behind only because its checkout lags the
-# remote default branch, whose lock is current (as last fetched), is skipped when
-# its HEAD is detached, else gets one `stale checkout:` line. A linked git worktree's copy refreshes with its branch,
-# so it gets no line of its own: it adds `(also in N linked worktrees)` to its
-# main checkout's line for that skill (or its `pack behind:` line), and without
-# one it is not reported at all. Caches (.cache, and .tmp, where Codex clones its
-# marketplaces), trashed or backed-up plugins and tmp dirs (a loop's evidence copies of other repos) are no
-# skill path either. Gitignored paths are scanned: a project's installed skill
-# dirs are gitignored.
+# stores, vendored copies (`_vendored`) and the apm cache are no skill path.
+# Otherwise one line per skill directory holding such scripts, ending with the
+# action that clears it: `apm install` in a project with an apm.yml, a
+# re-install for a global skill path, else deleting the copy. A project behind
+# only because its checkout lags the remote default branch, whose lock is
+# current (as last fetched), is skipped when its HEAD is detached, else gets
+# one `stale checkout:` line. A linked git worktree's copy refreshes with its
+# branch, so it gets no line of its own: it adds `(also in N linked worktrees)`
+# to its main checkout's line for that skill (or its `pack behind:` line), and
+# without one it is not reported at all. Caches (.cache, and .tmp, where Codex
+# clones its marketplaces), trashed or backed-up plugins and tmp dirs (a loop's
+# evidence copies of other repos) are no skill path either. Gitignored paths
+# are scanned: a project's installed skill dirs are gitignored.
 check_stale_skill_copies() {
   [ -d "$PINNED_SKILLS" ] || {
     printf 'no pinned pack: run `mise run setup:dev` in %s\n' "$REPO_ROOT"
     return 1
   }
   check_own_pack_fresh || return 1
-  local pinned_real
+  local pinned_real hash_cmd
   pinned_real=$(cd "$PINNED_SKILLS" && pwd -P)
+  hash_cmd="sha256sum"
+  command -v sha256sum >/dev/null 2>&1 || hash_cmd="shasum -a 256"
   # ponytail: a directory the account can't read (macOS TCC folders without Full
   # Disk Access) is skipped silently; report it if a skill path ever lives there.
   { find "$HOME" \( -name .git -o -name node_modules -o -name apm_modules -o -name __pycache__ \
+      -o -name _vendored \
       -o -name Library -o -name .Trash -o -name .cache -o -name .tmp -o -name tmp \
       -o -name workspaces -o -name runs -o -name .trash \
       -o \( -path '*/.claude/plugins/*' -name '*.bak' \) \) -prune \
       -o \( -path '*/.claude/skills/*/scripts/*' -o -path '*/.agents/skills/*/scripts/*' \
       -o -path '*/.claude-knowledge/skills/*/scripts/*' -o -path '*/.codex/skills/*/scripts/*' \) \
       -type f -print 2>/dev/null || true; } \
-    | awk -v pinned="$PINNED_SKILLS" -v pinned_real="$pinned_real" -v pinned_lock="$REPO_ROOT/apm.lock.yaml" -v home="$HOME" '
-      # The version of the apm.lock.yaml dependency that deploys skill `name`, or "". With piped, file is a command
-      # that prints the lock.
-      function lockver(file, name, piped,   line, ver, v) {
-        while ((piped ? (file | getline line) : (getline line < file)) > 0) {
-          if (line ~ /^- /) ver = ""
-          if (line ~ /^  version: /) { ver = line; sub(/^  version: /, "", ver); gsub(/["'\'']/, "", ver) }
-          if (line ~ ("^  - [.][a-z-]+/skills/" name "$")) v = ver
-        }
-        close(file); return v
-      }
-      # The resolved_commit of that same dependency, or "".
-      function lockcommit(file, name,   line, c, v) {
+    | awk -v pinned="$PINNED_SKILLS" -v pinned_real="$pinned_real" -v pinned_lock="$REPO_ROOT/apm.lock.yaml" -v home="$HOME" -v hash_cmd="$hash_cmd" '
+      # Parse an apm.lock.yaml once per file path and cache its versions, commits, deployed files and hashes.
+      function load_lock(file,   line, top_sec, sec, ver, com, p, h, a, d) {
+        if (file in lock_loaded) return
+        lock_loaded[file] = 1
+        top_sec = ""; sec = ""; ver = ""; com = ""
         while ((getline line < file) > 0) {
-          if (line ~ /^- /) c = ""
-          if (line ~ /^  resolved_commit: /) { c = line; sub(/^  resolved_commit: /, "", c); gsub(/["'\'']/, "", c) }
-          if (line ~ ("^  - [.][a-z-]+/skills/" name "$")) v = c
+          if (line ~ /^[^ ]/) {
+            if (line ~ /^dependencies:/) { top_sec = "deps"; sec = ""; ver = ""; com = "" }
+            else if (line ~ /^- /) {
+              if (top_sec == "deps") { sec = ""; ver = ""; com = "" }
+            } else { top_sec = ""; sec = ""; ver = ""; com = "" }
+            continue
+          }
+          if (top_sec != "deps") continue
+          if (line ~ /^  version: /) {
+            ver = line; sub(/^  version: /, "", ver); gsub(/["'\'']/, "", ver); sub(/[ \t\r]+$/, "", ver)
+            sec = ""
+          } else if (line ~ /^  resolved_commit: /) {
+            com = line; sub(/^  resolved_commit: /, "", com); gsub(/["'\'']/, "", com); sub(/[ \t\r]+$/, "", com)
+            sec = ""
+          } else if (line ~ /^  deployed_files:/) {
+            sec = "f"
+          } else if (line ~ /^  deployed_file_hashes:/) {
+            sec = "h"
+          } else if (line ~ /^  [^ -]/) {
+            sec = ""
+          } else if (sec == "f" && line ~ /^  +- [.][a-z-]+\/skills\//) {
+            p = line; sub(/^  +- /, "", p); gsub(/["'\'']/, "", p); sub(/[ \t\r]+$/, "", p)
+            split(p, a, "/")
+            if (ver != "") lver[file, a[3]] = ver
+            if (com != "") lcom[file, a[3]] = com
+            lfile[file, p] = 1
+            if (a[4] == "scripts" && a[5] != "") {
+              d = a[1] "/" a[2] "/" a[3]
+              lhas_scripts[file, d] = 1
+            }
+          } else if (sec == "h" && line ~ /^    ["'\'']?[.][a-z-]+\/skills\/.*: sha256:/) {
+            p = line; sub(/^    /, "", p)
+            h = p; sub(/^.*: sha256:/, "", h); gsub(/["'\'']/, "", h); sub(/[ \t\r]+$/, "", h)
+            sub(/: sha256:.*$/, "", p); gsub(/["'\'']/, "", p)
+            lhash[file, p] = h
+          }
         }
-        close(file); return v
+        close(file)
+      }
+      # The version of the apm.lock.yaml dependency that deploys skill `name`, read from a command pipe.
+      function lockver_pipe(cmd, name,   line, ver, v) {
+        while ((cmd | getline line) > 0) {
+          if (line ~ /^- /) ver = ""
+          if (line ~ /^  version: /) { ver = line; sub(/^  version: /, "", ver); gsub(/["'\'']/, "", ver); sub(/[ \t\r]+$/, "", ver) }
+          if (line ~ ("^  +- [.][a-z-]+/skills/" name "($|/)")) v = ver
+        }
+        close(cmd); return v
       }
       function newer(a, b,   x, y, k, n) {
         n = split(a, x, "."); split(b, y, ".")
@@ -533,21 +575,47 @@ check_stale_skill_copies() {
         for (k = 2; k <= m; k++) out = out "\047\\\047\047" parts[k]
         return "\047" out "\047"
       }
+      function sha256(path,   cmd, line, a) {
+        cmd = hash_cmd " " sq(path) " 2>/dev/null"
+        line = ""; cmd | getline line; close(cmd)
+        split(line, a, /[ \t]+/)
+        return a[1]
+      }
       BEGIN {
-        cmd = "cd " sq(pinned) " && find . -path \"./*/scripts/*\" -type f"
+        cmd = "cd " sq(pinned) " && find . -name _vendored -prune -o -path \"./*/scripts/*\" -type f -print"
         while ((cmd | getline f) > 0) { sub(/^\.\//, "", f); ref[f] = 1; split(f, p, "/"); skill[p[1]] = 1 }
         close(cmd)
+        load_lock(pinned_lock)
       }
       index($0, pinned "/") == 1 || index($0, pinned_real "/") == 1 { next }
       {
         i = match($0, /\/\.(claude|claude-knowledge|agents|codex)\/skills\/[^\/]+\/scripts\//); if (!i) next
         root = substr($0, 1, i - 1)
+        lock_rel = substr($0, i + 1)
         i = i + index(substr($0, i + 1), "/")
         rel = substr($0, i + 8); split(rel, p, "/")
+        dir = substr($0, 1, i + 7) p[1]
+        dir_rel = substr(dir, length(root) + 2)
+        script_name = substr(rel, length(p[1]) + 10)
+        lf = root "/apm.lock.yaml"
+        load_lock(lf)
+        # Check against the project'\''s own apm.lock.yaml for genuine drift.
+        drifted = 0
+        if ((lf, lock_rel) in lhash) {
+          if (sha256($0) != lhash[lf, lock_rel]) drifted = 1
+        } else if (lhas_scripts[lf, dir_rel] && !((lf, lock_rel) in lfile)) {
+          drifted = 1
+        }
+        if (drifted) {
+          if (!(dir in dseen)) { dseen[dir] = 1; dorder[++dn] = dir; dsk[dir] = p[1]; dtop[dir] = root }
+          dfiles[dir] = dfiles[dir] " " script_name
+          next
+        }
         if ((p[1] in skill) && !(rel in ref)) {
-          dir = substr($0, 1, i + 7) p[1]
           if (!(dir in seen)) { seen[dir] = 1; order[++n] = dir; sk[dir] = p[1]; top[dir] = root }
-          files[dir] = files[dir] " " substr(rel, length(p[1]) + 10)
+          if (!((lf, lock_rel) in lfile) && !((lf, lock_rel) in lhash)) {
+            ufiles[dir] = ufiles[dir] " " script_name
+          }
         }
       }
       # The repo a project root clones, as owner/name from its git origin.
@@ -592,26 +660,39 @@ check_stale_skill_copies() {
       }
       function also(c) { return c ? " (also in " c " linked worktrees)" : "" }
       END {
+        for (k = 1; k <= dn; k++) {
+          d = dorder[k]; r = dtop[d]; gitdirs(r)
+          if (linked[r]) {
+            c = common[r]
+            if (!((c, dsk[d], r) in wtseen)) { wtseen[c, dsk[d], r] = 1; nwt[c, dsk[d]]++ }
+            continue
+          }
+          msg[++m] = sprintf("stale skill copy: %s:%s: %s", d, dfiles[d], action(r, d))
+          fold[m] = common[r] == "" ? "" : common[r] SUBSEP dsk[d]
+        }
         for (k = 1; k <= n; k++) {
-          d = order[k]; have = lockver(top[d] "/apm.lock.yaml", sk[d]); pin = lockver(pinned_lock, sk[d])
+          d = order[k]; r = top[d]; lf = r "/apm.lock.yaml"
+          have = lver[lf, sk[d]]; pin = lver[pinned_lock, sk[d]]
           if (have != "" && pin != "" && newer(have, pin)) continue
           # `version` only moves in a release PR, so a commit carrying the pinned version that is not the pinned commit is after it.
-          if (have != "" && have == pin && (hc = lockcommit(top[d] "/apm.lock.yaml", sk[d])) != "" && (pc = lockcommit(pinned_lock, sk[d])) != "" && hc != pc) continue
-          r = top[d]; gitdirs(r)
+          if (have != "" && have == pin && (hc = lcom[lf, sk[d]]) != "" && (pc = lcom[pinned_lock, sk[d]]) != "" && hc != pc) continue
+          is_behind = (have != "" && pin != "" && newer(pin, have))
+          if (ufiles[d] == "" && !is_behind) continue
+          gitdirs(r)
           # A copy in a linked worktree refreshes with its branch: it only adds to the main checkout line.
           # Each worktree counts once under its common dir (the pack behind fold key) and once under
           # common dir and skill (the stale copy fold key); the keys differ in arity, so one array holds both.
           if (linked[r]) {
             c = common[r]
-            if (!((c, r) in seen)) { seen[c, r] = 1; nwt[c]++ }
-            if (!((c, sk[d], r) in seen)) { seen[c, sk[d], r] = 1; nwt[c, sk[d]]++ }
+            if (is_behind && !((c, r) in wtseen)) { wtseen[c, r] = 1; nwt[c]++ }
+            if (!is_behind && ufiles[d] != "" && !((c, sk[d], r) in wtseen)) { wtseen[c, sk[d], r] = 1; nwt[c, sk[d]]++ }
             continue
           }
-          if (have != "" && pin != "" && newer(pin, have)) {
+          if (is_behind) {
             # A checkout that only lags a remote default branch with a current pin needs no bump. Detached (pinned to
             # launch sessions from), it is left as it is; on a branch, it needs a pull.
             tip = lagged(r)
-            up = tip == "" ? "" : lockver("git -C " sq(r) " show " sq(tip ":./apm.lock.yaml") " 2>/dev/null", sk[d], 1)
+            up = tip == "" ? "" : lockver_pipe("git -C " sq(r) " show " sq(tip ":./apm.lock.yaml") " 2>/dev/null", sk[d])
             if (up != "" && !newer(pin, up)) {
               if (!detached[r] && !((r, have, up) in pulls)) {
                 pulls[r, have, up] = 1
@@ -629,7 +710,7 @@ check_stale_skill_copies() {
             }
             continue
           }
-          msg[++m] = sprintf("stale skill copy: %s:%s: %s", d, files[d], action(r, d))
+          msg[++m] = sprintf("stale skill copy: %s:%s: %s", d, ufiles[d], action(r, d))
           fold[m] = common[r] == "" ? "" : common[r] SUBSEP sk[d]
         }
         for (k = 1; k <= m; k++) print msg[k] also(nwt[fold[k]])
