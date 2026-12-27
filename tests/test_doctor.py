@@ -742,3 +742,118 @@ def test_doctor_judges_consumers_when_its_own_pack_matches_the_lock(tmp_path):
     result = doctor(repo, home, tmp_path / "bin")
     assert "own pinned pack is stale" not in result.stdout
     assert f"stale skill copy: {project}/.agents/skills/demo" in result.stdout
+
+
+def hashed_files_lock(root, version, files_to_digests):
+    root.mkdir(parents=True, exist_ok=True)
+    deployed = "".join(f"  - {rel}\n" for rel in files_to_digests)
+    hashes = "".join(f"    {rel}: sha256:{digest}\n" for rel, digest in files_to_digests.items())
+    (root / "apm.lock.yaml").write_text(
+        f"dependencies:\n- repo_url: x/pack\n  version: {version}\n  deployed_files:\n{deployed}"
+        f"  deployed_file_hashes:\n{hashes}"
+    )
+
+
+def test_doctor_does_not_flag_stale_skill_copy_when_repo_matches_its_own_lock(tmp_path):
+    import hashlib
+
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["run.sh"])
+    lock(repo, "0.37.203", ".agents/skills/demo")
+
+    # 1. Pinned repo behind a newer global pack, matching its own apm.lock.yaml across
+    #    .agents/, .claude/, and apm_modules/ -> only `pack behind`, never `stale skill copy`.
+    behind = home / "dev/pinned-behind"
+    behind.mkdir(parents=True)
+    (behind / "apm.yml").write_text("name: pinned-behind\n")
+    content = b"print('pinned')\n"
+    digest = hashlib.sha256(content).hexdigest()
+    files_to_digests = {}
+    for d in (".agents/skills", ".claude/skills"):
+        skill(behind / d, "demo", scripts=["run.sh", "digest_html.py"])
+        (behind / d / "demo/scripts/digest_html.py").write_bytes(content)
+        files_to_digests[f"{d}/demo/scripts/run.sh"] = hashlib.sha256(
+            (behind / d / "demo/scripts/run.sh").read_bytes()
+        ).hexdigest()
+        files_to_digests[f"{d}/demo/scripts/digest_html.py"] = digest
+    skill(behind / "apm_modules/x/pack/skills", "demo", scripts=["run.sh", "digest_html.py"])
+    (behind / "apm_modules/x/pack/skills/demo/scripts/digest_html.py").write_bytes(content)
+    hashed_files_lock(behind, "0.37.192", files_to_digests)
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "stale skill copy" not in result.stdout
+    assert result.stdout.splitlines() == [
+        f"pack behind: {behind} (no git origin) pack 0.37.192 behind 0.37.203: bump the project's pack"
+    ]
+
+    # 2. Repo matching its own apm.lock.yaml at the same version as the global pack
+    #    (even when a locked script is absent from the global pack) -> clean exit 0.
+    hashed_files_lock(behind, "0.37.203", files_to_digests)
+    clean = doctor(repo, home, tmp_path / "bin")
+    assert (clean.returncode, clean.stdout) == (0, ""), clean.stdout + clean.stderr
+
+
+def test_doctor_ignores_vendored_copies_with_different_content(tmp_path):
+    import hashlib
+
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["digest_html.py"])
+    lock(repo, "0.37.203", ".agents/skills/demo")
+
+    project = home / "dev/widgets"
+    project.mkdir(parents=True)
+    (project / "apm.yml").write_text("name: widgets\n")
+    content = b"print('pinned')\n"
+    digest = hashlib.sha256(content).hexdigest()
+    skill(project / ".agents/skills", "demo", scripts=["digest_html.py"])
+    (project / ".agents/skills/demo/scripts/digest_html.py").write_bytes(content)
+    hashed_files_lock(project, "0.37.203", {".agents/skills/demo/scripts/digest_html.py": digest})
+
+    # Vendored copies with different content (both inside a skill's scripts and in a package tree).
+    for vendored in (
+        project / ".agents/skills/demo/scripts/_vendored/digest_html.py",
+        project / "pkg/_vendored/digest_html.py",
+        project / "pkg/_vendored/.agents/skills/demo/scripts/digest_html.py",
+    ):
+        vendored.parent.mkdir(parents=True, exist_ok=True)
+        vendored.write_bytes(b"print('vendored-different')\n")
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert (result.returncode, result.stdout) == (0, ""), result.stdout + result.stderr
+
+
+def test_doctor_still_reports_genuine_drift_against_repos_own_lock(tmp_path):
+    import hashlib
+
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["digest_html.py"])
+    lock(repo, "0.37.203", ".agents/skills/demo")
+
+    project = home / "dev/drifted"
+    project.mkdir(parents=True)
+    (project / "apm.yml").write_text("name: drifted\n")
+    pinned_content = b"print('pinned')\n"
+    digest = hashlib.sha256(pinned_content).hexdigest()
+    for d in (".agents/skills", ".claude/skills"):
+        skill(project / d, "demo", scripts=["digest_html.py"])
+        (project / d / "demo/scripts/digest_html.py").write_bytes(pinned_content)
+    hashed_files_lock(
+        project,
+        "0.37.192",
+        {
+            ".agents/skills/demo/scripts/digest_html.py": digest,
+            ".claude/skills/demo/scripts/digest_html.py": digest,
+        },
+    )
+
+    # Introduce genuine drift: modified hash in .claude/ and an extra untracked script in .agents/.
+    (project / ".claude/skills/demo/scripts/digest_html.py").write_bytes(b"print('drifted')\n")
+    (project / ".agents/skills/demo/scripts/leftover.py").write_bytes(b"print('leftover')\n")
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert sorted(result.stdout.splitlines()) == [
+        f"stale skill copy: {project}/.agents/skills/demo: leftover.py: run apm install in {project}",
+        f"stale skill copy: {project}/.claude/skills/demo: digest_html.py: run apm install in {project}",
+    ]
