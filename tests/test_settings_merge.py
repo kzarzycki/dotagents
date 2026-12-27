@@ -174,7 +174,12 @@ def test_a_hosts_directory_marketplace_wins_and_work_pins_decision_model_to_clau
         "source": {"source": "github", "repo": "kzarzycki/claude-mods"},
         "autoUpdate": True,
     }
-    assert fresh["pluginConfigs"] == {"decision-model@claude-mods": {"options": {"backend": "claude"}}}
+    assert fresh["pluginConfigs"] == {
+        "compact-methods@claude-mods": {
+            "options": {"autoMethod": "shake", "protectTokens": 20000, "minSavings": 35000}
+        },
+        "decision-model@claude-mods": {"options": {"backend": "claude"}},
+    }
 
     host = json.loads(settings.read_text())
     checkout = {"source": {"source": "directory", "path": "/src/claude-mods"}}
@@ -195,6 +200,9 @@ def test_a_hosts_directory_marketplace_wins_and_work_pins_decision_model_to_clau
     assert got["extraKnownMarketplaces"]["powerpoint-mcp"] == fresh["extraKnownMarketplaces"]["powerpoint-mcp"]
     assert got["pluginConfigs"] == {
         "auto-effort@inline": {"options": {"maxEffort": "high"}},
+        "compact-methods@claude-mods": {
+            "options": {"autoMethod": "shake", "protectTokens": 20000, "minSavings": 35000}
+        },
         "decision-model@claude-mods": {"options": {"backend": "claude", "claudeModel": "sonnet"}},
     }
     assert "NOTE: marketplace" in run_install(repo, home, "--profile", "mac,work", "--dry-run").stdout
@@ -263,3 +271,45 @@ def test_every_profile_auto_updates_the_claude_mods_marketplace(tmp_path, profil
     assert run_install(repo, home, "--profile", profile).returncode == 0
     got = json.loads((home / ".claude/settings.json").read_text())
     assert {k for k, v in got["extraKnownMarketplaces"].items() if v.get("autoUpdate")} == {"claude-mods"}
+
+
+@pytest.mark.parametrize("profile", ["mac", "vps", "remote", "mac,work"])
+def test_compact_methods_is_enabled_and_preserves_host_plugin_settings(tmp_path, profile):
+    repo, home = make_checkout(tmp_path)
+    settings = home / ".claude/settings.json"
+    settings.parent.mkdir(parents=True, exist_ok=True)
+    settings.write_text(
+        json.dumps(
+            {
+                "enabledPlugins": {"custom-plugin@host-market": True},
+                "pluginConfigs": {
+                    "custom-plugin@host-market": {"options": {"customFlag": True}},
+                    "compact-methods@claude-mods": {
+                        "options": {
+                            "autoMethod": "handoff",
+                            "handoffMaxTokens": 8000,
+                        }
+                    },
+                },
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+
+    result = run_install(repo, home, "--profile", profile)
+    assert result.returncode == 0, result.stdout + result.stderr
+    got = json.loads(settings.read_text())
+
+    assert got["enabledPlugins"]["compact-methods@claude-mods"] is True
+    assert got["enabledPlugins"]["self-compact@claude-mods"] is True
+    assert got["enabledPlugins"]["custom-plugin@host-market"] is True
+    assert got["pluginConfigs"]["custom-plugin@host-market"] == {"options": {"customFlag": True}}
+    assert got["pluginConfigs"]["compact-methods@claude-mods"] == {
+        "options": {
+            "autoMethod": "shake",
+            "protectTokens": 20000,
+            "minSavings": 35000,
+            "handoffMaxTokens": 8000,
+        }
+    }

@@ -179,10 +179,15 @@ def test_home_configuration_does_not_enable_direct_matt_plugin():
 
 
 # Machine-wide plugins are opt-in per project; persistent memory is provided
-# by the Hindsight integration rather than a Claude-only plugin. These two
-# claude-mods change the harness itself, so they are on everywhere (#108);
+# by the Hindsight integration rather than a Claude-only plugin. These
+# claude-mods change the harness itself, so they are on everywhere (#108, #312);
 # code-mode is on for personal hosts (#244); the work overlay turns it off.
-USER_SCOPED_PLUGINS = {"decision-model@claude-mods", "self-compact@claude-mods", "code-mode@claude-mods"}
+USER_SCOPED_PLUGINS = {
+    "decision-model@claude-mods",
+    "self-compact@claude-mods",
+    "compact-methods@claude-mods",
+    "code-mode@claude-mods",
+}
 
 
 def test_home_claude_global_plugins_are_user_scoped_only():
