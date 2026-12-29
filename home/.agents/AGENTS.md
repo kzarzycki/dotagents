@@ -32,6 +32,7 @@ Pick the register by who reads it: a human or an agent.
 - Separate agents (a worker, a reviewer, a lead) run as Omnigent sessions, never in `omp` or as a bare CLI call (`claude -p`, `codex exec`): Omnigent keeps them visible, resumable and on the owner's board. An independent reviewer runs on the other model family from the author.
 - sudo needed? Use `osudo <cmd>` when installed (routes through Omnigent Inbox step-up approval); otherwise on macOS use `osascript -e 'do shell script "CMD" with administrator privileges'`. Don't hand the command back to me.
 - Run only the privileged command under `osudo`; keep output processing (`| grep`, `| sort`, `| head`, `| awk`, `2>/dev/null`) outside it, in your unprivileged shell: `osudo docker ps -a | head -n 20`, `osudo du -xhd1 /var | sort -hr`. Never `osudo bash -c "... | ..."` or `osudo sh -c "... | ..."`.
+- `osudo` can wait 30 minutes for Inbox approval: if your shell tool's default timeout is shorter (Claude `Bash`: 2 minutes), run it asynchronously or with a long enough timeout, so the tool does not kill it mid-wait.
 
 ## Browser
 
