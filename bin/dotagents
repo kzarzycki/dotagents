@@ -488,9 +488,9 @@ check_own_pack_fresh() {
 # without one it is not reported at all. Caches (.cache, and .tmp, where Codex
 # clones its marketplaces), trashed or backed-up plugins and tmp dirs (a loop's
 # evidence copies of other repos) are no skill path either, and nor are build
-# output, virtualenv and toolchain trees, which also make the scan crawl for
-# minutes. Inside a harness skills dir those names are a skill or its scripts,
-# so they are scanned. Gitignored paths are scanned: a project's installed skill
+# output, virtualenv and toolchain trees and the user's own app and media
+# folders, which also make the scan crawl for minutes. Inside a harness skills
+# dir the tree names are a skill or its scripts, so they are scanned. Gitignored paths are scanned: a project's installed skill
 # dirs are gitignored.
 check_stale_skill_copies() {
   [ -d "$PINNED_SKILLS" ] || {
@@ -513,9 +513,14 @@ check_stale_skill_copies() {
         -o -name .venv -o -name venv -o -name .tox -o -name .pytest_cache -o -name .mypy_cache -o -name .ruff_cache \
         -o -name target -o -name .gradle -o -name dist -o -name .next -o -name .nuxt -o -name .turbo \
         -o -name .parcel-cache -o -name .pnpm-store -o -name .npm -o -name .yarn -o -name .cargo -o -name .rustup \
-        -o -name '*.app' -o -name '*.xcarchive' -o -name '*.framework' -o -name '*.dSYM' \) \
+        -o -name '*.app' -o -name '*.xcarchive' -o -name '*.framework' -o -name '*.dSYM' \
+        -o -name .local -o -name site-packages -o -name .pyenv -o -name .nvm -o -name .rbenv -o -name .asdf \
+        -o -name .mise -o -name .docker -o -name .orbstack -o -name .colima -o -name .android -o -name .m2 \
+        -o -name .cocoapods -o -name .pub-cache \) \
         ! -path '*/.claude/skills/*' ! -path '*/.agents/skills/*' \
-        ! -path '*/.claude-knowledge/skills/*' ! -path '*/.codex/skills/*' \) \) -prune \
+        ! -path '*/.claude-knowledge/skills/*' ! -path '*/.codex/skills/*' \) \
+      -o -path "$HOME/Applications" -o -path "$HOME/Downloads" -o -path "$HOME/Movies" \
+      -o -path "$HOME/Pictures" -o -path "$HOME/Music" \) -prune \
       -o \( -path '*/.claude/skills/*/scripts/*' -o -path '*/.agents/skills/*/scripts/*' \
       -o -path '*/.claude-knowledge/skills/*/scripts/*' -o -path '*/.codex/skills/*/scripts/*' \) \
       -type f -print 2>/dev/null || true; } \
