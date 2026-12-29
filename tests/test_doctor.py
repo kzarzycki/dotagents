@@ -862,7 +862,8 @@ def test_doctor_still_reports_genuine_drift_against_repos_own_lock(tmp_path):
 PRUNED_TREES = (
     ".build", "build", "DerivedData", ".swiftpm", "Pods", "Carthage", ".venv", "venv", ".tox", ".pytest_cache",
     ".mypy_cache", ".ruff_cache", "target", ".gradle", "dist", ".next", ".nuxt", ".turbo", ".parcel-cache",
-    ".pnpm-store", ".npm", ".yarn", ".cargo", ".rustup", "My.app", "My.xcarchive", "My.framework", "My.dSYM",
+    ".pnpm-store", ".npm", ".yarn", ".cargo", ".rustup", "My.app", "My.xcarchive", "My.framework", "My.dSYM", ".local", "site-packages", ".pyenv", ".nvm", ".rbenv",
+    ".asdf", ".mise", ".docker", ".orbstack", ".colima", ".android", ".m2", ".cocoapods", ".pub-cache",
 )  # fmt: skip
 
 
@@ -877,6 +878,38 @@ def test_doctor_skips_build_and_venv_trees_but_not_the_real_copy_beside_them(tmp
     result = doctor(repo, home, tmp_path / "bin")
     assert result.returncode == 1, result.stdout + result.stderr
     assert result.stdout.splitlines() == [f"stale skill copy: {home}/dev/x/.claude/skills/demo: post_demo.sh: {DELETE}"]
+
+
+def test_doctor_skips_the_app_and_media_folders_only_at_the_top_of_home(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["demo.sh"])
+    lock(repo, "0.25.0", ".agents/skills/demo")
+    names = ("Applications", "Downloads", "Movies", "Pictures", "Music")
+    for d in names:
+        skill(home / d / "x/.claude/skills", "demo", scripts=["post_demo.sh"])
+        # A project folder of the same name further down is still scanned.
+        skill(home / "dev" / d / ".claude/skills", "demo", scripts=["post_demo.sh"])
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert sorted(result.stdout.splitlines()) == sorted(
+        f"stale skill copy: {home}/dev/{d}/.claude/skills/demo: post_demo.sh: {DELETE}" for d in names
+    )
+
+
+def test_doctor_stops_scanning_below_depth_11(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["demo.sh"])
+    lock(repo, "0.25.0", ".agents/skills/demo")
+    worktree_skills = "repo/.claude/worktrees/br/.agents/skills"
+    # The script is 11 levels below home in the first copy and 12 in the second.
+    skill(home / "a/b" / worktree_skills, "demo", scripts=["post_demo.sh"])
+    skill(home / "a/b/c" / worktree_skills, "demo", scripts=["post_demo.sh"])
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1, result.stdout + result.stderr
+    found = f"{home}/a/b/{worktree_skills}/demo"
+    assert result.stdout.splitlines() == [f"stale skill copy: {found}: post_demo.sh: {DELETE}"]
 
 
 @pytest.mark.parametrize("harness", [".claude", ".agents", ".codex", ".claude-knowledge"])
