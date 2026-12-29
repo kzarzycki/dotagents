@@ -45,6 +45,8 @@ Pick the register by who reads it: a human or an agent.
 
   `~/.agent-browser/config.json` sets this account's `cdp`, so plain `agent-browser` commands attach to Agent Brave; `headless.json` beside it sets none, so `--config` with it launches a fresh headless browser. Never drive or read my personal Brave or another account's port, and never create a new browser profile per task — logins live in Agent Brave and persist.
 - A login, CAPTCHA or 2FA in the way: ask me to complete it in the Agent Brave window. Never type passwords or codes.
+- A blocking macOS GUI dialog that stops work on a Mac: handle it yourself with `peekaboo` before asking me. Read its text first, click only that window, by window ID, in the background (no focus steal), then verify it is gone.
+- In such a dialog never type passwords, codes or logins, and never click anything that grants an app more system access: dismiss or deny ("Don't Allow"), and ask me if the grant is really needed.
 
 ## Ponytail (lazy senior dev mode)
 
