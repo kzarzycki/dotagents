@@ -492,6 +492,8 @@ check_own_pack_fresh() {
 # folders, which also make the scan crawl for minutes. Inside a harness skills
 # dir the tree names are a skill or its scripts, so they are scanned. Gitignored paths are scanned: a project's installed skill
 # dirs are gitignored.
+# The depth bound stops runaway crawls; 11 still reaches a script in a linked
+# worktree, $HOME/a/b/repo/.claude/worktrees/br/.agents/skills/s/scripts/f.
 check_stale_skill_copies() {
   [ -d "$PINNED_SKILLS" ] || {
     printf 'no pinned pack: run `mise run setup:dev` in %s\n' "$REPO_ROOT"
@@ -504,7 +506,7 @@ check_stale_skill_copies() {
   command -v sha256sum >/dev/null 2>&1 || hash_cmd="shasum -a 256"
   # ponytail: a directory the account can't read (macOS TCC folders without Full
   # Disk Access) is skipped silently; report it if a skill path ever lives there.
-  { find "$HOME" -mindepth 1 \( -name .git -o -name node_modules -o -name apm_modules -o -name __pycache__ \
+  { find "$HOME" -mindepth 1 -maxdepth 11 \( -name .git -o -name node_modules -o -name apm_modules -o -name __pycache__ \
       -o -name _vendored \
       -o -name Library -o -name .Trash -o -name .cache -o -name .tmp -o -name tmp \
       -o -name workspaces -o -name runs -o -name .trash \

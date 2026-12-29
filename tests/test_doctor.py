@@ -897,6 +897,21 @@ def test_doctor_skips_the_app_and_media_folders_only_at_the_top_of_home(tmp_path
     )
 
 
+def test_doctor_stops_scanning_below_depth_11(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["demo.sh"])
+    lock(repo, "0.25.0", ".agents/skills/demo")
+    worktree_skills = "repo/.claude/worktrees/br/.agents/skills"
+    # The script is 11 levels below home in the first copy and 12 in the second.
+    skill(home / "a/b" / worktree_skills, "demo", scripts=["post_demo.sh"])
+    skill(home / "a/b/c" / worktree_skills, "demo", scripts=["post_demo.sh"])
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1, result.stdout + result.stderr
+    found = f"{home}/a/b/{worktree_skills}/demo"
+    assert result.stdout.splitlines() == [f"stale skill copy: {found}: post_demo.sh: {DELETE}"]
+
+
 @pytest.mark.parametrize("harness", [".claude", ".agents", ".codex", ".claude-knowledge"])
 def test_doctor_scans_a_skill_or_script_dir_named_like_a_build_tree(tmp_path, harness):
     repo, home = make_checkout(tmp_path)
