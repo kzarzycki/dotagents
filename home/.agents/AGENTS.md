@@ -31,6 +31,7 @@ Pick the register by who reads it: a human or an agent.
 - If `~/.agents/host.md` exists, read it before choosing where work runs: it says what this machine prefers.
 - Separate agents (a worker, a reviewer, a lead) run as Omnigent sessions, never in `omp` or as a bare CLI call (`claude -p`, `codex exec`): Omnigent keeps them visible, resumable and on the owner's board. An independent reviewer runs on the other model family from the author.
 - sudo needed? Use `osudo <cmd>` when installed (routes through Omnigent Inbox step-up approval); otherwise on macOS use `osascript -e 'do shell script "CMD" with administrator privileges'`. Don't hand the command back to me.
+- Run only the privileged command under `osudo`; keep output processing (`| grep`, `| sort`, `| head`, `| awk`, `2>/dev/null`) outside it, in your unprivileged shell: `osudo docker ps -a | head -n 20`, `osudo du -xhd1 /var | sort -hr`. Never `osudo bash -c "... | ..."` or `osudo sh -c "... | ..."`.
 
 ## Browser
 
