@@ -487,8 +487,11 @@ check_own_pack_fresh() {
 # to its main checkout's line for that skill (or its `pack behind:` line), and
 # without one it is not reported at all. Caches (.cache, and .tmp, where Codex
 # clones its marketplaces), trashed or backed-up plugins and tmp dirs (a loop's
-# evidence copies of other repos) are no skill path either. Gitignored paths
-# are scanned: a project's installed skill dirs are gitignored.
+# evidence copies of other repos) are no skill path either, and nor are build
+# output, virtualenv and toolchain trees, which also make the scan crawl for
+# minutes. Inside a harness skills dir those names are a skill or its scripts,
+# so they are scanned. Gitignored paths are scanned: a project's installed skill
+# dirs are gitignored.
 check_stale_skill_copies() {
   [ -d "$PINNED_SKILLS" ] || {
     printf 'no pinned pack: run `mise run setup:dev` in %s\n' "$REPO_ROOT"
@@ -501,11 +504,18 @@ check_stale_skill_copies() {
   command -v sha256sum >/dev/null 2>&1 || hash_cmd="shasum -a 256"
   # ponytail: a directory the account can't read (macOS TCC folders without Full
   # Disk Access) is skipped silently; report it if a skill path ever lives there.
-  { find "$HOME" \( -name .git -o -name node_modules -o -name apm_modules -o -name __pycache__ \
+  { find "$HOME" -mindepth 1 \( -name .git -o -name node_modules -o -name apm_modules -o -name __pycache__ \
       -o -name _vendored \
       -o -name Library -o -name .Trash -o -name .cache -o -name .tmp -o -name tmp \
       -o -name workspaces -o -name runs -o -name .trash \
-      -o \( -path '*/.claude/plugins/*' -name '*.bak' \) \) -prune \
+      -o \( -path '*/.claude/plugins/*' -name '*.bak' \) \
+      -o \( \( -name .build -o -name build -o -name DerivedData -o -name .swiftpm -o -name Pods -o -name Carthage \
+        -o -name .venv -o -name venv -o -name .tox -o -name .pytest_cache -o -name .mypy_cache -o -name .ruff_cache \
+        -o -name target -o -name .gradle -o -name dist -o -name .next -o -name .nuxt -o -name .turbo \
+        -o -name .parcel-cache -o -name .pnpm-store -o -name .npm -o -name .yarn -o -name .cargo -o -name .rustup \
+        -o -name '*.app' -o -name '*.xcarchive' -o -name '*.framework' -o -name '*.dSYM' \) \
+        ! -path '*/.claude/skills/*' ! -path '*/.agents/skills/*' \
+        ! -path '*/.claude-knowledge/skills/*' ! -path '*/.codex/skills/*' \) \) -prune \
       -o \( -path '*/.claude/skills/*/scripts/*' -o -path '*/.agents/skills/*/scripts/*' \
       -o -path '*/.claude-knowledge/skills/*/scripts/*' -o -path '*/.codex/skills/*/scripts/*' \) \
       -type f -print 2>/dev/null || true; } \

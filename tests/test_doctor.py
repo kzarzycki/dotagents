@@ -857,3 +857,52 @@ def test_doctor_still_reports_genuine_drift_against_repos_own_lock(tmp_path):
         f"stale skill copy: {project}/.agents/skills/demo: leftover.py: run apm install in {project}",
         f"stale skill copy: {project}/.claude/skills/demo: digest_html.py: run apm install in {project}",
     ]
+
+
+PRUNED_TREES = (
+    ".build", "build", "DerivedData", ".swiftpm", "Pods", "Carthage", ".venv", "venv", ".tox", ".pytest_cache",
+    ".mypy_cache", ".ruff_cache", "target", ".gradle", "dist", ".next", ".nuxt", ".turbo", ".parcel-cache",
+    ".pnpm-store", ".npm", ".yarn", ".cargo", ".rustup", "My.app", "My.xcarchive", "My.framework", "My.dSYM",
+)  # fmt: skip
+
+
+def test_doctor_skips_build_and_venv_trees_but_not_the_real_copy_beside_them(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["demo.sh"])
+    lock(repo, "0.25.0", ".agents/skills/demo")
+    for d in PRUNED_TREES:
+        skill(home / "dev/x" / d / "sub/.claude/skills", "demo", scripts=["post_demo.sh"])
+    skill(home / "dev/x/.claude/skills", "demo", scripts=["post_demo.sh"])
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert result.stdout.splitlines() == [f"stale skill copy: {home}/dev/x/.claude/skills/demo: post_demo.sh: {DELETE}"]
+
+
+@pytest.mark.parametrize("harness", [".claude", ".agents", ".codex", ".claude-knowledge"])
+def test_doctor_scans_a_skill_or_script_dir_named_like_a_build_tree(tmp_path, harness):
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "build", scripts=["demo.sh"])
+    skill(repo / ".agents/skills", "demo", scripts=["demo.sh"])
+    skill(home / "dev/x" / harness / "skills", "build", scripts=["post_demo.sh"])
+    skill(home / "dev/x" / harness / "skills", "demo", scripts=["demo.sh"])
+    nested = home / "dev/x" / harness / "skills/demo/scripts/dist"
+    nested.mkdir()
+    (nested / "old.sh").write_text("#!/bin/sh\n")
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1, result.stdout + result.stderr
+    found = sorted(line.split(": ")[1:3] for line in result.stdout.splitlines())
+    skills = f"{home}/dev/x/{harness}/skills"
+    assert found == [[f"{skills}/build", "post_demo.sh"], [f"{skills}/demo", "dist/old.sh"]], result.stdout
+
+
+def test_doctor_scans_a_home_dir_named_like_a_build_tree(tmp_path):
+    repo, _ = make_checkout(tmp_path)
+    home = tmp_path / "build"
+    skill(repo / ".agents/skills", "demo", scripts=["demo.sh"])
+    skill(home / ".claude/skills", "demo", scripts=["post_demo.sh"])
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert f"{home}/.claude/skills/demo: post_demo.sh" in result.stdout
