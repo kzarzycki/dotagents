@@ -3,7 +3,7 @@ gitleaks = "8"
 pre-commit = "4"
 "pipx:pytest" = "8"
 python = "3.14"
-"github:microsoft/apm" = "0.33.0"
+"github:microsoft/apm" = "1.0.2"
 
 [tasks.agent-sync]
 description = "Converge project-owned coding agent configuration."
