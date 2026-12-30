@@ -1,0 +1,3 @@
+# dotagents is not a Python package. This file only keeps `copier update` from seeding the template's
+# pyproject.toml (a project-owned seed, written only when missing). The uv.lock that uv writes beside it is
+# gitignored. Ruff and pytest are configured in ruff.toml and pytest.ini.

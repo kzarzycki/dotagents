@@ -29,6 +29,9 @@ home/.claude/mcp-needs-auth-cache.json
 home/.claude/.last-cleanup
 home/.claude/plugins/
 
+# uv writes this beside the stub pyproject.toml; the project pins no Python dependencies
+/uv.lock
+
 # Local research, browser captures, and Python bytecode
 .work/
 .playwright-cli/
