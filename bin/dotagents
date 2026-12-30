@@ -486,9 +486,9 @@ check_own_pack_fresh() {
 # branch, so it gets no line of its own: it adds `(also in N linked worktrees)`
 # to its main checkout's line for that skill (or its `pack behind:` line), and
 # without one it is not reported at all. Caches (.cache, and .tmp, where Codex
-# clones its marketplaces), trashed or backed-up plugins and tmp dirs (a loop's
-# evidence copies of other repos) are no skill path either, and nor are build
-# output, virtualenv and toolchain trees and the user's own app and media
+# clones its marketplaces), trashed or backed-up plugins, tmp dirs (a loop's
+# evidence copies of other repos) and `_work` (a GitHub Actions runner's job
+# checkouts) are no skill path either, and nor are build output, virtualenv and toolchain trees and the user's own app and media
 # folders, which also make the scan crawl for minutes. Inside a harness skills
 # dir the tree names are a skill or its scripts, so they are scanned. Gitignored paths are scanned: a project's installed skill
 # dirs are gitignored.
@@ -509,7 +509,7 @@ check_stale_skill_copies() {
   { find "$HOME" -mindepth 1 -maxdepth 11 \( -name .git -o -name node_modules -o -name apm_modules -o -name __pycache__ \
       -o -name _vendored \
       -o -name Library -o -name .Trash -o -name .cache -o -name .tmp -o -name tmp \
-      -o -name workspaces -o -name runs -o -name .trash \
+      -o -name workspaces -o -name runs -o -name _work -o -name .trash \
       -o \( -path '*/.claude/plugins/*' -name '*.bak' \) \
       -o \( \( -name .build -o -name build -o -name DerivedData -o -name .swiftpm -o -name Pods -o -name Carthage \
         -o -name .venv -o -name venv -o -name .tox -o -name .pytest_cache -o -name .mypy_cache -o -name .ruff_cache \
