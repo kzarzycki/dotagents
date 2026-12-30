@@ -16,7 +16,7 @@ repos:
       - id: check-symlinks # a dangling in-repo symlink
       - id: destroyed-symlinks
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.9.10
+    rev: v0.17.8
     hooks:
       # the hooks under .claude/hooks/ are the pack's, deployed by apm: reformatting them would drift them from the lock
       - id: ruff
