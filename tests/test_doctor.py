@@ -897,6 +897,20 @@ def test_doctor_skips_the_app_and_media_folders_only_at_the_top_of_home(tmp_path
     )
 
 
+def test_doctor_skips_actions_runner_work_folders(tmp_path):
+    repo, home = make_checkout(tmp_path)
+    skill(repo / ".agents/skills", "demo", scripts=["demo.sh"])
+    lock(repo, "0.25.0", ".agents/skills/demo")
+    # A runner's job checkout is rewritten by the next job; a real checkout beside it is not.
+    skill(home / "actions-runner/r1/_work/repo/repo/.claude/skills", "demo", scripts=["post_demo.sh"])
+    skill(home / "actions-runner/repo/.claude/skills", "demo", scripts=["post_demo.sh"])
+
+    result = doctor(repo, home, tmp_path / "bin")
+    assert result.returncode == 1, result.stdout + result.stderr
+    found = f"{home}/actions-runner/repo/.claude/skills/demo"
+    assert result.stdout.splitlines() == [f"stale skill copy: {found}: post_demo.sh: {DELETE}"]
+
+
 def test_doctor_stops_scanning_below_depth_11(tmp_path):
     repo, home = make_checkout(tmp_path)
     skill(repo / ".agents/skills", "demo", scripts=["demo.sh"])
