@@ -1,0 +1,24 @@
+# Records the answers used to generate this project.
+# Do not edit by hand — `copier update` rewrites it. Edit the template instead.
+_commit: v0.39.0
+_src_path: gh:kzarzycki/project-templates
+approval_friction: low
+author: kzarzycki
+default_branch: main
+description: Dotfiles for coding agents, installed by bin/dotagents.
+email: you@example.com
+github_repository: kzarzycki/dotagents
+include_agent_layer: true
+include_ci: false
+include_engineering_workflow: true
+include_example: false
+include_fnox: true
+include_mise: true
+license: none
+loop: true
+merge_queue: false
+own_skills: []
+project_name: dotagents
+project_type: software/python
+python_version: '3.14'
+skills: installed
