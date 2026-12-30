@@ -22,13 +22,14 @@ Run from the branch, never against the real `$HOME`:
 
 ## Approvals
 
-Only people approve. `.gatekeeper.yml` has no `spec` policy, so every spec waits for the owner. The
-merge proof is the `check` check that GitHub Actions (`.github/workflows/ci.yml`) runs on
+Only people approve; `spec.auto: true` in `.gatekeeper.yml` is the owner's standing approval of every spec no risk level
+holds. The merge proof is the `check` check that GitHub Actions (`.github/workflows/ci.yml`) runs on
 the PR head: `mise run check-fast` (the affected tests and the frozen agent-config check; the full `mise run check` runs nightly), `checks.changed` in `.gatekeeper.yml`, on every PR with no path filter, since a required check a
-filter skips never reports. `when: {verifier: true}` on the `high` row of `risk.levels` lets the verifier decide what is
-high risk: a pass on the head whose `Risk:` line says anything but `low` holds the merge for
-the owner's `approved:merge`, and so do a `risk:high` label and a change to `.gatekeeper.yml` or `.agents/loop.yml`
-(that row's `paths`), since either changes how every later PR is judged.
+filter skips never reports. The `high` row of `risk.levels` holds a change to `.gatekeeper.yml`, `.agents/loop.yml` or
+`.github/**` (its `paths`), since each changes how every later PR is judged: its spec waits for the owner, and the merge
+then runs on the gates. `when: {verifier: true}` on that row lets the verifier decide what else is high risk: a pass on
+the head whose `Risk:` line says anything but `low`, or a `risk:high` label, holds the merge for the owner's
+`approved:merge`, since the spec was approved without that rating. `risk:critical` always waits for the owner at merge.
 
 ## In use
 

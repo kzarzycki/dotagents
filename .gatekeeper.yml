@@ -9,21 +9,31 @@ checks:
   # agent configuration check
   changed: mise run check-fast
 
+spec:
+  # the policy approves a spec on its own, unless a risk level below asks for the owner's approval (`spec: approval`)
+  auto: true
+
 risk:
   # the levels, lowest first; a change takes the highest one that holds. Writing them replaces the defaults, so low and
   # critical are spelled out
   levels:
     - name: low
+      spec: policy
+      merge: gates
     - name: high
       label: risk:high
+      # the owner approves once, at the spec; the merge then runs on the gates and the verifier. A rating the spec
+      # approval never saw (the verifier's, or the risk:high label) still waits for the owner's approved:merge
+      spec: approval
+      merge: gates
       when:
-        # the verifier decides what is high risk; a high-risk head waits for the owner's approved:merge
+        # the verifier decides what is high risk
         verifier: true
         # a change to how every later PR is judged
         paths:
           - .gatekeeper.yml
           - .agents/loop.yml
-      merge: go
+          - ".github/**"
     - name: critical
       label: risk:critical
       merge: approval
