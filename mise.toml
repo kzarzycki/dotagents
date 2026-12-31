@@ -2,7 +2,7 @@
 gitleaks = "8"
 pre-commit = "4"
 "pipx:pytest" = "8"
-python = "3.14"
+python = "3.15.3"
 "github:microsoft/apm" = "0.33.0"
 
 [tasks.agent-sync]
