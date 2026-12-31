@@ -5,9 +5,21 @@
     "github>kzarzycki/agent-skills//renovate/dev",
     ":semanticCommitTypeAll(chore)"
   ],
+<<<<<<< before updating
   "labels": [
     "dependencies"
   ],
+=======
+  "timezone": "UTC",
+  "pre-commit": { "enabled": true },
+  "labels": ["dependencies"],
+  "lockFileMaintenance": {
+    "description": "Routine: refreshes the lock files once a week, so a package pinned only there (a transitive one in uv.lock) updates too.",
+    "enabled": true,
+    "schedule": ["* 0-5 * * 1"],
+    "automerge": false
+  },
+>>>>>>> after updating
   "packageRules": [
     {
       "description": [
@@ -23,6 +35,7 @@
       "automerge": false
     },
     {
+<<<<<<< before updating
       "description": [
         "Verify: the template, its own draft PR (copier refuses a tree another manager already changed)."
       ],
@@ -30,6 +43,32 @@
         "copier"
       ],
       "groupName": "template",
+=======
+      "description": "Verify: the template, one draft PR a night, which an agent reviews before it lands. Its own branch: copier refuses a tree another manager already changed.",
+      "matchManagers": ["copier"],
+      "groupName": "template",
+      "schedule": ["* 0-5 * * *"],
+      "minimumReleaseAge": null,
+      "addLabels": ["verify"],
+      "draftPR": true,
+      "automerge": false,
+      "ignoreScripts": false,
+      "postUpgradeTasks": {
+        "commands": [
+          "sh -c 'files=$(grep -rIl --exclude-dir=.git --exclude-dir=node_modules \"^<<<<<<< \" .); [ -z \"$files\" ] || { echo \"copier left conflict markers in:\" >&2; echo \"$files\" >&2; exit 1; }'",
+          "mise run agent:sync -- --refresh"
+        ],
+        "executionMode": "branch"
+      }
+    },
+    {
+      "description": "Routine: agent packages, one PR a night; Renovate automerges it once its checks and the tag-pin lane pass (where the project has no verifier gate, it only opens the PR). Its own branch: copier refuses a tree another manager already changed.",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": ["apm.yml", "**/apm.yml"],
+      "groupName": "agent packages",
+      "separateMajorMinor": false,
+      "schedule": ["* 0-5 * * *"],
+>>>>>>> after updating
       "minimumReleaseAge": null,
       "addLabels": [
         "verify"
@@ -67,6 +106,7 @@
       }
     },
     {
+<<<<<<< before updating
       "description": [
         "Copier records gh:owner/repo, which Renovate's git-tags lookup cannot read."
       ],
@@ -76,6 +116,18 @@
       "matchPackageNames": [
         "/^gh:/"
       ],
+=======
+      "description": "mise pins conda tools by bare name and installs them from conda-forge; anaconda.org names a package by channel.",
+      "matchManagers": ["mise"],
+      "matchDatasources": ["conda"],
+      "matchPackageNames": ["!/\\//"],
+      "overridePackageName": "conda-forge/{{{packageName}}}"
+    },
+    {
+      "description": "Copier records gh:owner/repo, which Renovate's git-tags lookup cannot read.",
+      "matchManagers": ["copier"],
+      "matchPackageNames": ["/^gh:/"],
+>>>>>>> after updating
       "overridePackageName": "https://github.com/{{{replace '^gh:' '' packageName}}}"
     }
   ],
