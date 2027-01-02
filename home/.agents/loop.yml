@@ -35,7 +35,7 @@ agents:
         model: opus
         effort: high
       - harness: codex
-        model: gpt-6.3-astra
+        model: gpt-6.2-sol
       - harness: agy
         model: gemini-4-neon-medium
       - harness: claude
