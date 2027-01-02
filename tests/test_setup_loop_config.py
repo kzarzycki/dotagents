@@ -21,6 +21,7 @@ def test_verifier_is_cloud_first_across_families():
     assert re.findall(r"harness: (\S+)\n\s+model: (\S+)", block) == [
         ("agy-cloud", "gemini-4-neon-medium"),
         ("claude-cloud", "opus"),
+        ("codex", "gpt-6.2-sol"),
         ("agy", "gemini-4-neon-medium"),
         ("claude", "opus"),
     ]
@@ -31,6 +32,6 @@ def test_claude_cloud_verifier_names_its_effort():
     assert re.search(r"harness: claude-cloud\n\s+model: opus\n\s+effort: high\n", _verifier())
 
 
-def test_codex_stays_off():
-    assert "\nharnesses: [claude, agy]\n" in CODE
-    assert "codex" not in CODE
+def test_codex_is_enabled_as_verifier():
+    assert "\nharnesses: [claude, agy, codex]\n" in CODE
+    assert re.search(r"harness: codex\n\s+model: gpt-6\.2-sol\n", _verifier())
